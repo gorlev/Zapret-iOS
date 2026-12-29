@@ -46,6 +46,7 @@ final class StrategyFinder {
     private(set) var versions: [TLSVersion] = []
     private(set) var repeats = 1
     private var task: Task<Void, Never>?
+    private let scanGuard = ScanGuard()
 
     var isRunning: Bool { phase == .diagnosing || phase == .trying || phase == .restoring }
     var ranked: [Trial] { Trial.ranked(trials) }
@@ -84,6 +85,7 @@ final class StrategyFinder {
         direct = []
         diagnoses = []
         phase = .diagnosing
+        scanGuard.begin { [weak self] in self?.stop() }
         task = Task {
             await model.beginTrials()
             await diagnose(urls: urls, hosts: hosts, timeout: timeout)
@@ -96,13 +98,16 @@ final class StrategyFinder {
             // A new task is not cancelled, so the restore always runs to the end.
             await Task { await model.endTrials() }.value
             for i in trials.indices where trials[i].status == .testing { trials[i].status = .waiting }
-            phase = cancelled ? .stopped : .finished
+            // Fewer tries than planned also when Zapret went to the background.
+            phase = cancelled || finishedCount < trials.count ? .stopped : .finished
+            scanGuard.end()
         }
     }
 
     /// Stops after the current step; the user's settings are then put back.
     func stop() {
         task?.cancel()
+        scanGuard.allowSleep()
     }
 
     private func diagnose(urls: [URL], hosts: [String], timeout: TimeInterval) async {
@@ -119,7 +124,7 @@ final class StrategyFinder {
     private func tryAll(urls: [URL], timeout: TimeInterval, versions: [TLSVersion], repeats: Int, model: AppModel) async {
         let hosts = urls.map { $0.host ?? $0.absoluteString }
         for index in trials.indices {
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, !scanGuard.isLeaving else { return }
             trials[index].status = .testing
             do {
                 try await model.runTrial(arguments: trials[index].arguments)

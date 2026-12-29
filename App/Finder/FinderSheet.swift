@@ -45,6 +45,7 @@ struct FinderSheet: View {
             }
         }
         .interactiveDismissDisabled(finder.isRunning)
+        .onDisappear { finder.stop() }
         .onAppear {
             if let initialSites, !initialSites.isEmpty { sitesText = initialSites }
             #if DEBUG
@@ -62,6 +63,10 @@ struct FinderSheet: View {
         VStack(alignment: .leading, spacing: Space.md) {
             Text("Zapret turns the bypass on with each strategy in turn and opens the sites through it. When it is done, your strategy and the switch go back to how they were.")
                 .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Label("Keep Zapret open until the test is done. The screen stays on.", systemImage: "iphone")
+                .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: Space.xs) {

@@ -77,7 +77,10 @@ final class AppModel {
         }
         lists.onChange = { [weak self] in self?.restartIfRunning() }
         networks.onChange = { [weak self] in self?.restartIfRunning() }
-        loadTask = Task { await loadManager() }
+        loadTask = Task {
+            await loadManager()
+            await finishInterruptedScan()
+        }
         NotificationCenter.default.addObserver(forName: .strategyChosenOutside, object: nil, queue: nil) { [weak self] _ in
             MainActor.assumeIsolated { self?.adoptStoredStrategy() }
         }
@@ -131,6 +134,19 @@ final class AppModel {
         // On a Wi-Fi network without the bypass, iOS turns it on by itself later.
         if let manager, manager.isOnDemandEnabled, !networks.wifiOff.isEmpty { return }
         if state == .stopped { await start() }
+    }
+
+    /// Zapret was closed in the middle of Find a Strategy, so the tunnel may
+    /// still run a tried strategy: put the person's own back, or turn it off.
+    private func finishInterruptedScan() async {
+        guard let wasOn = AppGroup.defaults.object(forKey: "scanWasOn") as? Bool else { return }
+        AppGroup.defaults.removeObject(forKey: "scanWasOn")
+        switch (wasOn, isOn) {
+        case (true, true): restartIfRunning()
+        case (true, false): await start()
+        case (false, true): await stop()
+        case (false, false): break
+        }
     }
 
     /// A new strategy, scope, or DNS applies on the next start; restart now if on.
@@ -343,6 +359,7 @@ final class AppModel {
         if onBeforeTrials == nil { onBeforeTrials = isOn }
         restartPending = false
         BypassControl.isScanning = true
+        AppGroup.defaults.set(onBeforeTrials, forKey: "scanWasOn")
         // Otherwise iOS reconnects between the tries, and the sites meant to
         // open directly go through the bypass.
         if let manager { await BypassControl.disarmOnDemand(manager) }
@@ -391,7 +408,10 @@ final class AppModel {
     func endTrials() async {
         guard let wasOn = onBeforeTrials else { return }
         onBeforeTrials = nil
-        defer { BypassControl.isScanning = false }
+        defer {
+            BypassControl.isScanning = false
+            AppGroup.defaults.removeObject(forKey: "scanWasOn")
+        }
         await stopTunnelAndWait()
         trialArguments = nil
         state = .stopped
