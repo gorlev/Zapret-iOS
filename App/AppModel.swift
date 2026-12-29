@@ -45,6 +45,8 @@ final class AppModel {
     private var logMark: TPWSLogFile.Mark?
     private var nextLineID = 0
     private var restartPending = false
+    /// Above 0 while an import changes many things; it restarts once at the end.
+    var restartHolds = 0
     private var loadTask: Task<Void, Never>?
 
     var preset: Preset { Preset.with(id: presetID) ?? Preset.all[0] }
@@ -119,7 +121,7 @@ final class AppModel {
     /// A new strategy, scope, or DNS applies on the next start; restart now if on.
     func restartIfRunning() {
         // Find a Strategy starts the chosen strategy again itself when it ends.
-        guard state == .running, !restartPending, onBeforeTrials == nil, let manager else { return }
+        guard state == .running, restartHolds == 0, !restartPending, onBeforeTrials == nil, let manager else { return }
         restartPending = true
         Task {
             // start() turns "Keep the bypass on" back on.

@@ -33,6 +33,7 @@ struct SettingsView: View {
                 AppearanceSection()
                 GeneralSection()
                 AdvancedSection()
+                BackupSection()
                 AboutSection()
             }
             .navigationTitle("Settings")

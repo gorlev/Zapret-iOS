@@ -1,0 +1,53 @@
+{
+  "app" : "ZapretMac",
+  "settings" : {
+    "accent" : "system",
+    "autoHostlist" : true,
+    "checkForUpdates" : false,
+    "finderSites" : "discord.com\nhttp://example.com",
+    "globalShortcut" : {
+      "keyCode" : 11,
+      "modifiers" : 4
+    },
+    "keepInMenuBar" : true,
+    "port" : 1088,
+    "scope" : "listOnly",
+    "startOnLaunch" : true,
+    "strategy" : "custom:11111111-2222-3333-4444-555555555555",
+    "switchAutomatically" : false,
+    "systemProxy" : true,
+    "testURL" : "https://discord.com",
+    "verboseLog" : false,
+    "watchSites" : "discord.com",
+    "watchStrategy" : true
+  },
+  "sites" : [
+    {
+      "domain" : "discord.com",
+      "enabled" : false,
+      "excluded" : false
+    },
+    {
+      "domain" : "10.0.0.0/8",
+      "enabled" : true,
+      "excluded" : true
+    }
+  ],
+  "strategies" : [
+    {
+      "commandLine" : "--split-pos=1,midsld --disorder --new --filter-tcp=80 --hostcase",
+      "id" : "11111111-2222-3333-4444-555555555555",
+      "name" : "Mine"
+    }
+  ],
+  "subscriptions" : [
+    {
+      "enabled" : true,
+      "excluded" : false,
+      "kind" : "domains",
+      "name" : "List",
+      "url" : "https://example.com/list.txt"
+    }
+  ],
+  "version" : 1
+}
