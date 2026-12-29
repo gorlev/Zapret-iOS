@@ -6,6 +6,7 @@ struct LogPage: View {
     @State private var filter = ""
     @State private var errorsOnly = false
     @State private var source: Source = .tpws
+    @State private var showingReport = false
 
     enum Source: Hashable { case tpws, tunnel }
 
@@ -66,10 +67,12 @@ struct LogPage: View {
                         UIPasteboard.general.string = (try? TunnelConfig.load())?.tpwsArguments.joined(separator: " ")
                     }
                     ShareLink(item: model.logLines.map(\.text).joined(separator: "\n"))
+                    Button("Problem Report…", systemImage: "exclamationmark.bubble") { showingReport = true }
                     Button("Clear", systemImage: "trash", role: .destructive) { model.clearLog() }
                 }
             }
         }
+        .sheet(isPresented: $showingReport) { ProblemReportSheet() }
         .onAppear { model.readLog() }
     }
 

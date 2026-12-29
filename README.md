@@ -77,6 +77,7 @@ iOS does not let an app run command-line tools or change the system proxy. Zapre
 - **Check a site** opens an address through the bypass and shows whether it loads, answers with an error of its own, or is blocked.
 - **Live log** of `tpws` output and of the tunnel itself, filterable by site or errors, with the exact command to copy.
 - **Statistics:** how long the bypass has been running, connections, sites seen, and how much was downloaded and uploaded.
+- **Problem report:** if it does not work for you, *Settings → Help* makes a text with your settings and the last log lines to copy or share. Site names, IP addresses, and Wi-Fi names are taken out first.
 
 **Keep your setup**
 - **Backup:** export settings, strategies, sites, and subscriptions to one file and import it on another device. The same file works in ZapretMac.
@@ -198,6 +199,7 @@ To touch only some sites, switch *Sites* to **My list** and add them on the Site
   - encrypted DNS lookups to the provider you pick (Cloudflare or Google) while the bypass is on;
   - at most once a day, a request to GitHub for the latest release number, with nothing about you or your iPhone in it (**Settings → Updates** turns it off);
   - only if you turn on *Tell me when my strategy stops working*: opening at most two of your sites about every 30 minutes and after a network change, and `iana.org` when one of them fails.
+- **A problem report goes nowhere by itself.** It is made on your iPhone when you open it, shows exactly what it will share, and replaces names and addresses with `site-1`, `ip-1`, and `wifi-1`.
 - **Built from source.** `tpws` and `hev-socks5-tunnel` are compiled from the vendored sources during the build; the repository contains no prebuilt binaries.
 
 ## Limitations
@@ -232,6 +234,7 @@ project.yml     the XcodeGen spec; the Xcode project is generated, never committ
 | Simulator build | `xcodegen generate && xcodebuild -project ZapretiOS.xcodeproj -scheme ZapretiOS -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO build` |
 | All logic checks | `tools/check.sh` |
 | Find a Strategy logic only | `tools/check-finder.sh` |
+| What a problem report leaves out | `tools/check-report.sh` |
 | Translations | `python3 tools/l10n.py check` |
 | Signed IPA for your iPhone | `tools/build-ipa.sh` |
 | Ad hoc IPA for a release (checked for personal paths) | `tools/build-sideload-ipa.sh` |

@@ -100,6 +100,7 @@ final class StrategyFinder {
             for i in trials.indices where trials[i].status == .testing { trials[i].status = .waiting }
             // Fewer tries than planned also when Zapret went to the background.
             phase = cancelled || finishedCount < trials.count ? .stopped : .finished
+            RecentResults.remember(self)
             scanGuard.end()
         }
     }

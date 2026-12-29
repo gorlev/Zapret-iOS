@@ -355,7 +355,10 @@ private struct CheckCard: View {
         result = nil
         Task {
             let address = address
-            result = await SiteCheck.run(address)
+            let throughBypass = model.isOn
+            let answer = await SiteCheck.run(address)
+            result = answer
+            RecentResults.remember(answer, address: address, throughBypass: throughBypass)
             if result?.verdict != .blocked { WatchStore.shared.siteOpened(address, model: model) }
             checking = false
         }
