@@ -460,5 +460,7 @@
   "No site to watch yet.": "Henüz izlenecek site yok.",
   "The bypass does not change these sites. Add them to My list, or choose All sites on Overview.": "Engel aşma bu sitelerde çalışmıyor. Siteleri Listem'e ekleyin ya da Genel Bakış'ta Tüm siteler'i seçin.",
   "Your strategy stopped working": "Stratejiniz artık işe yaramıyor",
-  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Engel aşma açıkken açılamadı: %@. İşe yarayan bir strateji bulmak için dokunun."
+  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Engel aşma açıkken açılamadı: %@. İşe yarayan bir strateji bulmak için dokunun.",
+  "Calls and games (UDP)": "Aramalar ve oyunlar (UDP)",
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Sesli ve görüntülü aramalar ile çevrimiçi oyunlar UDP kullanır. Bu ayar açıkken bu trafik engel aşmadan geçmez, doğrudan ağa gider. Aramaları ağın kendisi engelliyorsa engel sürer. Tarayıcıların kullandığı UDP türü olan QUIC kapalı kalır, böylece siteler engel aşma üzerinden açılır."
 }

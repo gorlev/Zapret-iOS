@@ -488,5 +488,7 @@
   "No site to watch yet.": "Пока не за чем следить: сайтов нет.",
   "The bypass does not change these sites. Add them to My list, or choose All sites on Overview.": "Обход не работает для этих сайтов. Добавьте их в «Мой список» или выберите «Все сайты» на экране «Обзор».",
   "Your strategy stopped working": "Стратегия перестала работать",
-  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Не удалось открыть через обход: %@. Коснитесь, чтобы подобрать рабочую стратегию."
+  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Не удалось открыть через обход: %@. Коснитесь, чтобы подобрать рабочую стратегию.",
+  "Calls and games (UDP)": "Звонки и игры (UDP)",
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Голосовые и видеозвонки и онлайн-игры используют UDP. Когда настройка включена, этот трафик идёт прямо в сеть, минуя обход. Если звонки блокирует сама сеть, они останутся заблокированы. QUIC, то есть UDP браузеров, остаётся выключенным, чтобы сайты открывались через обход."
 }

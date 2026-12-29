@@ -460,5 +460,7 @@
   "No site to watch yet.": "Noch keine Website zum Überwachen.",
   "The bypass does not change these sites. Add them to My list, or choose All sites on Overview.": "Die Umgehung verändert diese Websites nicht. Füge sie zu „Meine Liste“ hinzu oder wähle in der Übersicht „Alle Websites“.",
   "Your strategy stopped working": "Deine Strategie funktioniert nicht mehr",
-  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Zapret konnte %@ nicht über die Umgehung öffnen. Tippe, um eine funktionierende Strategie zu finden."
+  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Zapret konnte %@ nicht über die Umgehung öffnen. Tippe, um eine funktionierende Strategie zu finden.",
+  "Calls and games (UDP)": "Anrufe und Spiele (UDP)",
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Sprach- und Videoanrufe und Onlinespiele nutzen UDP. Ist das eingeschaltet, geht dieser Verkehr direkt ins Netz, ohne die Umgehung. Sperrt das Netz selbst Anrufe, bleiben sie gesperrt. QUIC, das UDP der Browser, bleibt aus, damit sie Websites über die Umgehung laden."
 }

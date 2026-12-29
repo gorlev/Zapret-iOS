@@ -460,5 +460,7 @@
   "No site to watch yet.": "Todavía no hay ningún sitio que vigilar.",
   "The bypass does not change these sites. Add them to My list, or choose All sites on Overview.": "El desbloqueo no modifica estos sitios. Añádelos a Mi lista o elige Todos los sitios en Resumen.",
   "Your strategy stopped working": "Tu estrategia dejó de funcionar",
-  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Zapret no pudo abrir %@ con el desbloqueo. Toca para buscar una estrategia que funcione."
+  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Zapret no pudo abrir %@ con el desbloqueo. Toca para buscar una estrategia que funcione.",
+  "Calls and games (UDP)": "Llamadas y juegos (UDP)",
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Las llamadas de voz y vídeo y los juegos en línea usan UDP. Con esta opción activada, ese tráfico va directo a la red, sin pasar por el desbloqueo. Si la propia red bloquea las llamadas, seguirán bloqueadas. QUIC, el UDP que usan los navegadores, sigue desactivado para que abran los sitios con el desbloqueo."
 }

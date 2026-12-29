@@ -4534,6 +4534,53 @@
       },
       "comment" : "Widget: Lock Screen and inline text. Very short."
     },
+    "Calls and games (UDP)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aramalar ve oyunlar (UDP)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anrufe und Spiele (UDP)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llamadas y juegos (UDP)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiamate e giochi (UDP)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appels et jeux (UDP)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chamadas e jogos (UDP)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звонки и игры (UDP)"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19223,6 +19270,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Доступна версия %@"
+          }
+        }
+      }
+    },
+    "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesli ve görüntülü aramalar ile çevrimiçi oyunlar UDP kullanır. Bu ayar açıkken bu trafik engel aşmadan geçmez, doğrudan ağa gider. Aramaları ağın kendisi engelliyorsa engel sürer. Tarayıcıların kullandığı UDP türü olan QUIC kapalı kalır, böylece siteler engel aşma üzerinden açılır."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprach- und Videoanrufe und Onlinespiele nutzen UDP. Ist das eingeschaltet, geht dieser Verkehr direkt ins Netz, ohne die Umgehung. Sperrt das Netz selbst Anrufe, bleiben sie gesperrt. QUIC, das UDP der Browser, bleibt aus, damit sie Websites über die Umgehung laden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las llamadas de voz y vídeo y los juegos en línea usan UDP. Con esta opción activada, ese tráfico va directo a la red, sin pasar por el desbloqueo. Si la propia red bloquea las llamadas, seguirán bloqueadas. QUIC, el UDP que usan los navegadores, sigue desactivado para que abran los sitios con el desbloqueo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le chiamate audio e video e i giochi online usano UDP. Con questa opzione attiva, quel traffico va direttamente alla rete, senza bypass. Se è la rete stessa a bloccare le chiamate, restano bloccate. QUIC, l’UDP usato dai browser, resta disattivato, così i siti si aprono attraverso il bypass."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les appels audio et vidéo et les jeux en ligne utilisent UDP. Quand cette option est activée, ce trafic va directement au réseau, sans contournement. Si le réseau bloque lui-même les appels, ils restent bloqués. QUIC, l’UDP des navigateurs, reste désactivé pour qu’ils chargent les sites via le contournement."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chamadas de voz e vídeo e jogos on-line usam UDP. Com esta opção ativada, esse tráfego vai direto para a rede, sem o desbloqueio. Se a própria rede bloqueia chamadas, elas continuam bloqueadas. O QUIC, o UDP usado pelos navegadores, continua desativado para que eles abram os sites pelo desbloqueio."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосовые и видеозвонки и онлайн-игры используют UDP. Когда настройка включена, этот трафик идёт прямо в сеть, минуя обход. Если звонки блокирует сама сеть, они останутся заблокированы. QUIC, то есть UDP браузеров, остаётся выключенным, чтобы сайты открывались через обход."
           }
         }
       }

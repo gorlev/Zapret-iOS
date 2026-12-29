@@ -52,6 +52,7 @@ iOS does not let an app run command-line tools or change the system proxy. Zapre
 **Turn it on**
 - **One switch** on the Overview page, in **Control Center**, on a **Home Screen or Lock Screen widget**, or from **Siri, Shortcuts, and the Action button**. Shortcuts can also choose the strategy and ask whether the bypass is on.
 - **Every app** goes through the bypass, over IPv4 and IPv6, with no proxy settings.
+- **Calls and games keep working:** their UDP traffic goes directly to the network. You can turn that off.
 - **Encrypted DNS** (Cloudflare or Google, DNS over HTTPS) while the bypass is on, so DNS blocks do not apply either.
 - **Keep the bypass on:** iOS turns it back on by itself after a dropped connection or a network change. Name the Wi-Fi networks where it should stay off, such as the one at work.
 - **Share with your network:** a computer, tablet, or TV on the same Wi-Fi can use the bypass through a SOCKS5 address, with a QR code to scan.
@@ -181,7 +182,7 @@ To touch only some sites, switch *Sites* to **My list** and add them on the Site
 ```
 
 - **The app** (`App/`) is the interface. Before each start it writes the strategy and the site list files into a shared App Group container, then starts the VPN through `NETunnelProviderManager`.
-- **The tunnel** (`Tunnel/`) is an `NEPacketTunnelProvider`. It runs `tpws` on a thread as a SOCKS5 proxy on `127.0.0.1`, finds the tunnel's `utun` file descriptor, and runs [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel), which turns the tunnel's IP packets back into TCP connections and hands them to `tpws`. The extension's own sockets skip the tunnel, so `tpws`'s connections go straight to the network.
+- **The tunnel** (`Tunnel/`) is an `NEPacketTunnelProvider`. It runs `tpws` on a thread as a SOCKS5 proxy on `127.0.0.1`, finds the tunnel's `utun` file descriptor, and runs [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel), which turns the tunnel's IP packets back into TCP connections and hands them to `tpws`. UDP goes from there straight to the network, except QUIC and plain DNS, which are refused. The extension's own sockets skip the tunnel, so `tpws`'s connections go straight to the network.
 - **DNS** is DNS over HTTPS, set in the tunnel's network settings. Lookups are TCP, so they go through `tpws` like everything else.
 - **`tpws` starts once per extension process**, so changing the strategy or the lists restarts the tunnel (about two seconds). *Find a Strategy* uses the same restart for every try.
 - **The widget and Control Center control** (`Widgets/`) and the **App Intents** (`Intents/`) start and stop the same VPN configuration without opening the app.
@@ -200,7 +201,7 @@ To touch only some sites, switch *Sites* to **My list** and add them on the Site
 
 ## Limitations
 
-- **TCP only.** zapret's `nfqws`, which handles UDP and QUIC, cannot run on iOS. UDP traffic (QUIC, HTTP/3) is dropped while the bypass is on, and apps fall back to TCP.
+- **UDP is not bypassed.** zapret's `nfqws`, which handles UDP and QUIC, cannot run on iOS. Calls and games go directly to the network, so a network that blocks them still does. QUIC (HTTP/3) is refused while the bypass is on, and apps fall back to TCP.
 - **One VPN at a time.** iOS runs one VPN; turning on another one turns ZapretiOS off.
 - **Memory.** iOS limits a VPN extension to about 50 MB. `tpws` keeps every list entry in memory, so the app warns when your subscriptions hold more than about 250,000 entries.
 - **Strategies depend on your network.** What works on one provider may not work on another, which is what *Find a Strategy* is for.

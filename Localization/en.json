@@ -1464,6 +1464,16 @@
     "where": "App/Settings/BypassShortcuts.swift:15",
     "line": "shortTitle: \"Get Bypass Status\", systemImageName: \"questionmark.circle\")"
   },
+  "Calls and games (UDP)": {
+    "en": "Calls and games (UDP)",
+    "where": "App/Settings/CallsSection.swift:10",
+    "line": "Toggle(\"Calls and games (UDP)\", isOn: $prefs.allowUDP)"
+  },
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": {
+    "en": "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.",
+    "where": "App/Settings/CallsSection.swift:13",
+    "line": "Text(\"Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks cal"
+  },
   "On mobile data": {
     "en": "On mobile data",
     "where": "App/Settings/NetworksSection.swift:13",
@@ -1533,122 +1543,122 @@
   },
   "Accent color": {
     "en": "Accent color",
-    "where": "App/Settings/SettingsView.swift:65",
+    "where": "App/Settings/SettingsView.swift:66",
     "line": "Text(\"Accent color\")"
   },
   "Appearance": {
     "en": "Appearance",
-    "where": "App/Settings/SettingsView.swift:77",
+    "where": "App/Settings/SettingsView.swift:78",
     "line": "Text(\"Appearance\")"
   },
   "Light and dark mode follow your iPhone.": {
     "en": "Light and dark mode follow your iPhone.",
-    "where": "App/Settings/SettingsView.swift:79",
+    "where": "App/Settings/SettingsView.swift:80",
     "line": "Text(\"Light and dark mode follow your iPhone.\")"
   },
   "Preview of the accent color": {
     "en": "Preview of the accent color",
-    "where": "App/Settings/SettingsView.swift:117",
+    "where": "App/Settings/SettingsView.swift:118",
     "line": ".accessibilityLabel(\"Preview of the accent color\")"
   },
   "Turn the bypass on when Zapret opens": {
     "en": "Turn the bypass on when Zapret opens",
-    "where": "App/Settings/SettingsView.swift:156",
+    "where": "App/Settings/SettingsView.swift:157",
     "line": "Toggle(\"Turn the bypass on when Zapret opens\", isOn: $prefs.startOnLaunch)"
   },
   "Keep the bypass on": {
     "en": "Keep the bypass on",
-    "where": "App/Settings/SettingsView.swift:157",
+    "where": "App/Settings/SettingsView.swift:158",
     "line": "Toggle(\"Keep the bypass on\", isOn: $prefs.keepOn)"
   },
   "General": {
     "en": "General",
-    "where": "App/Settings/SettingsView.swift:160",
+    "where": "App/Settings/SettingsView.swift:161",
     "line": "Text(\"General\")"
   },
   "While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.": {
     "en": "While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.",
-    "where": "App/Settings/SettingsView.swift:162",
+    "where": "App/Settings/SettingsView.swift:163",
     "line": "Text(\"While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortc"
   },
   "Show every connection in the log": {
     "en": "Show every connection in the log",
-    "where": "App/Settings/SettingsView.swift:165",
+    "where": "App/Settings/SettingsView.swift:166",
     "line": "Toggle(\"Show every connection in the log\", isOn: $prefs.verboseLog)"
   },
   "Off logs only errors, which also stops the connection count on Overview.": {
     "en": "Off logs only errors, which also stops the connection count on Overview.",
-    "where": "App/Settings/SettingsView.swift:170",
+    "where": "App/Settings/SettingsView.swift:171",
     "line": "Text(\"Off logs only errors, which also stops the connection count on Overview.\")"
   },
   "Share with devices on this network": {
     "en": "Share with devices on this network",
-    "where": "App/Settings/SettingsView.swift:184",
+    "where": "App/Settings/SettingsView.swift:185",
     "line": "Toggle(\"Share with devices on this network\", isOn: $prefs.shareOnNetwork)"
   },
   "SOCKS5 address": {
     "en": "SOCKS5 address",
-    "where": "App/Settings/SettingsView.swift:189",
+    "where": "App/Settings/SettingsView.swift:190",
     "line": "LabeledContent(\"SOCKS5 address\") {"
   },
   "Copy": {
     "en": "Copy",
-    "where": "App/Settings/SettingsView.swift:192",
+    "where": "App/Settings/SettingsView.swift:193",
     "line": "Button(\"Copy\", systemImage: \"doc.on.doc\") { UIPasteboard.general.string = text }"
   },
   "QR code": {
     "en": "QR code",
-    "where": "App/Settings/SettingsView.swift:200",
+    "where": "App/Settings/SettingsView.swift:201",
     "line": "Text(\"QR code\")"
   },
   "Scan it in a proxy app on another device.": {
     "en": "Scan it in a proxy app on another device.",
-    "where": "App/Settings/SettingsView.swift:201",
+    "where": "App/Settings/SettingsView.swift:202",
     "line": "Text(\"Scan it in a proxy app on another device.\").font(.caption).foregroundStyle(.secondary)"
   },
   "No Wi-Fi address. Connect this iPhone to Wi-Fi to share.": {
     "en": "No Wi-Fi address. Connect this iPhone to Wi-Fi to share.",
-    "where": "App/Settings/SettingsView.swift:204",
+    "where": "App/Settings/SettingsView.swift:205",
     "line": "Label(\"No Wi-Fi address. Connect this iPhone to Wi-Fi to share.\", systemImage: \"wifi.slash\")"
   },
   "Advanced": {
     "en": "Advanced",
-    "where": "App/Settings/SettingsView.swift:209",
+    "where": "App/Settings/SettingsView.swift:210",
     "line": "Text(\"Advanced\")"
   },
   "While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.": {
     "en": "While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.",
-    "where": "App/Settings/SettingsView.swift:212",
+    "where": "App/Settings/SettingsView.swift:213",
     "line": "Text(\"While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this"
   },
   "Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.": {
     "en": "Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.",
-    "where": "App/Settings/SettingsView.swift:214",
+    "where": "App/Settings/SettingsView.swift:215",
     "line": "Text(\"Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.\")"
   },
   "About": {
     "en": "About",
-    "where": "App/Settings/SettingsView.swift:236",
+    "where": "App/Settings/SettingsView.swift:237",
     "line": "Text(\"About\")"
   },
   "The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.": {
     "en": "The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.",
-    "where": "App/Settings/SettingsView.swift:238",
+    "where": "App/Settings/SettingsView.swift:239",
     "line": "Text(\"The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.\")"
   },
   "Licenses": {
     "en": "Licenses",
-    "where": "App/Settings/SettingsView.swift:240",
+    "where": "App/Settings/SettingsView.swift:241",
     "line": "Section(\"Licenses\") {"
   },
   "zapret license": {
     "en": "zapret license",
-    "where": "App/Settings/SettingsView.swift:241",
+    "where": "App/Settings/SettingsView.swift:242",
     "line": "Link(\"zapret license\", destination: URL(string: \"https://github.com/bol-van/zapret/blob/master/docs/LICENSE.txt\")!)"
   },
   "hev-socks5-tunnel license": {
     "en": "hev-socks5-tunnel license",
-    "where": "App/Settings/SettingsView.swift:242",
+    "where": "App/Settings/SettingsView.swift:243",
     "line": "Link(\"hev-socks5-tunnel license\", destination: URL(string: \"https://github.com/heiher/hev-socks5-tunnel/blob/master/LICENSE\")!)"
   },
   "Chooses the strategy Zapret uses. A running bypass restarts with it.": {
@@ -2112,19 +2122,19 @@
   },
   "The tunnel has no settings. Open Zapret and turn it on again.": {
     "en": "The tunnel has no settings. Open Zapret and turn it on again.",
-    "where": "Tunnel/PacketTunnelProvider.swift:143",
+    "where": "Tunnel/PacketTunnelProvider.swift:146",
     "line": "case .noConfig: String(localized: \"The tunnel has no settings. Open Zapret and turn it on again.\")",
     "note": "Error from the VPN extension shown by iOS."
   },
   "tpws did not start. See the log.": {
     "en": "tpws did not start. See the log.",
-    "where": "Tunnel/PacketTunnelProvider.swift:144",
+    "where": "Tunnel/PacketTunnelProvider.swift:147",
     "line": "case .tpwsFailed: String(localized: \"tpws did not start. See the log.\")",
     "note": "Error from the VPN extension shown by iOS."
   },
   "The tunnel could not be opened.": {
     "en": "The tunnel could not be opened.",
-    "where": "Tunnel/PacketTunnelProvider.swift:145",
+    "where": "Tunnel/PacketTunnelProvider.swift:148",
     "line": "case .noTunnel: String(localized: \"The tunnel could not be opened.\")",
     "note": "Error from the VPN extension shown by iOS."
   },

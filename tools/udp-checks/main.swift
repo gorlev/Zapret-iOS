@@ -1,4 +1,4 @@
-// Checks when a network change gives UDP new sockets (Tunnel/NetworkWatch.swift),
+// Checks when a network change gives UDP new sockets (Tunnel/NetworkMoves.swift),
 // and that older saved settings allow UDP. Run by tools/check-udp.sh.
 import Foundation
 
