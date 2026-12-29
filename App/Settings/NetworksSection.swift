@@ -47,9 +47,11 @@ struct NetworksSection: View {
                 Button { networks.wifiOff = names } label: {
                     Label {
                         Text("Add “\(currentName)”")
+                            .foregroundStyle(prefs.keepOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
                         Text("The Wi-Fi you are on now")
                     } icon: {
                         Image(systemName: "wifi")
+                            .foregroundStyle(prefs.keepOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
                     }
                 }
                 .disabled(!prefs.keepOn)
