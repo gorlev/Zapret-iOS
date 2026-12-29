@@ -12,12 +12,14 @@ final class AppPrefs {
     var keepOn: Bool { didSet { AppGroup.defaults.set(keepOn, forKey: SharedPrefs.keepOnKey) } }
     var verboseLog: Bool { didSet { AppGroup.defaults.set(verboseLog, forKey: SharedPrefs.verboseLogKey) } }
     var shareOnNetwork: Bool { didSet { AppGroup.defaults.set(shareOnNetwork, forKey: SharedPrefs.shareOnNetworkKey) } }
+    var allowUDP: Bool { didSet { AppGroup.defaults.set(allowUDP, forKey: SharedPrefs.allowUDPKey) } }
 
     private init() {
         startOnLaunch = SharedPrefs.startOnLaunch
         keepOn = SharedPrefs.keepOn
         verboseLog = SharedPrefs.verboseLog
         shareOnNetwork = SharedPrefs.shareOnNetwork
+        allowUDP = SharedPrefs.allowUDP
     }
 }
 

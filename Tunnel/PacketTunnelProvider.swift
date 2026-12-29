@@ -5,11 +5,13 @@ import NetworkExtension
 /// The bypass: every app's TCP traffic arrives here as IP packets on the
 /// tunnel. hev-socks5-tunnel turns them back into connections and hands them to
 /// tpws (SOCKS5 on 127.0.0.1), which reshapes the first packets and connects to
-/// the real site. The extension's own sockets skip the tunnel, so nothing loops.
+/// the real site. UDP (calls and games) goes straight to the network. The
+/// extension's own sockets skip the tunnel, so nothing loops.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var logTimer: DispatchSourceTimer?
     private var network: NetworkFollower?
     private var watcher: StrategyWatcher?
+    private var networkMoves: NetworkMoves?
 
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         nonisolated(unsafe) let done = completionHandler
@@ -56,7 +58,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             TunnelLog.write("Could not find the tunnel's file descriptor.")
             throw TunnelError.noTunnel
         }
-        Engines.startHev(tunFD: fd)
+        Engines.startHev(tunFD: fd, allowUDP: config.allowUDP)
+        if config.allowUDP { networkMoves = NetworkMoves { hev_socks5_tunnel_udp_reset() } }
         keepLogSmall()
         TunnelLog.write("Tunnel up.")
         nonisolated(unsafe) let provider = self
@@ -175,17 +178,19 @@ enum Engines {
         return false
     }
 
-    static func startHev(tunFD: Int32) {
+    static func startHev(tunFD: Int32, allowUDP: Bool) {
         let yaml = """
         tunnel:
           mtu: 1500
         socks5:
           port: \(TunnelConfig.socksPort)
           address: 127.0.0.1
-          udp: 'udp'
+          udp: '\(allowUDP ? "direct" : "off")'
         misc:
           task-stack-size: 24576
           log-level: warn
+          udp-read-write-timeout: 60000
+          udp-direct-max-flows: 128
         """
         let thread = Thread {
             let bytes = Array(yaml.utf8)

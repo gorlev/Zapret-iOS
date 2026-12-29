@@ -7,6 +7,7 @@ public nonisolated enum SharedPrefs {
     public static let keepOnKey = "keepOn"
     public static let verboseLogKey = "verboseLog"
     public static let shareOnNetworkKey = "shareOnNetwork"
+    public static let allowUDPKey = "allowUDP"
 
     /// Turn the bypass on when the app opens.
     public static var startOnLaunch: Bool { AppGroup.defaults.bool(forKey: startOnLaunchKey) }
@@ -16,4 +17,6 @@ public nonisolated enum SharedPrefs {
     public static var verboseLog: Bool { (AppGroup.defaults.object(forKey: verboseLogKey) as? Bool) ?? true }
     /// Also listen on the Wi-Fi address so other devices can use the SOCKS proxy.
     public static var shareOnNetwork: Bool { AppGroup.defaults.bool(forKey: shareOnNetworkKey) }
+    /// Let calls and games (UDP) go directly to the network. On by default.
+    public static var allowUDP: Bool { (AppGroup.defaults.object(forKey: allowUDPKey) as? Bool) ?? true }
 }

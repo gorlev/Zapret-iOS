@@ -5,7 +5,10 @@
 /// zapret's tpws main(). Blocks while tpws runs; call it once per process.
 int tpws_main(int argc, char *argv[]);
 
-/// hev-socks5-tunnel: reads and writes IP packets on tun_fd, sends TCP to a SOCKS5 server.
+/// hev-socks5-tunnel: reads and writes IP packets on tun_fd, sends TCP to a SOCKS5 server
+/// and UDP straight to the network.
 int hev_socks5_tunnel_main_from_str(const unsigned char *config_str, unsigned int config_len, int tun_fd);
 void hev_socks5_tunnel_quit(void);
 void hev_socks5_tunnel_stats(size_t *tx_packets, size_t *tx_bytes, size_t *rx_packets, size_t *rx_bytes);
+/// The network changed: UDP gets new sockets. Safe from any thread.
+void hev_socks5_tunnel_udp_reset(void);

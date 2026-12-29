@@ -18,6 +18,7 @@ struct _HevConfigServer
     const char *pass;
     unsigned int mark;
     short udp_in_udp;
+    short udp_direct; /* ZapretiOS: see hev-udp-direct.h */
     unsigned short port;
     unsigned char pipeline;
     unsigned char fastopen;
@@ -60,6 +61,7 @@ int hev_config_get_misc_connect_timeout (void);
 int hev_config_get_misc_tcp_read_write_timeout (void);
 int hev_config_get_misc_udp_read_write_timeout (void);
 int hev_config_get_misc_limit_nofile (void);
+int hev_config_get_misc_udp_direct_max_flows (void); /* ZapretiOS */
 const char *hev_config_get_misc_pid_file (void);
 const char *hev_config_get_misc_log_file (void);
 int hev_config_get_misc_log_level (void);

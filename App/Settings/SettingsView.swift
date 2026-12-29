@@ -34,6 +34,7 @@ struct SettingsView: View {
                 GeneralSection()
                 StrategyWatchSection()
                 NetworksSection()
+                CallsSection()
                 AdvancedSection()
                 BackupSection()
                 UpdatesSection()

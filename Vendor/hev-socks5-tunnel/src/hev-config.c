@@ -19,6 +19,7 @@
 #include "hev-tunnel.h"
 #include "hev-config.h"
 #include "hev-config-const.h"
+#include "hev-udp-direct.h"
 
 static char tun_name[64];
 static char tun_guid[64];
@@ -53,6 +54,7 @@ static int connect_timeout;
 static int tcp_read_write_timeout;
 static int udp_read_write_timeout;
 static int limit_nofile;
+static int udp_direct_max_flows; /* ZapretiOS */
 static int log_level;
 
 static int
@@ -304,6 +306,12 @@ hev_config_parse_socks5 (yaml_document_t *doc, yaml_node_t *base)
     if (udpm && (strcasecmp (udpm, "udp") == 0))
         srv.udp_in_udp = 1;
 
+    /* ZapretiOS: UDP without the socks5 server, or none at all. */
+    if (udpm && (strcasecmp (udpm, "direct") == 0))
+        srv.udp_direct = HEV_UDP_DIRECT_ON;
+    else if (udpm && (strcasecmp (udpm, "off") == 0))
+        srv.udp_direct = HEV_UDP_DIRECT_OFF;
+
     if (udpa)
         strncpy (srv.udp_addr, udpa, 256 - 1);
 
@@ -437,6 +445,8 @@ hev_config_parse_misc (yaml_document_t *doc, yaml_node_t *base)
             log_level = hev_config_parse_log_level (value);
         else if (0 == strcmp (key, "limit-nofile"))
             limit_nofile = strtol (value, NULL, 10);
+        else if (0 == strcmp (key, "udp-direct-max-flows"))
+            udp_direct_max_flows = strtoul (value, NULL, 10);
     }
 
     if (tcp_rw_timeout <= 0)
@@ -558,6 +568,7 @@ hev_config_reset (void)
     tcp_read_write_timeout = 300000;
     udp_read_write_timeout = 60000;
     limit_nofile = 65535;
+    udp_direct_max_flows = 128;
     log_level = HEV_LOGGER_WARN;
 }
 
@@ -797,6 +808,12 @@ int
 hev_config_get_misc_limit_nofile (void)
 {
     return limit_nofile;
+}
+
+int
+hev_config_get_misc_udp_direct_max_flows (void)
+{
+    return udp_direct_max_flows;
 }
 
 const char *

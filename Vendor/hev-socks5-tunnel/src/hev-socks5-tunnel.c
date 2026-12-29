@@ -44,6 +44,7 @@
 #include "hev-config-const.h"
 #include "hev-socks5-session-tcp.h"
 #include "hev-socks5-session-udp.h"
+#include "hev-udp-direct.h"
 
 #include "hev-socks5-tunnel.h"
 
@@ -346,6 +347,12 @@ udp_recv_handler (void *arg, struct udp_pcb *pcb, struct pbuf *p,
         }
     }
 
+    /* ZapretiOS: straight to the network, the socks5 server takes only TCP. */
+    if (hev_config_get_socks5_server ()->udp_direct) {
+        hev_udp_direct_accept (pcb, addr, port);
+        return;
+    }
+
     /* As for TCP, the session can't be destroyed here. */
     stack_size = hev_config_get_misc_task_stack_size ();
     task = hev_task_new (stack_size);
@@ -390,6 +397,8 @@ event_task_entry (void *data)
         sd = container_of (node, HevSocks5SessionData, node);
         hev_socks5_session_terminate (sd->self);
     }
+
+    hev_udp_direct_stop (); /* ZapretiOS */
 
     hev_task_join (task_lwip_io);
     hev_task_join (task_lwip_timer);
@@ -831,6 +840,14 @@ hev_socks5_tunnel_init (int tun_fd)
     if (res < 0)
         goto exit;
 
+    /* ZapretiOS */
+    if (hev_config_get_socks5_server ()->udp_direct) {
+        res = hev_udp_direct_init (hev_config_get_socks5_server ()->udp_direct,
+                                   &mutex);
+        if (res < 0)
+            goto exit;
+    }
+
 #ifdef SIGPIPE
     signal (SIGPIPE, SIG_IGN);
 #endif
@@ -857,6 +874,7 @@ retry:
         goto retry;
     }
 
+    hev_udp_direct_fini (); /* ZapretiOS */
     mapped_dns_fini ();
     lwip_timer_task_fini ();
     lwip_io_task_fini ();
@@ -886,6 +904,8 @@ hev_socks5_tunnel_run (void)
 
     task_lwip_timer = hev_task_ref (task_lwip_timer);
     hev_task_run (task_lwip_timer, lwip_timer_task_entry, NULL);
+
+    hev_udp_direct_run (); /* ZapretiOS */
 
     WRITE_ONCE (run, 1);
     hev_task_system_run ();

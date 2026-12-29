@@ -74,11 +74,13 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
     public var shareAddress: String?
     /// A Find a Strategy trial: the strategy watch stays out of it.
     public var isTrial = false
+    /// Calls and games: UDP goes directly to the network, except QUIC and plain DNS.
+    public var allowUDP: Bool
 
     public init(strategy: [String], cellularStrategy: [String]? = nil, scope: Scope, dns: DNSChoice, hasHostlist: Bool, hasExcludes: Bool,
                 lists: TunnelLists? = nil,
                 verbose: Bool = SharedPrefs.verboseLog, shareOnNetwork: Bool = SharedPrefs.shareOnNetwork,
-                shareAddress: String? = nil) {
+                shareAddress: String? = nil, allowUDP: Bool = SharedPrefs.allowUDP) {
         self.strategy = strategy
         self.cellularStrategy = cellularStrategy
         self.scope = scope
@@ -89,6 +91,7 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
         self.verbose = verbose
         self.shareOnNetwork = shareOnNetwork
         self.shareAddress = shareAddress
+        self.allowUDP = allowUDP
     }
 
     // Older saved files lack the newer fields.
@@ -105,6 +108,7 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
         shareOnNetwork = try c.decodeIfPresent(Bool.self, forKey: .shareOnNetwork) ?? false
         shareAddress = try c.decodeIfPresent(String.self, forKey: .shareAddress)
         isTrial = try c.decodeIfPresent(Bool.self, forKey: .isTrial) ?? false
+        allowUDP = try c.decodeIfPresent(Bool.self, forKey: .allowUDP) ?? true
     }
 
     /// The port tpws listens on inside the extension; hev-socks5-tunnel connects to it.

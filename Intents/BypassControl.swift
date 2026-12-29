@@ -47,6 +47,7 @@ enum BypassControl {
             config.verbose = SharedPrefs.verboseLog
             config.shareOnNetwork = SharedPrefs.shareOnNetwork
             config.cellularStrategy = SharedPrefs.mobileArguments
+            config.allowUDP = SharedPrefs.allowUDP
             try config.save()
             configureOnDemand(manager)
             manager.isEnabled = true
