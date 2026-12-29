@@ -48,6 +48,11 @@ private struct Hero: View {
                     .foregroundStyle(failed ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
                     .multilineTextAlignment(.center)
                     .lineLimit(4)
+                if let strategy = model.mobileStrategyInUse {
+                    Label("On mobile data: \(strategy.name)", systemImage: "antenna.radiowaves.left.and.right")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .frame(maxWidth: .infinity)
@@ -69,7 +74,7 @@ private struct Hero: View {
         switch model.state {
         case .stopped: String(localized: "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.")
         case .starting, .stopping: String(localized: "Setting up the local VPN and tpws.")
-        case .running: String(localized: "Every app goes through tpws with \(model.activeStrategy.name). Nothing leaves this iPhone through a server.")
+        case .running: String(localized: "Every app goes through tpws with \((model.mobileStrategyInUse ?? model.activeStrategy).name). Nothing leaves this iPhone through a server.")
         case .failed(let message): message
         }
     }

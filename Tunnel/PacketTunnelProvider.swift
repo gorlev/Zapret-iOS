@@ -8,6 +8,7 @@ import NetworkExtension
 /// the real site. The extension's own sockets skip the tunnel, so nothing loops.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var logTimer: DispatchSourceTimer?
+    private var network: NetworkFollower?
 
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         nonisolated(unsafe) let done = completionHandler
@@ -30,6 +31,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             TunnelLog.write("Could not read the settings: \(error.localizedDescription)")
             throw TunnelError.noConfig
         }
+        network = await NetworkFollower.choose(for: &config)
         // Sharing: the Wi-Fi address other devices can reach, if there is one.
         config.shareAddress = nil
         if config.shareOnNetwork {
@@ -56,6 +58,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         Engines.startHev(tunFD: fd)
         keepLogSmall()
         TunnelLog.write("Tunnel up.")
+        nonisolated(unsafe) let provider = self
+        network?.follow { provider.endForRestart() }
+    }
+
+    /// Ends the tunnel so that iOS starts it again ("Keep the bypass on") in a
+    /// new process, with the strategy for the network the phone is on now.
+    private func endForRestart() {
+        cancelTunnelWithError(nil)
+        leaveProcess()
     }
 
     private func keepLogSmall() {
@@ -68,10 +79,14 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     override func stopTunnel(with reason: NEProviderStopReason, completionHandler: @escaping () -> Void) {
         TunnelLog.write("Stopping (reason \(reason.rawValue)).")
-        hev_socks5_tunnel_quit()
+        leaveProcess()
         completionHandler()
-        // tpws cannot be stopped from inside; leaving the process ends it, so
-        // the next start gets a fresh tpws.
+    }
+
+    /// tpws cannot be stopped from inside; leaving the process ends it, so
+    /// the next start gets a fresh tpws.
+    private func leaveProcess() {
+        hev_socks5_tunnel_quit()
         DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) { exit(0) }
     }
 

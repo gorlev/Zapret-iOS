@@ -25,6 +25,7 @@ struct DeletedStrategy: Equatable {
     let strategy: CustomStrategy
     let index: Int
     let wasActive: Bool
+    var wasMobile = false
 }
 
 extension AppModel {
@@ -57,18 +58,21 @@ extension AppModel {
             strategy = CustomStrategy(name: name, commandLine: draft.options.commandLine)
             customStrategies.append(strategy)
         }
-        if selection == strategy.selection { restartIfRunning() } else { choose(strategy.selection) }
+        if selection == strategy.selection || networks.mobileStrategy == strategy.selection { restartIfRunning() } else { choose(strategy.selection) }
         return strategy
     }
 
-    /// Deletes a custom strategy. Deleting the one in use falls back to the default preset.
+    /// Deletes a custom strategy. Deleting the one in use falls back to the default
+    /// preset, and the one for mobile data to the same as on Wi-Fi.
     @discardableResult
     func delete(_ strategy: CustomStrategy) -> DeletedStrategy? {
         guard let index = customStrategies.firstIndex(where: { $0.id == strategy.id }) else { return nil }
         let wasActive = selection == strategy.selection
+        let wasMobile = networks.mobileStrategy == strategy.selection
         customStrategies.remove(at: index)
+        if wasMobile { networks.mobileStrategy = nil }
         if wasActive { choose(.default) }
-        return DeletedStrategy(strategy: strategy, index: index, wasActive: wasActive)
+        return DeletedStrategy(strategy: strategy, index: index, wasActive: wasActive, wasMobile: wasMobile)
     }
 
     /// Undoes a delete: the strategy comes back in its place, in use again if it was.
@@ -76,6 +80,7 @@ extension AppModel {
         guard !customStrategies.contains(where: { $0.id == deleted.strategy.id }) else { return }
         customStrategies.insert(deleted.strategy, at: min(deleted.index, customStrategies.count))
         if deleted.wasActive { choose(deleted.strategy.selection) }
+        if deleted.wasMobile { networks.mobileStrategy = deleted.strategy.selection }
     }
 
     // MARK: - Flags as text (S-031)

@@ -35,6 +35,8 @@ final class AppModel {
     var sites: [SiteEntry] { didSet { save() } }
     /// Subscriptions, the automatic list, and undo for the Sites page.
     let lists = SiteLists()
+    /// The mobile data strategy and Wi-Fi networks without the bypass (AppModel+Networks.swift).
+    let networks = NetworkChoices()
 
     private var manager: NETunnelProviderManager?
     /// README screenshots (debug builds only): ignore the real VPN status.
@@ -67,6 +69,7 @@ final class AppModel {
                 .map { SiteEntry(domain: $0) }
         }
         lists.onChange = { [weak self] in self?.restartIfRunning() }
+        networks.onChange = { [weak self] in self?.restartIfRunning() }
         loadTask = Task { await loadManager() }
         #if DEBUG
         // Screenshots for the README: ZAPRET_DEMO=on shows a running bypass
@@ -115,13 +118,18 @@ final class AppModel {
     /// "Turn the bypass on when Zapret opens": waits for the saved VPN configuration, then starts.
     func startOnLaunch() async {
         await loadTask?.value
+        // On a Wi-Fi network without the bypass, iOS turns it on by itself later.
+        if let manager, manager.isOnDemandEnabled, !networks.wifiOff.isEmpty { return }
         if state == .stopped { await start() }
     }
 
     /// A new strategy, scope, or DNS applies on the next start; restart now if on.
     func restartIfRunning() {
         // Find a Strategy starts the chosen strategy again itself when it ends.
-        guard state == .running, restartHolds == 0, !restartPending, onBeforeTrials == nil, let manager else { return }
+        guard restartHolds == 0, !restartPending, onBeforeTrials == nil, let manager else { return }
+        // iOS may start the bypass by itself later, and it reads the saved file.
+        if !isOn { try? writeConfig() }
+        guard state == .running else { return }
         restartPending = true
         Task {
             // start() turns "Keep the bypass on" back on.
@@ -133,7 +141,7 @@ final class AppModel {
 
     private func writeConfig() throws {
         let files = try writeListFiles()
-        try TunnelConfig(strategy: activeStrategy.arguments, scope: scope, dns: dns,
+        try TunnelConfig(strategy: activeStrategy.arguments, cellularStrategy: SharedPrefs.mobileArguments, scope: scope, dns: dns,
                          hasHostlist: files.hasHostlist, hasExcludes: files.hasExcludes, lists: files.lists).save()
     }
 
@@ -148,6 +156,8 @@ final class AppModel {
     /// time shows iOS's "Add VPN Configurations" prompt.
     private func preparedManager(keepOn: Bool = SharedPrefs.keepOn) async throws -> NETunnelProviderManager {
         let manager = manager ?? NETunnelProviderManager()
+        // Settings may have saved it through another copy.
+        if self.manager != nil { try? await manager.loadFromPreferences() }
         let proto = NETunnelProviderProtocol()
         proto.providerBundleIdentifier = AppGroup.tunnelBundleID
         proto.serverAddress = String(localized: "On this iPhone")
@@ -233,6 +243,7 @@ final class AppModel {
     /// Reads what tpws wrote since the last call.
     func readLog() {
         readTunnelLog()
+        followNetwork()
         // The tunnel started again or cut the log: what is there now is a new file.
         let mark = TPWSLogFile.mark()
         if mark != logMark {

@@ -45,6 +45,7 @@ enum BypassControl {
             var config = try TunnelConfig.load()
             config.verbose = SharedPrefs.verboseLog
             config.shareOnNetwork = SharedPrefs.shareOnNetwork
+            config.cellularStrategy = SharedPrefs.mobileArguments
             try config.save()
             configureOnDemand(manager)
             manager.isEnabled = true
@@ -76,12 +77,21 @@ enum BypassControl {
         try? await manager.loadFromPreferences()
     }
 
-    /// The "Keep the bypass on" rule: connect on any network. It is armed only while
+    /// The "Keep the bypass on" rule: connect on any network, except the
+    /// Wi-Fi networks without the bypass. It is armed only while
     /// the bypass runs, so turning it on in Settings does not start the bypass.
     static func configureOnDemand(_ manager: NETunnelProviderManager) {
         let rule = NEOnDemandRuleConnect()
         rule.interfaceTypeMatch = .any
         manager.onDemandRules = [rule]
+        let names = SharedPrefs.wifiOff
+        if !names.isEmpty {
+            // The first rule that matches counts. An empty list of names would match every Wi-Fi.
+            let off = NEOnDemandRuleDisconnect()
+            off.interfaceTypeMatch = .wiFi
+            off.ssidMatch = names
+            manager.onDemandRules = [off, rule]
+        }
         manager.isOnDemandEnabled = SharedPrefs.keepOn
     }
 
@@ -90,6 +100,16 @@ enum BypassControl {
         guard let manager = await loadManager() else { return }
         configureOnDemand(manager)
         manager.isOnDemandEnabled = SharedPrefs.keepOn && isOn(manager)
+        try? await manager.saveToPreferences()
+    }
+
+    /// The Wi-Fi networks without the bypass changed. The rule stays armed or not:
+    /// on such a network the bypass is off, but comes back on the next one.
+    static func wifiOffChanged() async {
+        guard let manager = await loadManager() else { return }
+        let armed = manager.isOnDemandEnabled
+        configureOnDemand(manager)
+        manager.isOnDemandEnabled = armed && SharedPrefs.keepOn
         try? await manager.saveToPreferences()
     }
 }

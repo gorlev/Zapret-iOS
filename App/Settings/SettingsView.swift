@@ -32,6 +32,7 @@ struct SettingsView: View {
             Form {
                 AppearanceSection()
                 GeneralSection()
+                NetworksSection()
                 AdvancedSection()
                 BackupSection()
                 AboutSection()

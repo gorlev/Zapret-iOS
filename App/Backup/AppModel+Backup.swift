@@ -83,6 +83,9 @@ extension AppModel {
     private func apply(_ settings: Backup.Settings) {
         // A deleted custom strategy must not stay chosen.
         if case .custom(let id) = selection, !customStrategies.contains(where: { $0.id == id }) { choose(.default) }
+        if case .custom(let id) = networks.mobileStrategy, !customStrategies.contains(where: { $0.id == id }) {
+            networks.mobileStrategy = nil
+        }
         if let choice = settings.strategy {
             choose(StrategySelection(storedID: choice.hasPrefix("preset:") ? String(choice.dropFirst(7)) : choice))
         }

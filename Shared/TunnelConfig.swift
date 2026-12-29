@@ -57,6 +57,8 @@ public nonisolated enum AppGroup {
 public struct TunnelConfig: Codable, Equatable, Sendable {
     /// tpws strategy flags, like ["--tlsrec=sniext+1", "--split-pos=1,midsld"].
     public var strategy: [String]
+    /// The strategy for mobile data; nil: `strategy` everywhere.
+    public var cellularStrategy: [String]?
     public var scope: Scope
     public var dns: DNSChoice
     /// Whether the include list has any entries (tpws refuses an empty hostlist file).
@@ -71,11 +73,12 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
     /// The Wi-Fi IPv4 address to share on. The extension fills it in when it starts.
     public var shareAddress: String?
 
-    public init(strategy: [String], scope: Scope, dns: DNSChoice, hasHostlist: Bool, hasExcludes: Bool,
+    public init(strategy: [String], cellularStrategy: [String]? = nil, scope: Scope, dns: DNSChoice, hasHostlist: Bool, hasExcludes: Bool,
                 lists: TunnelLists? = nil,
                 verbose: Bool = SharedPrefs.verboseLog, shareOnNetwork: Bool = SharedPrefs.shareOnNetwork,
                 shareAddress: String? = nil) {
         self.strategy = strategy
+        self.cellularStrategy = cellularStrategy
         self.scope = scope
         self.dns = dns
         self.hasHostlist = hasHostlist
@@ -90,6 +93,7 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         strategy = try c.decode([String].self, forKey: .strategy)
+        cellularStrategy = try c.decodeIfPresent([String].self, forKey: .cellularStrategy)
         scope = try c.decode(Scope.self, forKey: .scope)
         dns = try c.decode(DNSChoice.self, forKey: .dns)
         hasHostlist = try c.decode(Bool.self, forKey: .hasHostlist)
