@@ -35,6 +35,7 @@ struct SettingsView: View {
                 NetworksSection()
                 AdvancedSection()
                 BackupSection()
+                UpdatesSection()
                 AboutSection()
             }
             .navigationTitle("Settings")

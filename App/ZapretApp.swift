@@ -9,6 +9,7 @@ struct ZapretApp: App {
             RootView()
                 .environment(model)
                 .tint(Palette.accent)
+                .checksForUpdates()
                 .task {
                     WidgetSync.update(model)
                     if AppPrefs.shared.startOnLaunch { await model.startOnLaunch() }

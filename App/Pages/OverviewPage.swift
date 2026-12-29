@@ -8,6 +8,7 @@ struct OverviewPage: View {
         ScrollView {
             VStack(spacing: Space.xxl) {
                 Hero()
+                UpdateLink()
                 StatsRow()
                 SetupCard()
                 CheckCard()
