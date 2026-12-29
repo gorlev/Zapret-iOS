@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Shortcuts and Siri:** choose a strategy, or ask whether the bypass is on.
 - **Update notice:** a line on Overview when a new version is out. You can turn it off.
 - **Introduction** on the first start, also in Settings → About, and a launch animation.
+- **Problem report:** Settings → Help makes a text you can send to the developer when Zapret does not work for you. Site names, IP addresses, and Wi-Fi names are taken out, and nothing is sent by itself.
 - **HTTP sites:** Check a site and Find a Strategy also work with plain `http://` addresses.
 
 ### Changed

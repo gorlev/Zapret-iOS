@@ -27,7 +27,7 @@ struct ProblemReportSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.lg) {
-                    Text("Site names, IP addresses, and Wi-Fi names are removed, and nothing is sent until you share it.")
+                    Text("Zapret takes out site names, IP addresses, and Wi-Fi names. Read the text before you share it; nothing is sent by itself.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                     if let text {
