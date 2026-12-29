@@ -1,0 +1,36 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push or update makes the older run pointless.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Logic, translations, and simulator build
+    # The macOS 26 image's default Xcode is a 26.x release.
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Logic checks
+        run: tools/check.sh
+      - name: Translations
+        run: python3 tools/l10n.py check
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Simulator build
+        run: |
+          xcodegen generate
+          xcodebuild -project ZapretiOS.xcodeproj -scheme ZapretiOS -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
+            -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO -quiet build
