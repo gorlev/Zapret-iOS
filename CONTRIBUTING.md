@@ -22,6 +22,7 @@ The interface runs in the simulator without signing; the VPN only runs on a real
 2. **Follow iOS.** Use Apple's controls and system styles, SF Symbols, and the spacing and color tokens in `App/UI/Theme.swift`. Never hard-code colors; use `Palette` and the system colors.
 3. **Mind the extension's limits.** The tunnel extension has about 50 MB of memory, and `tpws` starts once per extension process. Pass big lists to `tpws` as files; never build them in memory in the extension.
 4. **Never edit the generated files.** The Xcode project comes from `project.yml`, and the String Catalogs from `Localization/`.
+5. **Say what changed.** Add a line under *Unreleased* in [CHANGELOG.md](CHANGELOG.md) for anything a user can notice.
 
 ## Checking a change
 

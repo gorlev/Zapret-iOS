@@ -125,7 +125,7 @@ ZapretiOS is not on the App Store. There are two ways to put it on your iPhone o
 
 ### Option 1: Sideload the IPA
 
-Each [release](https://github.com/gorlev/Zapret-iOS/releases/latest) has `Zapret-iOS-<version>.ipa`. It is signed *ad hoc*: it holds no certificate or provisioning profile, only the entitlements it needs, so you re-sign it with your own.
+What changed in each version is in the [changelog](CHANGELOG.md). Each [release](https://github.com/gorlev/Zapret-iOS/releases/latest) has `Zapret-iOS-<version>.ipa`. It is signed *ad hoc*: it holds no certificate or provisioning profile, only the entitlements it needs, so you re-sign it with your own.
 
 1. Download the IPA from the [latest release](https://github.com/gorlev/Zapret-iOS/releases/latest).
 2. Re-sign and install it with a tool that uses **your paid developer certificate**, such as [Feather](https://github.com/khcrysalis/Feather), [Sideloadly](https://sideloadly.io), or [AltStore](https://altstore.io) signed in with a paid developer account.

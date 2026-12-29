@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to Zapret for iOS are recorded here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- **Calls and games:** voice and video calls and online games can work while the bypass is on. Their UDP goes directly to the network, with a switch in Settings. QUIC stays off, so sites still go through the bypass.
+- **Mobile data strategy:** use another strategy on mobile data than on Wi-Fi.
+- **Wi-Fi networks without the bypass:** name networks on which the bypass stays off.
+- **Strategy watch:** a notification and a card on Overview when your strategy stops opening your sites.
+- **Backup:** export settings, strategies, sites, and subscriptions to one file and import them again. ZapretMac's files work too.
+- **Downloaded and uploaded** amounts on Overview.
+- **Shortcuts and Siri:** choose a strategy, or ask whether the bypass is on.
+- **Update notice:** a line on Overview when a new version is out. You can turn it off.
+- **Introduction** on the first start, also in Settings → About, and a launch animation.
+- **HTTP sites:** Check a site and Find a Strategy also work with plain `http://` addresses.
+
+### Changed
+
+- Find a Strategy is at the top of the Strategies page, and keeps the screen on while it tests.
+- UDP that the bypass does not carry is refused at once, so apps fall back to TCP faster.
+- Buttons and switches are easier to see in dark mode.
+- Texts name the device correctly on iPad.
+
+### Fixed
+
+- Control Center and Siri start your own strategy after a scan, not the last one tested.
+- Leaving Zapret during a scan ends it cleanly and puts your strategy back.
+- Scans and restarts no longer get in the way of Keep the bypass on.
+- A redirect to a provider's block page no longer counts as an open site, and a site's own error is no longer shown as a block.
+- Settings changed while the bypass is off also apply when it is started from Control Center or Siri.
+- The log file stays small.
+
+## [1.0.0] - 2026-11-26
+
+The first release: one switch, ten built-in strategies and your own, Find a Strategy, site lists and subscriptions, encrypted DNS, a widget, a Control Center switch, Shortcuts, and eight languages.
+
+[Unreleased]: https://github.com/gorlev/Zapret-iOS/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/gorlev/Zapret-iOS/releases/tag/v1.0.0
