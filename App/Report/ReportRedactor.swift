@@ -22,7 +22,7 @@ nonisolated struct ReportRedactor {
     private var placeholders: [String: String] = [:]
     private var counts: [Kind: Int] = [:]
     /// The person's own names, the longest first.
-    private let known: [(text: String, kind: Kind)]
+    private let known: [(text: String, folded: String, kind: Kind)]
 
     /// `sites`: anything the person typed or opened: names, addresses, whole URLs,
     /// or several with spaces between. `flags`: every strategy, for the names in it.
@@ -39,6 +39,7 @@ nonisolated struct ReportRedactor {
         known = all
             .filter { !$0.text.isEmpty && ($0.kind == .wifi || !Self.local.contains($0.text)) }
             .sorted { ($0.text.count, $0.text) > ($1.text.count, $1.text) }
+            .map { (text: $0.text, folded: Self.fold($0.text), kind: $0.kind) }
     }
 
     // MARK: - What a report uses
@@ -109,9 +110,10 @@ nonisolated struct ReportRedactor {
     }
 
     private mutating func hideKnown(_ text: inout String) {
-        for (name, kind) in known where text.range(of: name, options: .caseInsensitive) != nil {
+        let folded = Self.fold(text)
+        for (name, plain, kind) in known where folded.contains(plain) {
             // Short names only as whole words, or "on" would match in "connection".
-            let word = NSRegularExpression.escapedPattern(for: name)
+            let word = Self.anySpelling(of: name)
             let pattern = name.count >= 5 ? word : #"(?<![\p{L}\p{N}])"# + word + #"(?![\p{L}\p{N}])"#
             replace(pattern, in: &text, ignoringCase: true) { $0.mark(.hide(kind, $1[0])) }
         }
@@ -274,6 +276,9 @@ nonisolated struct ReportRedactor {
             if key.hasPrefix("*.") { key.removeFirst(2) }
             key = key.trimmingCharacters(in: CharacterSet(charactersIn: ".[]"))
         }
+        // Every spelling of a name is the same name. Site names with dots are not:
+        // müller.de and muller.de are two sites.
+        if kind == .wifi || !key.contains(".") { key = Self.fold(key) }
         key = "\(kind.rawValue) \(key)"
         if let old = placeholders[key] { return old }
         counts[kind, default: 0] += 1
@@ -305,6 +310,28 @@ nonisolated struct ReportRedactor {
     }
 
     // MARK: - Reading words
+
+    /// Lowercase and without accents. The dotless ı has no accent to lose, so it is named.
+    private static func fold(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).replacingOccurrences(of: "ı", with: "i")
+    }
+
+    /// A pattern for a name with or without its accents: "Yılmaz" is also "YILMAZ" and "yilmaz".
+    private static func anySpelling(of name: String) -> String {
+        name.map { character in
+            let plain = fold(String(character))
+            let forms = Set([String(character), plain] + (spellings[plain] ?? [])).filter { !$0.isEmpty }
+            return "(?:" + forms.sorted().map(NSRegularExpression.escapedPattern(for:)).joined(separator: "|") + ")"
+        }.joined()
+    }
+
+    /// Letters people often type without their accent, in the app's languages, and
+    /// the Turkish i, which changes case in its own way: a lowercased İ can be two characters.
+    private static let spellings: [String: [String]] = [
+        "i": ["ı", "I", "İ", "i\u{307}", "ì", "í", "î", "ï"], "s": ["ş"], "g": ["ğ"], "c": ["ç"],
+        "o": ["ö", "ò", "ó", "ô", "õ"], "u": ["ü", "ù", "ú", "û"], "a": ["ä", "à", "á", "â", "ã"],
+        "e": ["è", "é", "ê", "ë"], "n": ["ñ"], "е": ["ё"],
+    ]
 
     /// One line, in one Unicode form, without invisible characters and without marks.
     private static func clean(_ text: String) -> String {

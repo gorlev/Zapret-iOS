@@ -93,6 +93,19 @@ expect(one("deny for wiki", flags: [["--hostlist-domains", "wiki"]]), "deny for 
 expect(one("127.0.0.1:80 10.1.1.1", sites: ["127.0.0.1", "10.1.1.1/32"]), "127.0.0.1:80 ip-1")
 expect(one("site-1 is typed", sites: ["site"]), "site-1 is typed")
 
+// In every spelling: the Turkish i changes case in its own way, and people leave accents out
+for name in ["Ayşe Yılmaz", "AYŞE YILMAZ", "ayşe yılmaz", "ayse yilmaz", "Ayse YILMAZ", "AYSE YILMAZ"] {
+    expect(one("Joined \(name) now", wifi: ["Ayşe Yılmaz"]), "Joined wifi-1 now")
+    expect(one("Joined \(name) now", wifi: ["Ayse Yilmaz"]), "Joined wifi-1 now")
+}
+for name in ["İnci Işık", "inci ışık", "INCI ISIK", "İNCİ IŞIK", "İnci Işık".lowercased()] {
+    expect(one("Joined \(name) now", wifi: ["İnci Işık"]), "Joined wifi-1 now")
+}
+expect(one("Ev Ağı, EV AĞI, ev agi and evin", wifi: ["Ev Ağı", "Ev"]), "wifi-1, wifi-1, wifi-1 and evin")
+expect(one("Café CAFE", wifi: ["cafe"]), "wifi-1 wifi-1")
+expect(one("yazıcı YAZICI yazici", sites: ["yazıcı"]), "site-1 site-1 site-1")
+expect(one("müller.de muller.de", sites: ["müller.de"]), "site-1 site-2")
+
 // Marks in the text itself are not taken for ours
 expect(one("a\u{F0000}b example.com"), "ab site-1")
 

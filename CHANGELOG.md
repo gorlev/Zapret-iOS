@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- **Problem report:** Wi-Fi and site names are taken out in every spelling: with or without accents, and in capitals with the Turkish İ and I.
+
 ## [1.1.0] - 2026-12-30
 
 ### Added
