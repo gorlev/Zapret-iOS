@@ -90,9 +90,9 @@ enum Space {
     static let xl: CGFloat = 20
     static let xxl: CGFloat = 24
     static let section: CGFloat = 32
-    static let margin: CGFloat = 20
+    nonisolated static let margin: CGFloat = 20
     /// The widest a column of cards or rows gets, so lines stay readable on iPad.
-    static let column: CGFloat = 640
+    nonisolated static let column: CGFloat = 640
 }
 
 extension UIDevice {
