@@ -89,6 +89,7 @@ struct SitesPage: View {
                     .onSubmit(add)
                 Button("Add", action: add)
                     .buttonStyle(.borderedProminent)
+                    .tint(Palette.accent)
                     .disabled(isEmpty(IPRanges.route(draft)))
             }
         } footer: {

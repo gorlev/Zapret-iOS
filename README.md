@@ -102,12 +102,12 @@ iOS does not let an app run command-line tools or change the system proxy. Zapre
     <td align="center"><sub><b>Sites:</b> lists, subscriptions, and IP ranges</sub></td>
   </tr>
   <tr>
-    <td width="33%"><img src="docs/images/overview-light.png" alt="Overview page in light mode while the bypass is on"></td>
+    <td width="33%"><img src="docs/images/welcome-light.png" alt="The introduction on the first start: what Zapret does and how it treats your data"></td>
     <td width="33%"><img src="docs/images/overview-dark.png" alt="Overview page in dark mode while the bypass is on"></td>
     <td width="33%"><img src="docs/images/settings-light.png" alt="Settings: accent color, start options, log, and network sharing"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Overview:</b> light</sub></td>
+    <td align="center"><sub><b>Introduction</b> on the first start</sub></td>
     <td align="center"><sub><b>Overview:</b> dark</sub></td>
     <td align="center"><sub><b>Settings</b></sub></td>
   </tr>

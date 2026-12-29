@@ -19,6 +19,8 @@ struct Theme: Identifiable, Hashable {
     var accent: Color { Color(hex: shades.base) }
     /// Accent-colored text and symbols: the deep shade in light mode, the light shade in dark mode.
     var accentText: Color { Color(light: shades.deep, dark: shades.light) }
+    /// Buttons and switches: the accent, lighter in dark mode so its text can be read on gray.
+    var tint: Color { Color(light: shades.base, dark: shades.light) }
     var onAccent: Color { darkText ? Color(hex: 0x16161C) : .white }
     /// The power button's fill while on.
     var heroFill: LinearGradient {
@@ -72,6 +74,8 @@ enum Palette {
     static var accent: Color { ThemeStore.shared.theme.accent }
     /// Accent-colored text and symbols: the deep shade in light mode, the light shade in dark mode.
     static var accentText: Color { ThemeStore.shared.theme.accentText }
+    /// The app's tint. Filled buttons set `.tint(Palette.accent)` themselves: white text needs the darker shade.
+    static var tint: Color { ThemeStore.shared.theme.tint }
     static var onAccent: Color { ThemeStore.shared.theme.onAccent }
     /// The power button's fill while on, like the app icon.
     static var heroFill: LinearGradient { ThemeStore.shared.theme.heroFill }

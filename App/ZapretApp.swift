@@ -14,7 +14,7 @@ struct ZapretApp: App {
             FirstView()
                 .launchCurtain()
                 .environment(model)
-                .tint(Palette.accent)
+                .tint(Palette.tint)
                 .checksForUpdates()
                 .task {
                     WidgetSync.update(model)

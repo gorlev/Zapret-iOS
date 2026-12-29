@@ -89,6 +89,7 @@ struct WelcomeView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.glassProminent)
+            .tint(Palette.accent)
             .disabled(page == .start && (model.state == .starting || model.state == .stopping))
 
             // Keeps its height on the other pages, so the big button stays in place.
@@ -141,7 +142,7 @@ private struct WelcomePage<Art: View, More: View>: View {
                 art.frame(height: 176)
                 VStack(spacing: Space.md) {
                     Text(title)
-                        .font(.largeTitle.weight(.bold))
+                        .font(.title.weight(.bold))
                         .accessibilityAddTraits(.isHeader)
                     Text(text)
                         .font(.body)

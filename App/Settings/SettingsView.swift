@@ -48,7 +48,7 @@ struct SettingsView: View {
                 }
             }
         }
-        .tint(store.theme.accent)
+        .tint(store.theme.tint)
     }
 }
 

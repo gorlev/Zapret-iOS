@@ -20,7 +20,7 @@ struct PacketScene: View {
     private func scene(at time: Double) -> some View {
         GeometryReader { area in
             let width = area.size.width, middle = area.size.height / 2
-            let split = ramp(time, 0.24, 0.34) - ramp(time, 0.68, 0.78)
+            let split = ramp(time, 0.24, 0.34) - ramp(time, 0.56, 0.66)
             let arrived = ramp(time, 0.82, 0.88) - ramp(time, 0.96, 1)
             let x = 28 + (width - 56) * ramp(time, 0.08, 0.86)
             let visible = ramp(time, 0.04, 0.12) - ramp(time, 0.8, 0.86)

@@ -323,6 +323,7 @@ private struct CheckCard: View {
                     .onSubmit(check)
                 Button("Check", action: check)
                     .buttonStyle(.borderedProminent)
+                    .tint(Palette.accent)
                     .disabled(checking || address.isEmpty)
             }
             if checking {

@@ -126,6 +126,7 @@ struct FinderSheet: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Palette.accent)
                         .disabled(FinderProbe.urls(from: sitesText).isEmpty)
                     }
                 }

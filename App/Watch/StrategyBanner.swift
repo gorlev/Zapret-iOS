@@ -38,6 +38,7 @@ struct StrategyBanner: View {
     @ViewBuilder private func buttons(_ outage: StrategyWatch.Outage) -> some View {
         Button("Find a Strategy", systemImage: "wand.and.sparkles") { store.openFinder(for: outage.sites) }
             .buttonStyle(.borderedProminent)
+            .tint(Palette.accent)
         Button("Dismiss") { withAnimation { store.dismiss() } }
             .buttonStyle(.bordered)
     }
