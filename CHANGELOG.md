@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-30
+
 ### Added
 
 - **Calls and games:** voice and video calls and online games can work while the bypass is on. Their UDP goes directly to the network, with a switch in Settings. QUIC stays off, so sites still go through the bypass.
@@ -44,5 +46,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 The first release: one switch, ten built-in strategies and your own, Find a Strategy, site lists and subscriptions, encrypted DNS, a widget, a Control Center switch, Shortcuts, and eight languages.
 
-[Unreleased]: https://github.com/gorlev/Zapret-iOS/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/gorlev/Zapret-iOS/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gorlev/Zapret-iOS/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/gorlev/Zapret-iOS/releases/tag/v1.0.0

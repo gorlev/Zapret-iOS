@@ -107,10 +107,12 @@ Zapret for iOS runs `tpws` inside a **local VPN** on your device, so it works in
 
 You need **iOS 26** or later and a **paid Apple Developer Program membership**. Zapret is not on the App Store, and a free Apple ID will not work: Apple does not let one sign the VPN extension the bypass runs in.
 
-### Sideload the IPA
+### Option 1: Sideload the IPA
 
 1. Download the IPA from the [latest release](https://github.com/gorlev/Zapret-iOS/releases/latest). It is signed *ad hoc*, without a certificate, so you sign it with your own.
-2. Install it with [Feather](https://github.com/khcrysalis/Feather), [Sideloadly](https://sideloadly.io), or [AltStore](https://altstore.io), using **your paid developer certificate**.
+2. Sign and install it with **your paid developer certificate**, using one of these:
+   - **[Preen](https://github.com/gorlev/Preen)**, a Mac app by the same author. Import your certificate and profile under *Signing*. Signing in with an Apple ID is not enough here, because it does not turn on Network Extensions.
+   - [Feather](https://github.com/khcrysalis/Feather), [Sideloadly](https://sideloadly.io), or [AltStore](https://altstore.io).
 3. Keep these capabilities for the app and both extensions (`ZapretTunnel` and `ZapretWidgets`):
    - **Network Extensions → Packet Tunnel**
    - **App Groups**, with any group name
@@ -118,7 +120,7 @@ You need **iOS 26** or later and a **paid Apple Developer Program membership**. 
 
 If the switch does not start, look at **Log → Tunnel**: a missing capability shows up there. Shared "wildcard" certificates usually lack them.
 
-### Build from source
+### Option 2: Build from source
 
 You need a Mac with **Xcode 26** or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`), and your developer account added in Xcode. Connect your iPhone or iPad with a cable, turn on **Developer Mode**, then:
 
