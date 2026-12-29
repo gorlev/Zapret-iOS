@@ -9,7 +9,10 @@ struct OverviewPage: View {
             VStack(spacing: Space.xxl) {
                 Hero()
                 UpdateLink()
-                StatsRow()
+                VStack(spacing: Space.md) {
+                    StatsRow()
+                    TrafficRow()
+                }
                 SetupCard()
                 CheckCard()
                 if !model.hostsSeen.isEmpty { RecentSitesCard() }
@@ -159,20 +162,27 @@ private struct StatsRow: View {
             StatTile(title: "Sites seen", symbol: "globe",
                      value: model.isOn ? model.hostsSeen.count.formatted() : "—")
         }
+        // Tiles share the height of the one with the longest title.
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 
-private struct StatTile: View {
+struct StatTile: View {
     let title: LocalizedStringKey
     let symbol: String
     let value: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            Label(title, systemImage: symbol)
+            // The symbol has its own line, so a long title gets the tile's whole width.
+            Image(systemName: symbol)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .lineLimit(1)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
                 .minimumScaleFactor(0.8)
             Text(value)
                 .font(.title2.weight(.semibold))
@@ -181,7 +191,7 @@ private struct StatTile: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(Space.md)
         .card()
         .accessibilityElement(children: .combine)
