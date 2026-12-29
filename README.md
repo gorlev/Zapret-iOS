@@ -133,6 +133,7 @@ What changed in each version is in the [changelog](CHANGELOG.md). Each [release]
 3. Make sure the tool keeps these capabilities for the app *and* both extensions (`ZapretTunnel` and `ZapretWidgets`):
    - **Network Extensions → Packet Tunnel**
    - **App Groups** (any group name; the app reads it from its own profile)
+   - **Access Wi-Fi Information**, for the app only. It is optional: without it, Zapret cannot offer the name of the Wi-Fi you are on, and you type it instead.
 4. Open Zapret and tap the switch. iOS asks to add a VPN configuration: allow it.
 
 > [!IMPORTANT]
@@ -199,6 +200,7 @@ To touch only some sites, switch *Sites* to **My list** and add them on the Site
   - encrypted DNS lookups to the provider you pick (Cloudflare or Google) while the bypass is on;
   - at most once a day, a request to GitHub for the latest release number, with nothing about you or your iPhone in it (**Settings → Updates** turns it off);
   - only if you turn on *Tell me when my strategy stops working*: opening at most two of your sites about every 30 minutes and after a network change, and `iana.org` when one of them fails.
+- **The name of the Wi-Fi you are on** is read only while Settings is open, to offer it for *Wi-Fi without the bypass*. It is kept only if you add it.
 - **A problem report goes nowhere by itself.** It is made on your iPhone when you open it, shows exactly what it will share, and replaces names and addresses with `site-1`, `ip-1`, and `wifi-1`.
 - **Built from source.** `tpws` and `hev-socks5-tunnel` are compiled from the vendored sources during the build; the repository contains no prebuilt binaries.
 

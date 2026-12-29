@@ -1,3 +1,4 @@
+import NetworkExtension
 import SwiftUI
 
 /// Settings > Networks: another strategy on mobile data, and Wi-Fi networks
@@ -6,6 +7,9 @@ struct NetworksSection: View {
     @Environment(AppModel.self) private var model
     @Bindable private var prefs = AppPrefs.shared
     @State private var newName = ""
+    /// The Wi-Fi this device is on. iOS tells it to an app with a VPN configuration, without asking for the location.
+    @State private var currentName: String?
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var networks = model.networks
@@ -39,6 +43,17 @@ struct NetworksSection: View {
                     .foregroundStyle(prefs.keepOn ? .primary : .secondary)
             }
             .onDelete { networks.wifiOff.remove(atOffsets: $0) }
+            if let currentName, let names = WiFiNames.adding(currentName, to: networks.wifiOff) {
+                Button { networks.wifiOff = names } label: {
+                    Label {
+                        Text("Add “\(currentName)”")
+                        Text("The Wi-Fi you are on now")
+                    } icon: {
+                        Image(systemName: "wifi")
+                    }
+                }
+                .disabled(!prefs.keepOn)
+            }
             AdaptiveRow {
                 TextField("Wi-Fi name", text: $newName)
                     .textInputAutocapitalization(.never)
@@ -54,11 +69,23 @@ struct NetworksSection: View {
             Text("Wi-Fi without the bypass")
         } footer: {
             if prefs.keepOn {
-                Text("iOS turns the bypass off on these networks and back on when you leave them. Enter each name exactly as Wi-Fi settings show it. If you turn the bypass on while you are on one of them, iOS turns it off again, so remove the name first. To stop it from coming back on other networks, turn off Keep the bypass on.")
+                VStack(alignment: .leading, spacing: Space.sm) {
+                    Text("iOS turns the bypass off on these networks and back on when you leave them. Enter each name exactly as Wi-Fi settings show it. If you turn the bypass on while you are on one of them, iOS turns it off again, so remove the name first. To stop it from coming back on other networks, turn off Keep the bypass on.")
+                    Text("If you do not remember a name, Settings → Wi-Fi → Edit lists the networks this device knows.")
+                }
             } else {
                 Text("Turn on Keep the bypass on to use this list. iOS then turns the bypass off on these networks and back on when you leave them.")
             }
         }
+        .task(id: scenePhase) { if scenePhase == .active { currentName = await Self.currentWiFi() } }
+    }
+
+    private static func currentWiFi() async -> String? {
+        #if DEBUG
+        // The simulator has no Wi-Fi of its own.
+        if let sample = ProcessInfo.processInfo.environment["ZAPRET_WIFI_SAMPLE"] { return sample }
+        #endif
+        return await NEHotspotNetwork.fetchCurrent()?.ssid
     }
 
     private func add() {

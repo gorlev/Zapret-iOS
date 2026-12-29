@@ -46,7 +46,7 @@
       "other": "%lld strategies open every site."
     },
     "%lld strategies open %@.": {
-      "one": "1 strategy opens %@.",
+      "one": "1 strategy opens %2$@.",
       "other": "%lld strategies open %@."
     },
     "%lld HTTP tricks": {

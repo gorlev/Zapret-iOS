@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - **Calls and games:** voice and video calls and online games can work while the bypass is on. Their UDP goes directly to the network, with a switch in Settings. QUIC stays off, so sites still go through the bypass.
 - **Mobile data strategy:** use another strategy on mobile data than on Wi-Fi.
-- **Wi-Fi networks without the bypass:** name networks on which the bypass stays off.
+- **Wi-Fi networks without the bypass:** name networks on which the bypass stays off. Settings offers the one you are on.
 - **Strategy watch:** a notification and a card on Overview when your strategy stops opening your sites.
 - **Backup:** export settings, strategies, sites, and subscriptions to one file and import them again. ZapretMac's files work too.
 - **Downloaded and uploaded** amounts on Overview.
@@ -25,10 +25,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Find a Strategy is at the top of the Strategies page, and keeps the screen on while it tests.
 - UDP that the bypass does not carry is refused at once, so apps fall back to TCP faster.
 - Buttons and switches are easier to see in dark mode.
-- Texts name the device correctly on iPad.
+- iPad: the introduction sits in the middle of the screen, Sites keeps a readable width, Find a Strategy has more room, and texts name the device correctly. ⌘N makes a new strategy and ⌘, opens Settings.
+- Every page works with the largest text sizes.
+- VoiceOver says what is on, what works, and when the bypass changes. Swipe and menu actions are available to it too.
+- Accent color names are translated.
 
 ### Fixed
 
+- Find a Strategy no longer crashes when it shows its result in Turkish, or in other languages when exactly one strategy works.
 - Control Center and Siri start your own strategy after a scan, not the last one tested.
 - Leaving Zapret during a scan ends it cleanly and puts your strategy back.
 - Scans and restarts no longer get in the way of Keep the bypass on.

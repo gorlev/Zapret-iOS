@@ -32,6 +32,27 @@ def specs(text):
     return c
 
 
+def arguments(text):
+    """Which argument each placeholder reads, and as what. The wrong type crashes the app."""
+    found, order = {}, 0
+    for m in SPEC.finditer(text):
+        if m.group(3):
+            continue
+        if m.group(1):
+            index = int(m.group(1))
+        else:
+            order += 1
+            index = order
+        found[index] = "@" if m.group(2) == "@" else "f" if m.group(2) in ("lf", "f") else "lld"
+    return found
+
+
+def misread(text, source):
+    """True when a form reads an argument the English text passes as another type."""
+    given = arguments(source)
+    return any(given.get(index) != kind for index, kind in arguments(text).items())
+
+
 def load(name):
     with open(os.path.join(LOC, f"{name}.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -74,11 +95,15 @@ def check(lang, en, allow_missing=False):
                 got = specs(text)
                 if any(got[k] > allowed[k] for k in got) or any(got[k] != allowed[k] for k in allowed if k != "lld"):
                     errors.append(f"{lang}: {key!r} [{cat}] placeholders {dict(got)} vs English {dict(allowed)}")
+                elif misread(text, src["other"]):
+                    errors.append(f"{lang}: {key!r} [{cat}] needs numbered placeholders (%1$lld, %2$@): {text!r}")
         else:
             if not isinstance(val, str) or not val.strip():
                 errors.append(f"{lang}: {key!r} is empty or not a string")
             elif specs(val) != specs(src):
                 errors.append(f"{lang}: {key!r} placeholders {dict(specs(val))} vs English {dict(specs(src))}")
+            elif misread(val, src):
+                errors.append(f"{lang}: {key!r} needs numbered placeholders (%1$@, %2$lld): {val!r}")
             else:
                 # A value far longer or shorter than its English is usually a
                 # value written under the wrong key. Catches a block shifted by one.
@@ -143,7 +168,9 @@ def main():
         status(en)
     elif cmd == "check":
         langs = rest or LANGS
-        errors = [e for lang in langs for e in check(lang, en, allow)]
+        errors = [f"en: {key!r} [{cat}] needs numbered placeholders" for key, src in en.items() if isinstance(src, dict)
+                  for cat, text in src.items() if misread(text, src["other"])]
+        errors += [e for lang in langs for e in check(lang, en, allow)]
         print("\n".join(errors) if errors else f"PASS l10n: {', '.join(langs)} match en.json ({len(en)} keys)")
         sys.exit(1 if errors else 0)
     elif cmd == "missing" and len(rest) == 1:
