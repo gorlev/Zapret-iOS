@@ -9,5 +9,9 @@ struct BypassShortcuts: AppShortcutsProvider {
                     shortTitle: "Turn Bypass Off", systemImageName: "power.dotted")
         AppShortcut(intent: ToggleBypassIntent(), phrases: ["Toggle \(.applicationName)"],
                     shortTitle: "Toggle Bypass", systemImageName: "shield.lefthalf.filled")
+        AppShortcut(intent: SetStrategyIntent(), phrases: ["Choose a \(.applicationName) strategy"],
+                    shortTitle: "Set Strategy", systemImageName: "slider.horizontal.3")
+        AppShortcut(intent: GetBypassStatusIntent(), phrases: ["Is \(.applicationName) on"],
+                    shortTitle: "Get Bypass Status", systemImageName: "questionmark.circle")
     }
 }

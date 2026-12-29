@@ -27,7 +27,14 @@ final class AppModel {
     private(set) var tunnelLog: [String] = []
 
     /// The chosen strategy as stored: a preset id or "custom:<UUID>". Use `selection`.
-    var presetID: String { didSet { save(); restartIfRunning() } }
+    var presetID: String {
+        didSet {
+            // Already stored: nothing changed, or a shortcut chose it and restarts the bypass itself.
+            guard presetID != AppGroup.defaults.string(forKey: "presetID") else { return }
+            save()
+            restartIfRunning()
+        }
+    }
     /// Strategies the person made (AppModel+Strategies.swift).
     var customStrategies: [CustomStrategy] { didSet { CustomStrategy.save(customStrategies) } }
     var scope: Scope { didSet { save(); restartIfRunning() } }
@@ -71,6 +78,9 @@ final class AppModel {
         lists.onChange = { [weak self] in self?.restartIfRunning() }
         networks.onChange = { [weak self] in self?.restartIfRunning() }
         loadTask = Task { await loadManager() }
+        NotificationCenter.default.addObserver(forName: .strategyChosenOutside, object: nil, queue: nil) { [weak self] _ in
+            MainActor.assumeIsolated { self?.adoptStoredStrategy() }
+        }
         #if DEBUG
         // Screenshots for the README: ZAPRET_DEMO=on shows a running bypass
         // with sample counts, since the VPN cannot run in the simulator.
@@ -332,6 +342,7 @@ final class AppModel {
     func beginTrials() async {
         if onBeforeTrials == nil { onBeforeTrials = isOn }
         restartPending = false
+        BypassControl.isScanning = true
         // Otherwise iOS reconnects between the tries, and the sites meant to
         // open directly go through the bypass.
         if let manager { await BypassControl.disarmOnDemand(manager) }
@@ -380,6 +391,7 @@ final class AppModel {
     func endTrials() async {
         guard let wasOn = onBeforeTrials else { return }
         onBeforeTrials = nil
+        defer { BypassControl.isScanning = false }
         await stopTunnelAndWait()
         trialArguments = nil
         state = .stopped
