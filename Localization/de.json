@@ -23,15 +23,9 @@
   "%lld of %lld tried…": "%lld von %lld getestet …",
   "Stopped after %lld of %lld.": "Nach %lld von %lld gestoppt.",
   "No strategy opened every site.": "Keine Strategie öffnet alle Websites.",
-  "%lld strategies open every site.": {
-    "one": "1 Strategie öffnet alle Websites.",
-    "other": "%lld Strategien öffnen alle Websites."
-  },
+  "%lld strategies open every site.": {"one": "1 Strategie öffnet alle Websites.", "other": "%lld Strategien öffnen alle Websites."},
   "No strategy opened %@.": "Keine Strategie öffnet %@.",
-  "%lld strategies open %@.": {
-    "one": "1 Strategie öffnet %@.",
-    "other": "%lld Strategien öffnen %@."
-  },
+  "%lld strategies open %@.": {"one": "1 Strategie öffnet %@.", "other": "%lld Strategien öffnen %@."},
   "In use": "Aktiv",
   "Use": "Nutzen",
   "Works in browsers; some older apps may not get through.": "Funktioniert im Browser; manche ältere Apps kommen evtl. nicht durch.",
@@ -103,30 +97,18 @@
   "How tpws changes your traffic so the filter cannot read it.": "So verändert tpws deinen Datenverkehr, damit der Filter ihn nicht erkennt.",
   "Your list is empty. Add sites on the Sites page, or choose All sites.": "Deine Liste ist leer. Füge im Bereich „Websites“ welche hinzu oder wähle „Alle Websites“.",
   "Every site goes through the bypass.": "Alle Websites laufen über die Umgehung.",
-  "Only the %lld sites in your list.": {
-    "one": "Nur die eine Website in deiner Liste.",
-    "other": "Nur die %lld Websites in deiner Liste."
-  },
+  "Only the %lld sites in your list.": {"one": "Nur die eine Website in deiner Liste.", "other": "Nur die %lld Websites in deiner Liste."},
   "All sites": "Alle Websites",
   "My list": "Meine Liste",
   "Check a site": "Website prüfen",
   "Check": "Prüfen",
   "Recent sites": "Zuletzt geprüft",
   "My List": "Meine Liste",
-  "Added %lld sites.": {
-    "one": "1 Website hinzugefügt.",
-    "other": "%lld Websites hinzugefügt."
-  },
+  "Added %lld sites.": {"one": "1 Website hinzugefügt.", "other": "%lld Websites hinzugefügt."},
   "Add": "Hinzufügen",
   "Use My List": "Meine Liste verwenden",
-  "%lld sites": {
-    "one": "1 Website",
-    "other": "%lld Websites"
-  },
-  "%lld IP addresses": {
-    "one": "1 IP-Adresse",
-    "other": "%lld IP-Adressen"
-  },
+  "%lld sites": {"one": "1 Website", "other": "%lld Websites"},
+  "%lld IP addresses": {"one": "1 IP-Adresse", "other": "%lld IP-Adressen"},
   "Delete": "Löschen",
   "Update Now": "Jetzt aktualisieren",
   "Subscriptions": "Abos",
@@ -137,10 +119,7 @@
   "Added Automatically": "Automatisch hinzugefügt",
   "Clear All": "Alle entfernen",
   "Works with My list. All sites already changes every site, so there is nothing to add.": "Funktioniert mit „Meine Liste“. Bei „Alle Websites“ wird ohnehin jede Website verändert, da gibt es nichts hinzuzufügen.",
-  "tpws adds a site after %lld failed connections within a minute.": {
-    "one": "tpws fügt eine Website hinzu, sobald eine Verbindung innerhalb einer Minute scheitert.",
-    "other": "tpws fügt eine Website hinzu, wenn %lld Verbindungen innerhalb einer Minute scheitern."
-  },
+  "tpws adds a site after %lld failed connections within a minute.": {"one": "tpws fügt eine Website hinzu, sobald eine Verbindung innerhalb einer Minute scheitert.", "other": "tpws fügt eine Website hinzu, wenn %lld Verbindungen innerhalb einer Minute scheitern."},
   "Move to Sites to Unblock": "In „Entsperren“ verschieben",
   "Move to Never Touch": "In „Ausnahmen“ verschieben",
   "Nothing Excluded": "Keine Ausnahmen",
@@ -232,16 +211,13 @@
   "Split at %@": "Split bei %@",
   "Disorder": "Disorder",
   "OOB byte": "OOB-Byte",
-  "%lld HTTP tricks": {
-    "one": "1 HTTP-Trick",
-    "other": "%lld HTTP-Tricks"
-  },
+  "%lld HTTP tricks": {"one": "1 HTTP-Trick", "other": "%lld HTTP-Tricks"},
   "+%lld more": "+%lld weitere",
   "No changes to traffic": "Keine Änderungen am Datenverkehr",
   "Bypass is on": "Umgehung ist an",
   "Bypass is off": "Umgehung ist aus",
   "Off": "Aus",
-  "On this iPhone": "Auf diesem iPhone",
+  "On this device": "Auf diesem Gerät",
   "The tunnel stopped.": "Der Tunnel wurde beendet.",
   "The tunnel did not start in time": "Der Tunnel wurde nicht rechtzeitig gestartet",
   "The tunnel stopped": "Der Tunnel wurde beendet",
@@ -256,15 +232,9 @@
   "Try %lld of %lld…": "Versuch %lld von %lld …",
   "Putting your strategy back…": "Deine Strategie wird wiederhergestellt …",
   "Deleted %@": "%@ gelöscht",
-  "Deleted %lld sites": {
-    "one": "1 Website gelöscht",
-    "other": "%lld Websites gelöscht"
-  },
+  "Deleted %lld sites": {"one": "1 Website gelöscht", "other": "%lld Websites gelöscht"},
   "Cleared the automatic list": "Automatische Liste geleert",
-  "Deleted %lld subscriptions": {
-    "one": "1 Abo gelöscht",
-    "other": "%lld Abos gelöscht"
-  },
+  "Deleted %lld subscriptions": {"one": "1 Abo gelöscht", "other": "%lld Abos gelöscht"},
   "A text file with one domain per line, like zapret's lists. Lines starting with # are skipped, and gzip files work. Zapret downloads it again every day.": "Eine Textdatei mit einer Domain pro Zeile, wie die Listen von zapret. Zeilen mit # am Anfang werden übersprungen, gzip-Dateien funktionieren. Zapret lädt sie jeden Tag neu.",
   "A text file with one IP address or range per line, like 203.0.113.0/24 or 2001:db8::/32. Lines starting with # are skipped, and gzip files work. Zapret downloads it again every day.": "Eine Textdatei mit einer IP-Adresse oder einem Bereich pro Zeile, z. B. 203.0.113.0/24 oder 2001:db8::/32. Zeilen mit # am Anfang werden übersprungen, gzip-Dateien funktionieren. Zapret lädt sie jeden Tag neu.",
   "Nothing yet": "Noch nichts",
@@ -278,9 +248,9 @@
   "Copy Command": "Befehl kopieren",
   "Stopping…": "Wird beendet …",
   "The bypass stopped": "Die Umgehung wurde beendet",
-  "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.": "Tippe auf den Schalter. Danach läuft der Datenverkehr aller Apps als lokales VPN über tpws auf diesem iPhone.",
+  "Tap the button. Every app's traffic then goes through tpws on this device, as a local VPN.": "Tippe auf den Schalter. Danach läuft der Datenverkehr aller Apps als lokales VPN über tpws auf diesem Gerät.",
   "Setting up the local VPN and tpws.": "Lokales VPN und tpws werden eingerichtet.",
-  "Every app goes through tpws with %@. Nothing leaves this iPhone through a server.": "Alle Apps laufen mit %@ über tpws. Nichts läuft über einen fremden Server.",
+  "Every app goes through tpws with %@. Nothing leaves this device through a server.": "Alle Apps laufen mit %@ über tpws. Nichts läuft über einen fremden Server.",
   "Encrypted DNS": "Verschlüsseltes DNS",
   "Looks up site names over HTTPS, so DNS blocks do not apply.": "Löst Websitenamen über HTTPS auf, DNS-Sperren greifen daher nicht.",
   "Opens the address through the bypass.": "Öffnet die Adresse über die Umgehung.",
@@ -292,7 +262,7 @@
   "No sites. Type one above.": "Keine Websites. Gib oben eine ein.",
   "Add a site or IP range never to touch": "Website oder IP-Bereich als Ausnahme hinzufügen",
   "Add sites or IP addresses": "Websites oder IP-Adressen hinzufügen",
-  "These lists hold %lld entries. The VPN on iPhone has little memory, so very large lists can keep it from starting. Turn off the ones you do not need.": "Diese Listen enthalten %lld Einträge. Das VPN hat auf dem iPhone wenig Speicher, sehr große Listen können den Start verhindern. Schalte aus, was du nicht brauchst.",
+  "These lists hold %lld entries. The VPN on iOS has little memory, so very large lists can keep it from starting. Turn off the ones you do not need.": "Diese Listen enthalten %lld Einträge. Das VPN hat unter iOS wenig Speicher, sehr große Listen können den Start verhindern. Schalte aus, was du nicht brauchst.",
   "Import from File…": "Aus Datei importieren …",
   "Paste Sites": "Websites einsetzen",
   "Update Subscriptions": "Abos aktualisieren",
@@ -308,7 +278,7 @@
   "Delete Strategy": "Strategie löschen",
   "Deleted “%@”": "„%@“ gelöscht",
   "Edit Strategy": "Strategie bearbeiten",
-  "On iPhone, an out-of-band byte and disorder together break connections. Turn on only one of them.": "Auf dem iPhone brechen Out-of-Band-Byte und Disorder zusammen die Verbindungen ab. Schalte nur eines von beiden ein.",
+  "On iOS, an out-of-band byte and disorder together break connections. Turn on only one of them.": "Unter iOS brechen Out-of-Band-Byte und Disorder zusammen die Verbindungen ab. Schalte nur eines von beiden ein.",
   "Where to cut the first packet. A number is a byte offset; markers: method, host, endhost, sld (the site name), midsld (its middle), endsld, sniext (the TLS server-name field). Add +N or -N.": "Wo das erste Paket getrennt wird. Eine Zahl ist ein Byte-Offset; Marker: method, host, endhost, sld (der Websitename), midsld (dessen Mitte), endsld, sniext (das TLS-Servername-Feld). Mit +N oder -N verschieben.",
   "Host spelling": "Host-Schreibweise",
   "Padding before Host": "Füllung vor Host",
@@ -317,22 +287,22 @@
   "This strategy has a separate part for HTTP and HTTPS; it is kept in More tpws flags.": "Diese Strategie hat einen eigenen Teil für HTTP und HTTPS; er bleibt unter „Weitere tpws-Flags“ erhalten.",
   "No protocol picked means every protocol; Other is anything that is not HTTP or TLS. Start and stop take a byte offset, or n and a data block, like n2. The out-of-band byte is one character or 0x and two hex digits. Any tpws desync flag works under More tpws flags.": "Ohne Auswahl gilt jedes Protokoll; „Andere“ ist alles außer HTTP und TLS. Start und Stopp nehmen einen Byte-Offset oder n mit einer Blocknummer, z. B. n2. Das Out-of-Band-Byte ist ein Zeichen oder 0x mit zwei Hex-Ziffern. Jedes tpws-Desync-Flag funktioniert unter „Weitere tpws-Flags“.",
   "The clipboard does not hold tpws flags. Copy flags that start with --.": "In der Zwischenablage sind keine tpws-Flags. Kopiere Flags, die mit -- beginnen.",
-  "Checked on this iPhone against tpws's rules. Paste replaces the options with tpws flags from the clipboard.": "Wird auf diesem iPhone anhand der tpws-Regeln geprüft. „Einsetzen“ ersetzt die Optionen durch tpws-Flags aus der Zwischenablage.",
+  "Checked on this device against tpws's rules. Paste replaces the options with tpws flags from the clipboard.": "Wird auf diesem Gerät anhand der tpws-Regeln geprüft. „Einsetzen“ ersetzt die Optionen durch tpws-Flags aus der Zwischenablage.",
   "Turn on ${applicationName}": "${applicationName} einschalten",
   "Turn ${applicationName} bypass on": "${applicationName} Umgehung einschalten",
   "Turn off ${applicationName}": "${applicationName} ausschalten",
   "Turn ${applicationName} bypass off": "${applicationName} Umgehung ausschalten",
   "Toggle ${applicationName}": "${applicationName} umschalten",
   "Settings": "Einstellungen",
-  "Light and dark mode follow your iPhone.": "Hell und Dunkel folgen dem iPhone.",
+  "Light and dark mode follow your device.": "Hell und Dunkel folgen den Einstellungen deines Geräts.",
   "Turn the bypass on when Zapret opens": "Umgehung beim Öffnen von Zapret einschalten",
   "Keep the bypass on": "Umgehung eingeschaltet lassen",
   "While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.": "Solange das aktiv ist, schaltet iOS die Umgehung nach einem Verbindungsabbruch oder Netzwechsel selbst wieder ein. Wenn du sie in Zapret, im Kontrollzentrum oder in Kurzbefehle ausschaltest, bleibt sie aus, bis du sie wieder einschaltest.",
   "Off logs only errors, which also stops the connection count on Overview.": "Aus protokolliert nur Fehler und stoppt auch die Verbindungszählung in der Übersicht.",
   "Scan it in a proxy app on another device.": "Scanne ihn mit einer Proxy-App auf einem anderen Gerät.",
-  "No Wi-Fi address. Connect this iPhone to Wi-Fi to share.": "Keine WLAN-Adresse. Verbinde dieses iPhone mit dem WLAN, um zu teilen.",
-  "While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.": "Solange das Teilen aktiv ist, kann jeder in diesem WLAN die Umgehung dieses iPhones nutzen. Verwende auf dem anderen Gerät eine App mit SOCKS5-Proxy-Unterstützung und gib dort diese Adresse ein. Schalte die Umgehung ein, um das Teilen zu starten.",
-  "Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.": "Lässt einen Computer, ein Tablet oder einen Fernseher in deinem WLAN dieses iPhone als SOCKS5-Proxy nutzen. Standardmäßig aus.",
+  "No Wi-Fi address. Connect this device to Wi-Fi to share.": "Keine WLAN-Adresse. Verbinde dieses Gerät mit dem WLAN, um zu teilen.",
+  "While sharing is on, anyone on this Wi-Fi network can use this device's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.": "Solange das Teilen aktiv ist, kann jeder in diesem WLAN die Umgehung dieses Geräts nutzen. Verwende auf dem anderen Gerät eine App mit SOCKS5-Proxy-Unterstützung und gib dort diese Adresse ein. Schalte die Umgehung ein, um das Teilen zu starten.",
+  "Lets a computer, tablet, or TV on your Wi-Fi use this device as a SOCKS5 proxy. Off by default.": "Lässt einen Computer, ein Tablet oder einen Fernseher in deinem WLAN dieses Gerät als SOCKS5-Proxy nutzen. Standardmäßig aus.",
   "The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.": "Die Umgehung läuft mit tpws aus zapret von bol-van (MIT-Lizenz). hev-socks5-tunnel von heiher macht aus den Paketen des Tunnels Verbindungen, ebenfalls MIT.",
   "Licenses": "Lizenzen",
   "zapret license": "Lizenz von zapret",
@@ -349,11 +319,11 @@
   "Set Bypass": "Umgehung festlegen",
   "“%@” is not a tpws flag. Flags start with --.": "„%@“ ist kein tpws-Flag. Flags beginnen mit --.",
   "%@ is set by the app. Remove it.": "%@ setzt die App selbst. Entferne es.",
-  "%@ only works on Linux. tpws on iPhone does not know it.": "%@ funktioniert nur unter Linux. tpws auf dem iPhone kennt es nicht.",
+  "%@ only works on Linux. tpws on iOS does not know it.": "%@ funktioniert nur unter Linux. tpws unter iOS kennt es nicht.",
   "tpws does not know %@.": "tpws kennt %@ nicht.",
   "%@ takes no value.": "%@ nimmt keinen Wert.",
   "%@ needs a value, like %@=…": "%@ braucht einen Wert, z. B. %@=…",
-  "An out-of-band byte and disorder together break connections on iPhone, and tpws refuses them. Turn on only one of them.": "Out-of-Band-Byte und Disorder zusammen brechen auf dem iPhone die Verbindungen ab, tpws lehnt sie ab. Schalte nur eines von beiden ein.",
+  "An out-of-band byte and disorder together break connections on iOS, and tpws refuses them. Turn on only one of them.": "Out-of-Band-Byte und Disorder zusammen brechen unter iOS die Verbindungen ab, tpws lehnt sie ab. Schalte nur eines von beiden ein.",
   "%@=%@ is not a list of positions. Use numbers (not 0) or markers like 1,midsld or sniext+1.": "%@=%@ ist keine Liste von Positionen. Verwende Zahlen (nicht 0) oder Marker wie 1,midsld oder sniext+1.",
   "Too many split positions. tpws takes at most %lld.": "Zu viele Split-Positionen. tpws erlaubt höchstens %lld.",
   "%@=%@ is not a position. Use a number or a marker like sniext+1.": "%@=%@ ist keine Position. Verwende eine Zahl oder einen Marker wie sniext+1.",
@@ -387,25 +357,13 @@
   "OK": "OK",
   "Zapret Backup %@": "Zapret-Backup %@",
   "Could not save the backup": "Backup konnte nicht gesichert werden",
-  "Backup saved without %lld items": {
-    "one": "Backup ohne 1 Eintrag gesichert",
-    "other": "Backup ohne %lld Einträge gesichert"
-  },
+  "Backup saved without %lld items": {"one": "Backup ohne 1 Eintrag gesichert", "other": "Backup ohne %lld Einträge gesichert"},
   "A backup holds only https subscriptions and strategies that change traffic. The others stay on this device.": "Ein Backup enthält nur https-Abos und Strategien, die den Datenverkehr verändern. Alle anderen bleiben auf diesem Gerät.",
   "Could not import the backup": "Backup konnte nicht importiert werden",
-  "%lld strategies": {
-    "one": "1 Strategie",
-    "other": "%lld Strategien"
-  },
-  "%lld subscriptions": {
-    "one": "1 Abo",
-    "other": "%lld Abos"
-  },
+  "%lld strategies": {"one": "1 Strategie", "other": "%lld Strategien"},
+  "%lld subscriptions": {"one": "1 Abo", "other": "%lld Abos"},
   "The file has %@.": "Die Datei enthält %@.",
-  "%lld entries are not accepted and will be left out.": {
-    "one": "1 Eintrag wird nicht akzeptiert und ausgelassen.",
-    "other": "%lld Einträge werden nicht akzeptiert und ausgelassen."
-  },
+  "%lld entries are not accepted and will be left out.": {"one": "1 Eintrag wird nicht akzeptiert und ausgelassen.", "other": "%lld Einträge werden nicht akzeptiert und ausgelassen."},
   "Adding keeps your settings. Sharing and starting the bypass are never changed.": "Beim Hinzufügen bleiben deine Einstellungen erhalten. Die Einstellungen zum Teilen und zum Starten der Umgehung werden nie geändert.",
   "This file is not a Zapret backup. Nothing changed.": "Diese Datei ist kein Zapret-Backup. Nichts wurde geändert.",
   "This backup comes from a newer version of Zapret. Update Zapret first. Nothing changed.": "Dieses Backup stammt aus einer neueren Version von Zapret. Aktualisiere zuerst Zapret. Nichts wurde geändert.",
@@ -479,5 +437,6 @@
   "Page %lld of %lld": "Seite %lld von %lld",
   "Not Now": "Nicht jetzt",
   "Continue": "Weiter",
-  "Tests them on the sites you want to open and ranks what works on your network.": "Testet sie mit den Websites, die du öffnen willst, und zeigt, was in deinem Netz am besten funktioniert."
+  "Tests them on the sites you want to open and ranks what works on your network.": "Testet sie mit den Websites, die du öffnen willst, und zeigt, was in deinem Netz am besten funktioniert.",
+  "Show Introduction": "Einführung anzeigen"
 }

@@ -5,13 +5,16 @@ import SwiftUI
 struct WelcomeView: View {
     /// Closes the introduction.
     let finish: () -> Void
+    /// Opened again from Settings: it can be closed on every page.
+    let isReplay: Bool
     @Environment(AppModel.self) private var model
     @State private var page: Step
 
     enum Step: Int, CaseIterable { case hello, how, start }
 
-    init(page: Step = .hello, finish: @escaping () -> Void) {
+    init(page: Step = .hello, isReplay: Bool = false, finish: @escaping () -> Void) {
         _page = State(initialValue: page)
+        self.isReplay = isReplay
         self.finish = finish
     }
 
@@ -26,7 +29,7 @@ struct WelcomeView: View {
                     .shadow(color: Palette.accent.opacity(0.4), radius: 20, y: 8)
             } more: {
                 VStack(alignment: .leading, spacing: Space.lg) {
-                    WelcomePoint(symbol: "iphone", title: "Runs on your device",
+                    WelcomePoint(symbol: UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone", title: "Runs on your device",
                                  text: "It is a local VPN. There is no server and no account.")
                     WelcomePoint(symbol: "square.grid.2x2", title: "Works in every app",
                                  text: "Browsers, Discord, YouTube, and the rest. You set up nothing in them.")
@@ -44,6 +47,16 @@ struct WelcomeView: View {
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
         .safeAreaInset(edge: .bottom) { controls }
+        .overlay(alignment: .topTrailing) {
+            if isReplay {
+                Button(role: .close, action: finish)
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .controlSize(.large)
+                    .padding(.horizontal, Space.lg)
+            }
+        }
         .background { AccentGlow(isOn: true) }
         .sensoryFeedback(.success, trigger: model.state == .running) { $1 }
     }
@@ -98,15 +111,18 @@ struct WelcomeView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(Palette.accentText)
                 .frame(minHeight: 44)
-                .opacity(page == .start ? 1 : 0)
-                .disabled(page != .start)
-                .accessibilityHidden(page != .start)
+                .opacity(hasSecondary ? 1 : 0)
+                .disabled(!hasSecondary)
+                .accessibilityHidden(!hasSecondary)
         }
         .controlSize(.extraLarge)
         .frame(maxWidth: 420)
         .padding(.horizontal, Space.xxl)
         .padding(.top, Space.md)
     }
+
+    /// Find a Strategy cannot open from here while Settings is under the introduction.
+    private var hasSecondary: Bool { page == .start && !(isReplay && isOn) }
 
     private var primaryTitle: LocalizedStringKey {
         if page != .start { "Continue" } else if isOn { "Done" } else { "Turn On" }

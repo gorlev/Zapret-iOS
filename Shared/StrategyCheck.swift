@@ -41,7 +41,7 @@ public enum StrategyCheck {
                     continue
                 }
                 if linuxOnly.contains(name) {
-                    add(String(localized: "\(flag) only works on Linux. tpws on iPhone does not know it.", bundle: .main))
+                    add(String(localized: "\(flag) only works on Linux. tpws on iOS does not know it.", bundle: .main))
                     continue
                 }
                 guard let kind = options[name] else {
@@ -61,7 +61,7 @@ public enum StrategyCheck {
                 if let problem = state.read(name, value: value) { add(problem) }
             }
             if state.oobDisorderConflict {
-                add(String(localized: "An out-of-band byte and disorder together break connections on iPhone, and tpws refuses them. Turn on only one of them.", bundle: .main))
+                add(String(localized: "An out-of-band byte and disorder together break connections on iOS, and tpws refuses them. Turn on only one of them.", bundle: .main))
             }
         }
         return out

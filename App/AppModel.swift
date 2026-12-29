@@ -186,7 +186,7 @@ final class AppModel {
         if self.manager != nil { try? await manager.loadFromPreferences() }
         let proto = NETunnelProviderProtocol()
         proto.providerBundleIdentifier = AppGroup.tunnelBundleID
-        proto.serverAddress = String(localized: "On this iPhone")
+        proto.serverAddress = String(localized: "On this device")
         manager.protocolConfiguration = proto
         manager.localizedDescription = "Zapret"
         manager.isEnabled = true

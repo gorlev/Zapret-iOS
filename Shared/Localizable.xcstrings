@@ -331,49 +331,49 @@
         }
       }
     },
-    "%@ only works on Linux. tpws on iPhone does not know it." : {
+    "%@ only works on Linux. tpws on iOS does not know it." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ yalnızca Linux'ta çalışır. iPhone'daki tpws bunu tanımaz."
+            "value" : "%@ yalnızca Linux'ta çalışır. iOS'teki tpws bunu tanımaz."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ funktioniert nur unter Linux. tpws auf dem iPhone kennt es nicht."
+            "value" : "%@ funktioniert nur unter Linux. tpws unter iOS kennt es nicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ solo funciona en Linux. tpws en iPhone no lo conoce."
+            "value" : "%@ solo funciona en Linux. tpws en iOS no lo conoce."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ funziona solo su Linux. tpws su iPhone non lo conosce."
+            "value" : "%@ funziona solo su Linux. tpws su iOS non lo conosce."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ne fonctionne que sous Linux. tpws sur iPhone ne le connaît pas."
+            "value" : "%@ ne fonctionne que sous Linux. tpws sur iOS ne le connaît pas."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ só funciona no Linux. O tpws no iPhone não o conhece."
+            "value" : "%@ só funciona no Linux. O tpws no iOS não o conhece."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ работает только в Linux. tpws на iPhone его не знает."
+            "value" : "%@ работает только в Linux. tpws в iOS его не знает."
           }
         }
       }
@@ -3805,49 +3805,49 @@
         }
       }
     },
-    "An out-of-band byte and disorder together break connections on iPhone, and tpws refuses them. Turn on only one of them." : {
+    "An out-of-band byte and disorder together break connections on iOS, and tpws refuses them. Turn on only one of them." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone'da bant dışı bayt ile karışık sıra birlikte bağlantıları bozar ve tpws bunları reddeder. Yalnızca birini açın."
+            "value" : "iOS'te bant dışı bayt ile karışık sıra birlikte bağlantıları bozar ve tpws bunları reddeder. Yalnızca birini açın."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Out-of-Band-Byte und Disorder zusammen brechen auf dem iPhone die Verbindungen ab, tpws lehnt sie ab. Schalte nur eines von beiden ein."
+            "value" : "Out-of-Band-Byte und Disorder zusammen brechen unter iOS die Verbindungen ab, tpws lehnt sie ab. Schalte nur eines von beiden ein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un byte fuera de banda y el desorden juntos cortan las conexiones en iPhone, y tpws los rechaza. Activa solo uno de los dos."
+            "value" : "Un byte fuera de banda y el desorden juntos cortan las conexiones en iOS, y tpws los rechaza. Activa solo uno de los dos."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Su iPhone un byte out-of-band e disorder insieme interrompono le connessioni e tpws li rifiuta. Attiva solo uno dei due."
+            "value" : "Su iOS un byte out-of-band e disorder insieme interrompono le connessioni e tpws li rifiuta. Attiva solo uno dei due."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un octet hors bande et le désordre ensemble coupent les connexions sur iPhone, et tpws les refuse. N’activez que l’un des deux."
+            "value" : "Un octet hors bande et le désordre ensemble coupent les connexions sur iOS, et tpws les refuse. N’activez que l’un des deux."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um byte fora de banda e o disorder juntos quebram as conexões no iPhone, e o tpws os recusa. Ative só um dos dois."
+            "value" : "Um byte fora de banda e o disorder juntos quebram as conexões no iOS, e o tpws os recusa. Ative só um dos dois."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone внеполосный байт и disorder вместе ломают соединения, и tpws их не принимает. Включите что-то одно."
+            "value" : "В iOS внеполосный байт и disorder вместе ломают соединения, и tpws их не принимает. Включите что-то одно."
           }
         }
       }
@@ -4957,49 +4957,49 @@
         }
       }
     },
-    "Checked on this iPhone against tpws's rules. Paste replaces the options with tpws flags from the clipboard." : {
+    "Checked on this device against tpws's rules. Paste replaces the options with tpws flags from the clipboard." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu iPhone'da tpws'in kurallarına göre denetlenir. Yapıştırma, seçenekleri panodaki tpws parametreleriyle değiştirir."
+            "value" : "Bu cihazda tpws'in kurallarına göre denetlenir. Yapıştırma, seçenekleri panodaki tpws parametreleriyle değiştirir."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wird auf diesem iPhone anhand der tpws-Regeln geprüft. „Einsetzen“ ersetzt die Optionen durch tpws-Flags aus der Zwischenablage."
+            "value" : "Wird auf diesem Gerät anhand der tpws-Regeln geprüft. „Einsetzen“ ersetzt die Optionen durch tpws-Flags aus der Zwischenablage."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se comprueba en este iPhone según las reglas de tpws. Pegar reemplaza las opciones por los parámetros de tpws del portapapeles."
+            "value" : "Se comprueba en este dispositivo según las reglas de tpws. Pegar reemplaza las opciones por los parámetros de tpws del portapapeles."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificato su questo iPhone con le regole di tpws. Incolla sostituisce le opzioni con i flag di tpws degli appunti."
+            "value" : "Verificato su questo dispositivo con le regole di tpws. Incolla sostituisce le opzioni con i flag di tpws degli appunti."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérifié sur cet iPhone selon les règles de tpws. Coller remplace les options par celles du presse-papiers."
+            "value" : "Vérifié sur cet appareil selon les règles de tpws. Coller remplace les options par celles du presse-papiers."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificado neste iPhone com as regras do tpws. Colar substitui as opções pelos parâmetros do tpws da área de transferência."
+            "value" : "Verificado neste aparelho com as regras do tpws. Colar substitui as opções pelos parâmetros do tpws da área de transferência."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверяется на этом iPhone по правилам tpws. Вставка заменяет параметры флагами tpws из буфера обмена."
+            "value" : "Проверяется на этом устройстве по правилам tpws. Вставка заменяет параметры флагами tpws из буфера обмена."
           }
         }
       }
@@ -7302,13 +7302,13 @@
         }
       }
     },
-    "Every app goes through tpws with %@. Nothing leaves this iPhone through a server." : {
+    "Every app goes through tpws with %@. Nothing leaves this device through a server." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm uygulamalar %@ ile tpws üzerinden geçer. Hiçbir şey bir sunucu üzerinden bu iPhone'dan çıkmaz."
+            "value" : "Tüm uygulamalar %@ ile tpws üzerinden geçer. Hiçbir şey bir sunucu üzerinden bu cihazdan çıkmaz."
           }
         },
         "de" : {
@@ -7320,7 +7320,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas las apps pasan por tpws con %@. Nada sale de este iPhone a través de un servidor."
+            "value" : "Todas las apps pasan por tpws con %@. Nada sale de este dispositivo a través de un servidor."
           }
         },
         "it" : {
@@ -7332,13 +7332,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toutes les apps passent par tpws avec %@. Rien ne quitte cet iPhone via un serveur."
+            "value" : "Toutes les apps passent par tpws avec %@. Rien ne quitte cet appareil via un serveur."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos os apps passam pelo tpws com %@. Nada sai deste iPhone por um servidor."
+            "value" : "Todos os apps passam pelo tpws com %@. Nada sai deste aparelho por um servidor."
           }
         },
         "ru" : {
@@ -9276,49 +9276,49 @@
         }
       }
     },
-    "Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default." : {
+    "Lets a computer, tablet, or TV on your Wi-Fi use this device as a SOCKS5 proxy. Off by default." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wi-Fi ağınızdaki bir bilgisayarın, tabletin ya da TV'nin bu iPhone'u SOCKS5 proxy olarak kullanmasını sağlar. Varsayılan olarak kapalıdır."
+            "value" : "Wi-Fi ağınızdaki bir bilgisayarın, tabletin ya da TV'nin bu cihazı SOCKS5 proxy olarak kullanmasını sağlar. Varsayılan olarak kapalıdır."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lässt einen Computer, ein Tablet oder einen Fernseher in deinem WLAN dieses iPhone als SOCKS5-Proxy nutzen. Standardmäßig aus."
+            "value" : "Lässt einen Computer, ein Tablet oder einen Fernseher in deinem WLAN dieses Gerät als SOCKS5-Proxy nutzen. Standardmäßig aus."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite que un ordenador, una tablet o una tele de tu red Wi-Fi use este iPhone como proxy SOCKS5. Desactivado por defecto."
+            "value" : "Permite que un ordenador, una tablet o una tele de tu red Wi-Fi use este dispositivo como proxy SOCKS5. Desactivado por defecto."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permette a un computer, un tablet o una TV sul tuo Wi-Fi di usare questo iPhone come proxy SOCKS5. Disattivata per impostazione predefinita."
+            "value" : "Permette a un computer, un tablet o una TV sul tuo Wi-Fi di usare questo dispositivo come proxy SOCKS5. Disattivata per impostazione predefinita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permet à un ordinateur, une tablette ou un téléviseur de votre réseau Wi-Fi d’utiliser cet iPhone comme proxy SOCKS5. Désactivé par défaut."
+            "value" : "Permet à un ordinateur, une tablette ou un téléviseur de votre réseau Wi-Fi d’utiliser cet appareil comme proxy SOCKS5. Désactivé par défaut."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite que um computador, tablet ou TV no seu Wi-Fi use este iPhone como proxy SOCKS5. Desligado por padrão."
+            "value" : "Permite que um computador, tablet ou TV no seu Wi-Fi use este aparelho como proxy SOCKS5. Desligado por padrão."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Позволяет компьютеру, планшету или телевизору в вашей сети Wi-Fi использовать этот iPhone как прокси SOCKS5. По умолчанию выключено."
+            "value" : "Позволяет компьютеру, планшету или телевизору в вашей сети Wi-Fi использовать это устройство как прокси SOCKS5. По умолчанию выключено."
           }
         }
       }
@@ -9370,49 +9370,49 @@
         }
       }
     },
-    "Light and dark mode follow your iPhone." : {
+    "Light and dark mode follow your device." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Açık ve koyu görünüm iPhone'unuzu izler."
+            "value" : "Açık ve koyu görünüm cihazınızı izler."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hell und Dunkel folgen dem iPhone."
+            "value" : "Hell und Dunkel folgen den Einstellungen deines Geräts."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modo claro y oscuro sigue el de tu iPhone."
+            "value" : "El modo claro y oscuro sigue el de tu dispositivo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il modo chiaro e scuro segue l’iPhone."
+            "value" : "Il modo chiaro e scuro segue quello del dispositivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’aspect clair ou sombre suit celui de votre iPhone."
+            "value" : "L’aspect clair ou sombre suit celui de votre appareil."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os modos claro e escuro seguem o iPhone."
+            "value" : "Os modos claro e escuro seguem o do aparelho."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Светлое и тёмное оформление следуют настройкам iPhone."
+            "value" : "Светлое и тёмное оформление следуют настройкам устройства."
           }
         }
       }
@@ -10310,49 +10310,49 @@
         }
       }
     },
-    "No Wi-Fi address. Connect this iPhone to Wi-Fi to share." : {
+    "No Wi-Fi address. Connect this device to Wi-Fi to share." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wi-Fi adresi yok. Paylaşmak için bu iPhone'u Wi-Fi'ye bağlayın."
+            "value" : "Wi-Fi adresi yok. Paylaşmak için bu cihazı Wi-Fi'ye bağlayın."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine WLAN-Adresse. Verbinde dieses iPhone mit dem WLAN, um zu teilen."
+            "value" : "Keine WLAN-Adresse. Verbinde dieses Gerät mit dem WLAN, um zu teilen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay dirección Wi-Fi. Conecta este iPhone a una red Wi-Fi para compartir."
+            "value" : "No hay dirección Wi-Fi. Conecta este dispositivo a una red Wi-Fi para compartir."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun indirizzo Wi-Fi. Collega questo iPhone al Wi-Fi per condividere."
+            "value" : "Nessun indirizzo Wi-Fi. Collega questo dispositivo al Wi-Fi per condividere."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas d’adresse Wi-Fi. Connectez cet iPhone au Wi-Fi pour partager."
+            "value" : "Pas d’adresse Wi-Fi. Connectez cet appareil au Wi-Fi pour partager."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem endereço Wi-Fi. Conecte este iPhone ao Wi-Fi para compartilhar."
+            "value" : "Sem endereço Wi-Fi. Conecte este aparelho ao Wi-Fi para compartilhar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нет адреса Wi-Fi. Подключите iPhone к Wi-Fi, чтобы поделиться обходом."
+            "value" : "Нет адреса Wi-Fi. Подключите устройство к Wi-Fi, чтобы поделиться обходом."
           }
         }
       }
@@ -11487,49 +11487,49 @@
       },
       "comment" : "Parameter name of the Set Bypass action (a yes/no value); also the Control Center label when the bypass is on."
     },
-    "On iPhone, an out-of-band byte and disorder together break connections. Turn on only one of them." : {
+    "On iOS, an out-of-band byte and disorder together break connections. Turn on only one of them." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone'da bant dışı bayt ile karışık sıra birlikte bağlantıları bozar. Yalnızca birini açın."
+            "value" : "iOS'te bant dışı bayt ile karışık sıra birlikte bağlantıları bozar. Yalnızca birini açın."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf dem iPhone brechen Out-of-Band-Byte und Disorder zusammen die Verbindungen ab. Schalte nur eines von beiden ein."
+            "value" : "Unter iOS brechen Out-of-Band-Byte und Disorder zusammen die Verbindungen ab. Schalte nur eines von beiden ein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En iPhone, un byte fuera de banda y el desorden juntos cortan las conexiones. Activa solo uno de los dos."
+            "value" : "En iOS, un byte fuera de banda y el desorden juntos cortan las conexiones. Activa solo uno de los dos."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Su iPhone un byte out-of-band e disorder insieme interrompono le connessioni. Attiva solo uno dei due."
+            "value" : "Su iOS un byte out-of-band e disorder insieme interrompono le connessioni. Attiva solo uno dei due."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sur iPhone, un octet hors bande et le désordre ensemble coupent les connexions. N’activez que l’un des deux."
+            "value" : "Sur iOS, un octet hors bande et le désordre ensemble coupent les connexions. N’activez que l’un des deux."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No iPhone, um byte fora de banda e o disorder juntos quebram as conexões. Ative só um dos dois."
+            "value" : "No iOS, um byte fora de banda e o disorder juntos quebram as conexões. Ative só um dos dois."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На iPhone внеполосный байт и disorder вместе ломают соединения. Включите что-то одно."
+            "value" : "В iOS внеполосный байт и disorder вместе ломают соединения. Включите что-то одно."
           }
         }
       }
@@ -11676,49 +11676,49 @@
         }
       }
     },
-    "On this iPhone" : {
+    "On this device" : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu iPhone'da"
+            "value" : "Bu cihazda"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf diesem iPhone"
+            "value" : "Auf diesem Gerät"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En este iPhone"
+            "value" : "En este dispositivo"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Su questo iPhone"
+            "value" : "Su questo dispositivo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sur cet iPhone"
+            "value" : "Sur cet appareil"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neste iPhone"
+            "value" : "Neste aparelho"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На этом iPhone"
+            "value" : "На этом устройстве"
           }
         }
       }
@@ -14331,6 +14331,53 @@
         }
       }
     },
+    "Show Introduction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanıtımı Göster"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einführung anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar la introducción"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra l’introduzione"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la présentation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar a Introdução"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать введение"
+          }
+        }
+      }
+    },
     "Show every connection in the log" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16352,49 +16399,49 @@
         }
       }
     },
-    "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN." : {
+    "Tap the button. Every app's traffic then goes through tpws on this device, as a local VPN." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Düğmeye dokunun. Tüm uygulamaların trafiği, yerel bir VPN olarak bu iPhone'daki tpws üzerinden geçer."
+            "value" : "Düğmeye dokunun. Tüm uygulamaların trafiği, yerel bir VPN olarak bu cihazdaki tpws üzerinden geçer."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe auf den Schalter. Danach läuft der Datenverkehr aller Apps als lokales VPN über tpws auf diesem iPhone."
+            "value" : "Tippe auf den Schalter. Danach läuft der Datenverkehr aller Apps als lokales VPN über tpws auf diesem Gerät."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca el botón. El tráfico de todas las apps pasará entonces por tpws en este iPhone, como una VPN local."
+            "value" : "Toca el botón. El tráfico de todas las apps pasará entonces por tpws en este dispositivo, como una VPN local."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tocca il pulsante. Il traffico di tutte le app passerà da tpws su questo iPhone, come una VPN locale."
+            "value" : "Tocca il pulsante. Il traffico di tutte le app passerà da tpws su questo dispositivo, come una VPN locale."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez le bouton. Le trafic de toutes les apps passe alors par tpws sur cet iPhone, via un VPN local."
+            "value" : "Touchez le bouton. Le trafic de toutes les apps passe alors par tpws sur cet appareil, via un VPN local."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque no botão. O tráfego de todos os apps passa então pelo tpws neste iPhone, como uma VPN local."
+            "value" : "Toque no botão. O tráfego de todos os apps passa então pelo tpws neste aparelho, como uma VPN local."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь кнопки. Трафик всех приложений пойдёт через tpws на этом iPhone, как через локальный VPN."
+            "value" : "Коснитесь кнопки. Трафик всех приложений пойдёт через tpws на этом устройстве, как через локальный VPN."
           }
         }
       }
@@ -17719,49 +17766,49 @@
         }
       }
     },
-    "These lists hold %lld entries. The VPN on iPhone has little memory, so very large lists can keep it from starting. Turn off the ones you do not need." : {
+    "These lists hold %lld entries. The VPN on iOS has little memory, so very large lists can keep it from starting. Turn off the ones you do not need." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu listelerde %lld kayıt var. iPhone'daki VPN'in belleği azdır; çok büyük listeler başlamasını engelleyebilir. İhtiyacınız olmayanları kapatın."
+            "value" : "Bu listelerde %lld kayıt var. iOS'teki VPN'in belleği azdır; çok büyük listeler başlamasını engelleyebilir. İhtiyacınız olmayanları kapatın."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Listen enthalten %lld Einträge. Das VPN hat auf dem iPhone wenig Speicher, sehr große Listen können den Start verhindern. Schalte aus, was du nicht brauchst."
+            "value" : "Diese Listen enthalten %lld Einträge. Das VPN hat unter iOS wenig Speicher, sehr große Listen können den Start verhindern. Schalte aus, was du nicht brauchst."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas listas tienen %lld entradas. La VPN del iPhone dispone de poca memoria, así que las listas muy grandes pueden impedir que se inicie. Desactiva las que no necesites."
+            "value" : "Estas listas tienen %lld entradas. La VPN en iOS dispone de poca memoria, así que las listas muy grandes pueden impedir que se inicie. Desactiva las que no necesites."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Queste liste contengono %lld voci. La VPN su iPhone ha poca memoria, quindi liste molto grandi possono impedirne l’avvio. Disattiva quelle che non ti servono."
+            "value" : "Queste liste contengono %lld voci. La VPN su iOS ha poca memoria, quindi liste molto grandi possono impedirne l’avvio. Disattiva quelle che non ti servono."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ces listes contiennent %lld entrées. Le VPN sur iPhone dispose de peu de mémoire : des listes très volumineuses peuvent l’empêcher de démarrer. Désactivez celles dont vous n’avez pas besoin."
+            "value" : "Ces listes contiennent %lld entrées. Le VPN sur iOS dispose de peu de mémoire : des listes très volumineuses peuvent l’empêcher de démarrer. Désactivez celles dont vous n’avez pas besoin."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas listas têm %lld entradas. A VPN no iPhone tem pouca memória, então listas muito grandes podem impedir que ela inicie. Desative as que você não precisa."
+            "value" : "Estas listas têm %lld entradas. A VPN no iOS tem pouca memória, então listas muito grandes podem impedir que ela inicie. Desative as que você não precisa."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В этих списках записей: %lld. У VPN на iPhone мало памяти, и слишком большие списки могут помешать запуску. Выключите ненужные."
+            "value" : "В этих списках записей: %lld. У VPN в iOS мало памяти, и слишком большие списки могут помешать запуску. Выключите ненужные."
           }
         }
       }
@@ -20121,49 +20168,49 @@
         }
       }
     },
-    "While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing." : {
+    "While sharing is on, anyone on this Wi-Fi network can use this device's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing." : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paylaşım açıkken bu Wi-Fi ağındaki herkes bu iPhone'un engel aşmasını kullanabilir. Diğer cihazda SOCKS5 proxy destekleyen bir uygulama kullanın ve bu adresi oraya girin. Paylaşımı başlatmak için engel aşmayı açın."
+            "value" : "Paylaşım açıkken bu Wi-Fi ağındaki herkes bu cihazın engel aşmasını kullanabilir. Diğer cihazda SOCKS5 proxy destekleyen bir uygulama kullanın ve bu adresi oraya girin. Paylaşımı başlatmak için engel aşmayı açın."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solange das Teilen aktiv ist, kann jeder in diesem WLAN die Umgehung dieses iPhones nutzen. Verwende auf dem anderen Gerät eine App mit SOCKS5-Proxy-Unterstützung und gib dort diese Adresse ein. Schalte die Umgehung ein, um das Teilen zu starten."
+            "value" : "Solange das Teilen aktiv ist, kann jeder in diesem WLAN die Umgehung dieses Geräts nutzen. Verwende auf dem anderen Gerät eine App mit SOCKS5-Proxy-Unterstützung und gib dort diese Adresse ein. Schalte die Umgehung ein, um das Teilen zu starten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mientras se comparta, cualquiera en esta red Wi-Fi puede usar el desbloqueo de este iPhone. En el otro dispositivo, usa una app compatible con proxies SOCKS5 e introduce esta dirección. Activa el desbloqueo para empezar a compartir."
+            "value" : "Mientras se comparta, cualquiera en esta red Wi-Fi puede usar el desbloqueo de este dispositivo. En el otro dispositivo, usa una app compatible con proxies SOCKS5 e introduce esta dirección. Activa el desbloqueo para empezar a compartir."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finché la condivisione è attiva, chiunque sia su questa rete Wi-Fi può usare il bypass di questo iPhone. Sull’altro dispositivo usa un’app che supporti i proxy SOCKS5 e inserisci questo indirizzo. Attiva il bypass per iniziare a condividere."
+            "value" : "Finché la condivisione è attiva, chiunque sia su questa rete Wi-Fi può usare il bypass di questo dispositivo. Sull’altro dispositivo usa un’app che supporti i proxy SOCKS5 e inserisci questo indirizzo. Attiva il bypass per iniziare a condividere."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tant que le partage est activé, toute personne sur ce réseau Wi-Fi peut utiliser le contournement de cet iPhone. Utilisez sur l’autre appareil une app compatible avec les proxys SOCKS5 et saisissez cette adresse. Activez le contournement pour démarrer le partage."
+            "value" : "Tant que le partage est activé, toute personne sur ce réseau Wi-Fi peut utiliser le contournement de cet appareil. Utilisez sur l’autre appareil une app compatible avec les proxys SOCKS5 et saisissez cette adresse. Activez le contournement pour démarrer le partage."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com o compartilhamento ativo, qualquer pessoa nesta rede Wi-Fi pode usar o desbloqueio deste iPhone. No outro dispositivo, use um app que aceite proxies SOCKS5 e digite este endereço. Ative o desbloqueio para começar a compartilhar."
+            "value" : "Com o compartilhamento ativo, qualquer pessoa nesta rede Wi-Fi pode usar o desbloqueio deste aparelho. No outro dispositivo, use um app que aceite proxies SOCKS5 e digite este endereço. Ative o desbloqueio para começar a compartilhar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пока общий доступ включён, обходом на этом iPhone может пользоваться любой, кто подключён к этой сети Wi-Fi. На другом устройстве возьмите приложение с поддержкой прокси SOCKS5 и введите там этот адрес. Чтобы начать, включите обход."
+            "value" : "Пока общий доступ включён, обходом на этом устройстве может пользоваться любой, кто подключён к этой сети Wi-Fi. На другом устройстве возьмите приложение с поддержкой прокси SOCKS5 и введите там этот адрес. Чтобы начать, включите обход."
           }
         }
       }

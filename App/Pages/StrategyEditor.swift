@@ -65,7 +65,7 @@ struct StrategyEditor: View {
             Toggle("Send pieces out of order (disorder)", isOn: $draft.options.disorder)
             Toggle("Add an out-of-band byte (oob)", isOn: $draft.options.oob)
             if oobWithDisorder {
-                WarningNote("On iPhone, an out-of-band byte and disorder together break connections. Turn on only one of them.")
+                WarningNote("On iOS, an out-of-band byte and disorder together break connections. Turn on only one of them.")
             }
             Toggle("Split every protocol, not only HTTP and TLS", isOn: $draft.options.splitAnyProtocol)
         } header: {
@@ -171,7 +171,7 @@ struct StrategyEditor: View {
         } header: {
             Text("Command")
         } footer: {
-            Text("Checked on this iPhone against tpws's rules. Paste replaces the options with tpws flags from the clipboard.")
+            Text("Checked on this device against tpws's rules. Paste replaces the options with tpws flags from the clipboard.")
         }
     }
 

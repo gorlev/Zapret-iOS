@@ -133,7 +133,7 @@ struct SitesPage: View {
             Text("Subscriptions")
         } footer: {
             if model.lists.enabledEntryCount > SiteLists.comfortableEntries {
-                Label("These lists hold \(model.lists.enabledEntryCount) entries. The VPN on iPhone has little memory, so very large lists can keep it from starting. Turn off the ones you do not need.",
+                Label("These lists hold \(model.lists.enabledEntryCount) entries. The VPN on iOS has little memory, so very large lists can keep it from starting. Turn off the ones you do not need.",
                       systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
             }

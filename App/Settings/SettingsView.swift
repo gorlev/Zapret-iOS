@@ -77,7 +77,7 @@ private struct AppearanceSection: View {
         } header: {
             Text("Appearance")
         } footer: {
-            Text("Light and dark mode follow your iPhone.")
+            Text("Light and dark mode follow your device.")
         }
     }
 }
@@ -202,7 +202,7 @@ private struct AdvancedSection: View {
                         Text("Scan it in a proxy app on another device.").font(.caption).foregroundStyle(.secondary)
                     }
                 } else {
-                    Label("No Wi-Fi address. Connect this iPhone to Wi-Fi to share.", systemImage: "wifi.slash")
+                    Label("No Wi-Fi address. Connect this device to Wi-Fi to share.", systemImage: "wifi.slash")
                         .foregroundStyle(.secondary)
                 }
             }
@@ -210,9 +210,9 @@ private struct AdvancedSection: View {
             Text("Advanced")
         } footer: {
             if prefs.shareOnNetwork {
-                Text("While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.")
+                Text("While sharing is on, anyone on this Wi-Fi network can use this device's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.")
             } else {
-                Text("Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.")
+                Text("Lets a computer, tablet, or TV on your Wi-Fi use this device as a SOCKS5 proxy. Off by default.")
             }
         }
         .task(id: prefs.shareOnNetwork) {
@@ -228,11 +228,17 @@ private struct AdvancedSection: View {
 // MARK: - About
 
 private struct AboutSection: View {
+    @State private var showingWelcome = false
+
     var body: some View {
         Section {
             LabeledContent("Zapret", value: BuildInfo.appVersion)
             LabeledContent("tpws (zapret)", value: String(BuildInfo.zapretCommit.prefix(10)))
             LabeledContent("hev-socks5-tunnel", value: String(BuildInfo.hevCommit.prefix(10)))
+            Button("Show Introduction") { showingWelcome = true }
+                .fullScreenCover(isPresented: $showingWelcome) {
+                    WelcomeView(isReplay: true) { showingWelcome = false }
+                }
         } header: {
             Text("About")
         } footer: {

@@ -77,9 +77,9 @@ private struct Hero: View {
 
     private var subline: String {
         switch model.state {
-        case .stopped: String(localized: "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.")
+        case .stopped: String(localized: "Tap the button. Every app's traffic then goes through tpws on this device, as a local VPN.")
         case .starting, .stopping: String(localized: "Setting up the local VPN and tpws.")
-        case .running: String(localized: "Every app goes through tpws with \((model.mobileStrategyInUse ?? model.activeStrategy).name). Nothing leaves this iPhone through a server.")
+        case .running: String(localized: "Every app goes through tpws with \((model.mobileStrategyInUse ?? model.activeStrategy).name). Nothing leaves this device through a server.")
         case .failed(let message): message
         }
     }

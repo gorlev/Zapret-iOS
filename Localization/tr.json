@@ -23,15 +23,9 @@
   "%lld of %lld tried…": "Denenen: %lld / %lld…",
   "Stopped after %lld of %lld.": "%lld / %lld denemeden sonra durduruldu.",
   "No strategy opened every site.": "Hiçbir strateji tüm siteleri açamadı.",
-  "%lld strategies open every site.": {
-    "one": "1 strateji tüm siteleri açıyor.",
-    "other": "%lld strateji tüm siteleri açıyor."
-  },
+  "%lld strategies open every site.": {"one": "1 strateji tüm siteleri açıyor.", "other": "%lld strateji tüm siteleri açıyor."},
   "No strategy opened %@.": "Hiçbir strateji işe yaramadı: %@",
-  "%lld strategies open %@.": {
-    "one": "%@ sitesini 1 strateji açıyor.",
-    "other": "%@ sitesini %lld strateji açıyor."
-  },
+  "%lld strategies open %@.": {"one": "%@ sitesini 1 strateji açıyor.", "other": "%@ sitesini %lld strateji açıyor."},
   "In use": "Seçili",
   "Use": "Kullan",
   "Works in browsers; some older apps may not get through.": "Tarayıcılarda çalışır; bazı eski uygulamalarda çalışmayabilir.",
@@ -103,30 +97,18 @@
   "How tpws changes your traffic so the filter cannot read it.": "tpws, filtre çözemesin diye trafiğinizi bu yöntemle değiştirir.",
   "Your list is empty. Add sites on the Sites page, or choose All sites.": "Listeniz boş. Siteler sayfasından site ekleyin ya da Tüm siteler'i seçin.",
   "Every site goes through the bypass.": "Engel aşma tüm sitelerde çalışır.",
-  "Only the %lld sites in your list.": {
-    "one": "Yalnızca listenizdeki tek sitede.",
-    "other": "Yalnızca listenizdeki %lld sitede."
-  },
+  "Only the %lld sites in your list.": {"one": "Yalnızca listenizdeki tek sitede.", "other": "Yalnızca listenizdeki %lld sitede."},
   "All sites": "Tüm siteler",
   "My list": "Listem",
   "Check a site": "Site dene",
   "Check": "Dene",
   "Recent sites": "Son siteler",
   "My List": "Listem",
-  "Added %lld sites.": {
-    "one": "1 site eklendi.",
-    "other": "%lld site eklendi."
-  },
+  "Added %lld sites.": {"one": "1 site eklendi.", "other": "%lld site eklendi."},
   "Add": "Ekle",
   "Use My List": "Listemi Kullan",
-  "%lld sites": {
-    "one": "1 site",
-    "other": "%lld site"
-  },
-  "%lld IP addresses": {
-    "one": "1 IP adresi",
-    "other": "%lld IP adresi"
-  },
+  "%lld sites": {"one": "1 site", "other": "%lld site"},
+  "%lld IP addresses": {"one": "1 IP adresi", "other": "%lld IP adresi"},
   "Delete": "Sil",
   "Update Now": "Şimdi Güncelle",
   "Subscriptions": "Abonelikler",
@@ -137,10 +119,7 @@
   "Added Automatically": "Otomatik Eklenenler",
   "Clear All": "Tümünü Temizle",
   "Works with My list. All sites already changes every site, so there is nothing to add.": "Listem seçiliyken çalışır. Tüm siteler seçeneği zaten her siteyi kapsadığı için eklenecek bir şey yoktur.",
-  "tpws adds a site after %lld failed connections within a minute.": {
-    "one": "Bir dakika içinde 1 bağlantı başarısız olursa tpws siteyi ekler.",
-    "other": "Bir dakika içinde %lld bağlantı başarısız olursa tpws siteyi ekler."
-  },
+  "tpws adds a site after %lld failed connections within a minute.": {"one": "Bir dakika içinde 1 bağlantı başarısız olursa tpws siteyi ekler.", "other": "Bir dakika içinde %lld bağlantı başarısız olursa tpws siteyi ekler."},
   "Move to Sites to Unblock": "Açılacak Sitelere Taşı",
   "Move to Never Touch": "Hariç Tutulanlara Taşı",
   "Nothing Excluded": "Hariç Tutulan Site Yok",
@@ -232,16 +211,13 @@
   "Split at %@": "Bölme: %@",
   "Disorder": "Karışık sıra",
   "OOB byte": "OOB baytı",
-  "%lld HTTP tricks": {
-    "one": "1 HTTP hilesi",
-    "other": "%lld HTTP hilesi"
-  },
+  "%lld HTTP tricks": {"one": "1 HTTP hilesi", "other": "%lld HTTP hilesi"},
   "+%lld more": "+%lld daha",
   "No changes to traffic": "Trafik değiştirilmiyor",
   "Bypass is on": "Engel aşma açık",
   "Bypass is off": "Engel aşma kapalı",
   "Off": "Kapalı",
-  "On this iPhone": "Bu iPhone'da",
+  "On this device": "Bu cihazda",
   "The tunnel stopped.": "Tünel durdu.",
   "The tunnel did not start in time": "Tünel zamanında başlamadı",
   "The tunnel stopped": "Tünel durdu",
@@ -256,15 +232,9 @@
   "Try %lld of %lld…": "Deneme %lld / %lld…",
   "Putting your strategy back…": "Stratejiniz geri yükleniyor…",
   "Deleted %@": "%@ silindi",
-  "Deleted %lld sites": {
-    "one": "1 site silindi",
-    "other": "%lld site silindi"
-  },
+  "Deleted %lld sites": {"one": "1 site silindi", "other": "%lld site silindi"},
   "Cleared the automatic list": "Otomatik liste temizlendi",
-  "Deleted %lld subscriptions": {
-    "one": "1 abonelik silindi",
-    "other": "%lld abonelik silindi"
-  },
+  "Deleted %lld subscriptions": {"one": "1 abonelik silindi", "other": "%lld abonelik silindi"},
   "A text file with one domain per line, like zapret's lists. Lines starting with # are skipped, and gzip files work. Zapret downloads it again every day.": "Her satırda bir alan adı bulunan bir metin dosyası, zapret'in listeleri gibi. # ile başlayan satırlar atlanır, gzip dosyaları da olur. Zapret dosyayı her gün yeniden indirir.",
   "A text file with one IP address or range per line, like 203.0.113.0/24 or 2001:db8::/32. Lines starting with # are skipped, and gzip files work. Zapret downloads it again every day.": "Her satırda bir IP adresi ya da aralığı bulunan bir metin dosyası, örneğin 203.0.113.0/24 veya 2001:db8::/32. # ile başlayan satırlar atlanır, gzip dosyaları da olur. Zapret dosyayı her gün yeniden indirir.",
   "Nothing yet": "Henüz bir şey yok",
@@ -278,9 +248,9 @@
   "Copy Command": "Komutu Kopyala",
   "Stopping…": "Durduruluyor…",
   "The bypass stopped": "Engel aşma durdu",
-  "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.": "Düğmeye dokunun. Tüm uygulamaların trafiği, yerel bir VPN olarak bu iPhone'daki tpws üzerinden geçer.",
+  "Tap the button. Every app's traffic then goes through tpws on this device, as a local VPN.": "Düğmeye dokunun. Tüm uygulamaların trafiği, yerel bir VPN olarak bu cihazdaki tpws üzerinden geçer.",
   "Setting up the local VPN and tpws.": "Yerel VPN ve tpws hazırlanıyor.",
-  "Every app goes through tpws with %@. Nothing leaves this iPhone through a server.": "Tüm uygulamalar %@ ile tpws üzerinden geçer. Hiçbir şey bir sunucu üzerinden bu iPhone'dan çıkmaz.",
+  "Every app goes through tpws with %@. Nothing leaves this device through a server.": "Tüm uygulamalar %@ ile tpws üzerinden geçer. Hiçbir şey bir sunucu üzerinden bu cihazdan çıkmaz.",
   "Encrypted DNS": "Şifreli DNS",
   "Looks up site names over HTTPS, so DNS blocks do not apply.": "Site adlarını HTTPS üzerinden sorgular, bu yüzden DNS engelleri işlemez.",
   "Opens the address through the bypass.": "Adresi engel aşma üzerinden açar.",
@@ -292,7 +262,7 @@
   "No sites. Type one above.": "Site yok. Yukarıya bir site yazın.",
   "Add a site or IP range never to touch": "Dokunulmayacak bir site ya da IP aralığı ekleyin",
   "Add sites or IP addresses": "Site ya da IP adresi ekleyin",
-  "These lists hold %lld entries. The VPN on iPhone has little memory, so very large lists can keep it from starting. Turn off the ones you do not need.": "Bu listelerde %lld kayıt var. iPhone'daki VPN'in belleği azdır; çok büyük listeler başlamasını engelleyebilir. İhtiyacınız olmayanları kapatın.",
+  "These lists hold %lld entries. The VPN on iOS has little memory, so very large lists can keep it from starting. Turn off the ones you do not need.": "Bu listelerde %lld kayıt var. iOS'teki VPN'in belleği azdır; çok büyük listeler başlamasını engelleyebilir. İhtiyacınız olmayanları kapatın.",
   "Import from File…": "Dosyadan İçe Aktar…",
   "Paste Sites": "Siteleri Yapıştır",
   "Update Subscriptions": "Abonelikleri Güncelle",
@@ -308,7 +278,7 @@
   "Delete Strategy": "Stratejiyi Sil",
   "Deleted “%@”": "“%@” silindi",
   "Edit Strategy": "Stratejiyi Düzenle",
-  "On iPhone, an out-of-band byte and disorder together break connections. Turn on only one of them.": "iPhone'da bant dışı bayt ile karışık sıra birlikte bağlantıları bozar. Yalnızca birini açın.",
+  "On iOS, an out-of-band byte and disorder together break connections. Turn on only one of them.": "iOS'te bant dışı bayt ile karışık sıra birlikte bağlantıları bozar. Yalnızca birini açın.",
   "Where to cut the first packet. A number is a byte offset; markers: method, host, endhost, sld (the site name), midsld (its middle), endsld, sniext (the TLS server-name field). Add +N or -N.": "İlk paketin nereden kesileceği. Sayı bir bayt konumudur; işaretler: method, host, endhost, sld (site adı), midsld (ortası), endsld, sniext (TLS sunucu adı alanı). +N ya da -N ekleyebilirsiniz.",
   "Host spelling": "Host yazımı",
   "Padding before Host": "Host'tan önce dolgu",
@@ -317,22 +287,22 @@
   "This strategy has a separate part for HTTP and HTTPS; it is kept in More tpws flags.": "Bu stratejinin HTTP ve HTTPS için ayrı bir bölümü var; Diğer tpws parametreleri içinde tutulur.",
   "No protocol picked means every protocol; Other is anything that is not HTTP or TLS. Start and stop take a byte offset, or n and a data block, like n2. The out-of-band byte is one character or 0x and two hex digits. Any tpws desync flag works under More tpws flags.": "Protokol seçilmezse tüm protokoller geçerlidir; Diğer, HTTP ya da TLS olmayan her şeydir. Başlangıç ve bitiş bir bayt konumu ya da n ve bir veri bloğu alır, örneğin n2. Bant dışı bayt tek bir karakter ya da 0x ve iki onaltılık rakamdır. Her tpws desync parametresi Diğer tpws parametreleri içinde çalışır.",
   "The clipboard does not hold tpws flags. Copy flags that start with --.": "Pano tpws parametresi içermiyor. -- ile başlayan parametreleri kopyalayın.",
-  "Checked on this iPhone against tpws's rules. Paste replaces the options with tpws flags from the clipboard.": "Bu iPhone'da tpws'in kurallarına göre denetlenir. Yapıştırma, seçenekleri panodaki tpws parametreleriyle değiştirir.",
+  "Checked on this device against tpws's rules. Paste replaces the options with tpws flags from the clipboard.": "Bu cihazda tpws'in kurallarına göre denetlenir. Yapıştırma, seçenekleri panodaki tpws parametreleriyle değiştirir.",
   "Turn on ${applicationName}": "${applicationName} uygulamasını aç",
   "Turn ${applicationName} bypass on": "${applicationName} engel aşmayı aç",
   "Turn off ${applicationName}": "${applicationName} uygulamasını kapat",
   "Turn ${applicationName} bypass off": "${applicationName} engel aşmayı kapat",
   "Toggle ${applicationName}": "${applicationName} durumunu değiştir",
   "Settings": "Ayarlar",
-  "Light and dark mode follow your iPhone.": "Açık ve koyu görünüm iPhone'unuzu izler.",
+  "Light and dark mode follow your device.": "Açık ve koyu görünüm cihazınızı izler.",
   "Turn the bypass on when Zapret opens": "Zapret açılınca engel aşmayı aç",
   "Keep the bypass on": "Engel aşma hep açık kalsın",
   "While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.": "Açıkken iOS, bağlantı koptuktan ya da ağ değiştikten sonra engel aşmayı kendiliğinden yeniden açar. Zapret'ten, Kontrol Merkezi'nden veya Kısayollar'dan kapatırsanız siz yeniden açana kadar kapalı kalır.",
   "Off logs only errors, which also stops the connection count on Overview.": "Kapalıyken yalnızca hatalar günlüğe yazılır; bu, Genel Bakış'taki bağlantı sayısını da durdurur.",
   "Scan it in a proxy app on another device.": "Başka bir cihazdaki proxy uygulamasıyla tarayın.",
-  "No Wi-Fi address. Connect this iPhone to Wi-Fi to share.": "Wi-Fi adresi yok. Paylaşmak için bu iPhone'u Wi-Fi'ye bağlayın.",
-  "While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.": "Paylaşım açıkken bu Wi-Fi ağındaki herkes bu iPhone'un engel aşmasını kullanabilir. Diğer cihazda SOCKS5 proxy destekleyen bir uygulama kullanın ve bu adresi oraya girin. Paylaşımı başlatmak için engel aşmayı açın.",
-  "Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.": "Wi-Fi ağınızdaki bir bilgisayarın, tabletin ya da TV'nin bu iPhone'u SOCKS5 proxy olarak kullanmasını sağlar. Varsayılan olarak kapalıdır.",
+  "No Wi-Fi address. Connect this device to Wi-Fi to share.": "Wi-Fi adresi yok. Paylaşmak için bu cihazı Wi-Fi'ye bağlayın.",
+  "While sharing is on, anyone on this Wi-Fi network can use this device's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.": "Paylaşım açıkken bu Wi-Fi ağındaki herkes bu cihazın engel aşmasını kullanabilir. Diğer cihazda SOCKS5 proxy destekleyen bir uygulama kullanın ve bu adresi oraya girin. Paylaşımı başlatmak için engel aşmayı açın.",
+  "Lets a computer, tablet, or TV on your Wi-Fi use this device as a SOCKS5 proxy. Off by default.": "Wi-Fi ağınızdaki bir bilgisayarın, tabletin ya da TV'nin bu cihazı SOCKS5 proxy olarak kullanmasını sağlar. Varsayılan olarak kapalıdır.",
   "The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.": "Engel aşma motoru, bol-van'ın zapret projesindeki tpws'tir (MIT lisansı). heiher'in hev-socks5-tunnel aracı tünelin paketlerini bağlantılara çevirir, o da MIT lisanslıdır.",
   "Licenses": "Lisanslar",
   "zapret license": "zapret lisansı",
@@ -349,11 +319,11 @@
   "Set Bypass": "Engel Aşmayı Ayarla",
   "“%@” is not a tpws flag. Flags start with --.": "“%@” bir tpws parametresi değil. Parametreler -- ile başlar.",
   "%@ is set by the app. Remove it.": "%@ uygulama tarafından ayarlanıyor. Kaldırın.",
-  "%@ only works on Linux. tpws on iPhone does not know it.": "%@ yalnızca Linux'ta çalışır. iPhone'daki tpws bunu tanımaz.",
+  "%@ only works on Linux. tpws on iOS does not know it.": "%@ yalnızca Linux'ta çalışır. iOS'teki tpws bunu tanımaz.",
   "tpws does not know %@.": "tpws %@ parametresini tanımıyor.",
   "%@ takes no value.": "%@ değer almaz.",
   "%@ needs a value, like %@=…": "%@ için bir değer gerekir, örneğin %@=…",
-  "An out-of-band byte and disorder together break connections on iPhone, and tpws refuses them. Turn on only one of them.": "iPhone'da bant dışı bayt ile karışık sıra birlikte bağlantıları bozar ve tpws bunları reddeder. Yalnızca birini açın.",
+  "An out-of-band byte and disorder together break connections on iOS, and tpws refuses them. Turn on only one of them.": "iOS'te bant dışı bayt ile karışık sıra birlikte bağlantıları bozar ve tpws bunları reddeder. Yalnızca birini açın.",
   "%@=%@ is not a list of positions. Use numbers (not 0) or markers like 1,midsld or sniext+1.": "%@=%@ bir konum listesi değil. Sayı (0 olmamalı) ya da 1,midsld veya sniext+1 gibi işaretler kullanın.",
   "Too many split positions. tpws takes at most %lld.": "Çok fazla bölme noktası var. tpws en fazla %lld tane alır.",
   "%@=%@ is not a position. Use a number or a marker like sniext+1.": "%@=%@ bir konum değil. Bir sayı ya da sniext+1 gibi bir işaret kullanın.",
@@ -387,25 +357,13 @@
   "OK": "Tamam",
   "Zapret Backup %@": "Zapret Yedeği %@",
   "Could not save the backup": "Yedek kaydedilemedi",
-  "Backup saved without %lld items": {
-    "one": "Yedek kaydedildi, 1 öğe dışarıda kaldı",
-    "other": "Yedek kaydedildi, %lld öğe dışarıda kaldı"
-  },
+  "Backup saved without %lld items": {"one": "Yedek kaydedildi, 1 öğe dışarıda kaldı", "other": "Yedek kaydedildi, %lld öğe dışarıda kaldı"},
   "A backup holds only https subscriptions and strategies that change traffic. The others stay on this device.": "Yedeğe yalnızca https abonelikleri ve trafiği değiştiren stratejiler girer. Diğerleri bu cihazda kalır.",
   "Could not import the backup": "Yedek içe aktarılamadı",
-  "%lld strategies": {
-    "one": "1 strateji",
-    "other": "%lld strateji"
-  },
-  "%lld subscriptions": {
-    "one": "1 abonelik",
-    "other": "%lld abonelik"
-  },
+  "%lld strategies": {"one": "1 strateji", "other": "%lld strateji"},
+  "%lld subscriptions": {"one": "1 abonelik", "other": "%lld abonelik"},
   "The file has %@.": "Dosyanın içinde: %@.",
-  "%lld entries are not accepted and will be left out.": {
-    "one": "1 kayıt geçerli değil, içe aktarılmayacak.",
-    "other": "%lld kayıt geçerli değil, içe aktarılmayacak."
-  },
+  "%lld entries are not accepted and will be left out.": {"one": "1 kayıt geçerli değil, içe aktarılmayacak.", "other": "%lld kayıt geçerli değil, içe aktarılmayacak."},
   "Adding keeps your settings. Sharing and starting the bypass are never changed.": "Eklerseniz ayarlarınız olduğu gibi kalır. Paylaşım ve engel aşmanın başlatılmasıyla ilgili ayarlar hiçbir durumda değişmez.",
   "This file is not a Zapret backup. Nothing changed.": "Bu dosya bir Zapret yedeği değil. Hiçbir şey değişmedi.",
   "This backup comes from a newer version of Zapret. Update Zapret first. Nothing changed.": "Bu yedek Zapret'in daha yeni bir sürümünden. Önce Zapret'i güncelleyin. Hiçbir şey değişmedi.",
@@ -479,5 +437,6 @@
   "Page %lld of %lld": "Sayfa %lld / %lld",
   "Not Now": "Şimdi Değil",
   "Continue": "Sürdür",
-  "Tests them on the sites you want to open and ranks what works on your network.": "Stratejileri açmak istediğiniz sitelerde dener, ağınızda işe yarayanları sıralar."
+  "Tests them on the sites you want to open and ranks what works on your network.": "Stratejileri açmak istediğiniz sitelerde dener, ağınızda işe yarayanları sıralar.",
+  "Show Introduction": "Tanıtımı Göster"
 }
