@@ -49,7 +49,8 @@ for f in files:
         if table not in ("Localizable", "AppShortcuts"):
             continue
         for e in items:
-            ln = e["location"]["startingLine"]
+            # A shortcut's summary ("Use the strategy ${strategy}") comes without a place in the source.
+            ln = e.get("location", {}).get("startingLine", 0)
             if table == "AppShortcuts":
                 for phrase in e.get("values", [e["key"]]):
                     add(phrase, source, ln, lines, table)

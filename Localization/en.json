@@ -1,23 +1,170 @@
 {
   "On this iPhone": {
     "en": "On this iPhone",
-    "where": "App/AppModel.swift:151",
+    "where": "App/AppModel.swift:189",
     "line": "proto.serverAddress = String(localized: \"On this iPhone\")"
   },
   "The tunnel stopped.": {
     "en": "The tunnel stopped.",
-    "where": "App/AppModel.swift:199",
+    "where": "App/AppModel.swift:237",
     "line": "self?.state = .failed(error?.localizedDescription ?? String(localized: \"The tunnel stopped.\"))"
   },
   "The tunnel did not start in time": {
     "en": "The tunnel did not start in time",
-    "where": "App/AppModel.swift:312",
+    "where": "App/AppModel.swift:351",
     "line": "case .timedOut: String(localized: \"The tunnel did not start in time\")"
   },
   "The tunnel stopped": {
     "en": "The tunnel stopped",
-    "where": "App/AppModel.swift:426",
+    "where": "App/AppModel.swift:472",
     "line": "continuation.resume(returning: error?.localizedDescription ?? String(localized: \"The tunnel stopped\"))"
+  },
+  "Export…": {
+    "en": "Export…",
+    "where": "App/Backup/BackupSection.swift:23",
+    "line": "Button(\"Export…\", systemImage: \"square.and.arrow.up\", action: export)"
+  },
+  "Replace everything?": {
+    "en": "Replace everything?",
+    "where": "App/Backup/BackupSection.swift:26",
+    "line": ".alert(\"Replace everything?\", isPresented: presented($replacement), presenting: replacement) { backup in"
+  },
+  "Replace Everything": {
+    "en": "Replace Everything",
+    "where": "App/Backup/BackupSection.swift:27",
+    "line": "Button(\"Replace Everything\", role: .destructive) { model.apply(backup, mode: .replace) }"
+  },
+  "Your settings, strategies, sites, and subscriptions are replaced by the ones in the file. This cannot be undone.": {
+    "en": "Your settings, strategies, sites, and subscriptions are replaced by the ones in the file. This cannot be undone.",
+    "where": "App/Backup/BackupSection.swift:30",
+    "line": "Text(\"Your settings, strategies, sites, and subscriptions are replaced by the ones in the file. This cannot be undone.\")"
+  },
+  "Import…": {
+    "en": "Import…",
+    "where": "App/Backup/BackupSection.swift:32",
+    "line": "Button(\"Import…\", systemImage: \"square.and.arrow.down\") { importing = true }"
+  },
+  "Import this backup?": {
+    "en": "Import this backup?",
+    "where": "App/Backup/BackupSection.swift:34",
+    "line": ".alert(\"Import this backup?\", isPresented: presented($incoming), presenting: incoming) { backup in"
+  },
+  "Add to What I Have": {
+    "en": "Add to What I Have",
+    "where": "App/Backup/BackupSection.swift:35",
+    "line": "Button(\"Add to What I Have\") { model.apply(backup, mode: .add) }"
+  },
+  "Backup": {
+    "en": "Backup",
+    "where": "App/Backup/BackupSection.swift:42",
+    "line": "Text(\"Backup\")"
+  },
+  "One file with your settings, strategies, sites, and subscriptions. It also opens in ZapretMac.": {
+    "en": "One file with your settings, strategies, sites, and subscriptions. It also opens in ZapretMac.",
+    "where": "App/Backup/BackupSection.swift:44",
+    "line": "Text(\"One file with your settings, strategies, sites, and subscriptions. It also opens in ZapretMac.\")"
+  },
+  "OK": {
+    "en": "OK",
+    "where": "App/Backup/BackupSection.swift:46",
+    "line": "Button(\"OK\", role: .cancel) {}"
+  },
+  "Zapret Backup %@": {
+    "en": "Zapret Backup %@",
+    "where": "App/Backup/BackupSection.swift:55",
+    "line": "return String(localized: \"Zapret Backup \\(date)\")",
+    "note": "A file name. %@ is a date such as 2026-12-29."
+  },
+  "Could not save the backup": {
+    "en": "Could not save the backup",
+    "where": "App/Backup/BackupSection.swift:69",
+    "line": "message = Message(title: String(localized: \"Could not save the backup\"), text: error.localizedDescription)"
+  },
+  "Backup saved without %lld items": {
+    "en": {
+      "one": "Backup saved without 1 item",
+      "other": "Backup saved without %lld items"
+    },
+    "where": "App/Backup/BackupSection.swift:78",
+    "line": "message = Message(title: String(localized: \"Backup saved without \\(leftOut) items\"),"
+  },
+  "A backup holds only https subscriptions and strategies that change traffic. The others stay on this device.": {
+    "en": "A backup holds only https subscriptions and strategies that change traffic. The others stay on this device.",
+    "where": "App/Backup/BackupSection.swift:79",
+    "line": "text: String(localized: \"A backup holds only https subscriptions and strategies that change traffic. The others stay on this device.\"))"
+  },
+  "Could not import the backup": {
+    "en": "Could not import the backup",
+    "where": "App/Backup/BackupSection.swift:96",
+    "line": "message = Message(title: String(localized: \"Could not import the backup\"), text: Self.reason(error))"
+  },
+  "%lld strategies": {
+    "en": {
+      "one": "1 strategy",
+      "other": "%lld strategies"
+    },
+    "where": "App/Backup/BackupSection.swift:102",
+    "line": "String(localized: \"\\(backup.strategies.count) strategies\"),"
+  },
+  "%lld sites": {
+    "en": {
+      "one": "1 site",
+      "other": "%lld sites"
+    },
+    "where": "App/Backup/BackupSection.swift:103",
+    "line": "String(localized: \"\\(backup.sites.count) sites\"),"
+  },
+  "%lld subscriptions": {
+    "en": {
+      "one": "1 subscription",
+      "other": "%lld subscriptions"
+    },
+    "where": "App/Backup/BackupSection.swift:104",
+    "line": "String(localized: \"\\(backup.subscriptions.count) subscriptions\"),"
+  },
+  "The file has %@.": {
+    "en": "The file has %@.",
+    "where": "App/Backup/BackupSection.swift:106",
+    "line": "var lines = [String(localized: \"The file has \\(contents).\")]",
+    "note": "%@ is a list such as \"3 strategies, 12 sites, and 1 subscription\". It must read well for one item and for many."
+  },
+  "%lld entries are not accepted and will be left out.": {
+    "en": {
+      "one": "1 entry is not accepted and will be left out.",
+      "other": "%lld entries are not accepted and will be left out."
+    },
+    "where": "App/Backup/BackupSection.swift:108",
+    "line": "lines.append(String(localized: \"\\(backup.skipped) entries are not accepted and will be left out.\"))"
+  },
+  "Adding keeps your settings. Sharing and starting the bypass are never changed.": {
+    "en": "Adding keeps your settings. Sharing and starting the bypass are never changed.",
+    "where": "App/Backup/BackupSection.swift:110",
+    "line": "lines.append(String(localized: \"Adding keeps your settings. Sharing and starting the bypass are never changed.\"))"
+  },
+  "This file is not a Zapret backup. Nothing changed.": {
+    "en": "This file is not a Zapret backup. Nothing changed.",
+    "where": "App/Backup/BackupSection.swift:116",
+    "line": "case .notBackup: String(localized: \"This file is not a Zapret backup. Nothing changed.\")"
+  },
+  "This backup comes from a newer version of Zapret. Update Zapret first. Nothing changed.": {
+    "en": "This backup comes from a newer version of Zapret. Update Zapret first. Nothing changed.",
+    "where": "App/Backup/BackupSection.swift:117",
+    "line": "case .newerVersion: String(localized: \"This backup comes from a newer version of Zapret. Update Zapret first. Nothing changed.\")"
+  },
+  "This file is too large to be a backup. Nothing changed.": {
+    "en": "This file is too large to be a backup. Nothing changed.",
+    "where": "App/Backup/BackupSection.swift:118",
+    "line": "case .tooLarge: String(localized: \"This file is too large to be a backup. Nothing changed.\")"
+  },
+  "This backup is damaged or incomplete. Nothing changed.": {
+    "en": "This backup is damaged or incomplete. Nothing changed.",
+    "where": "App/Backup/BackupSection.swift:119",
+    "line": "case .damaged: String(localized: \"This backup is damaged or incomplete. Nothing changed.\")"
+  },
+  "This backup has more entries than Zapret takes. Nothing changed.": {
+    "en": "This backup has more entries than Zapret takes. Nothing changed.",
+    "where": "App/Backup/BackupSection.swift:120",
+    "line": "case .tooMany: String(localized: \"This backup has more entries than Zapret takes. Nothing changed.\")"
   },
   "Your provider changes this site's DNS answers. While the bypass is on, Zapret looks names up with encrypted DNS (DNS over HTTPS), which gets around this.": {
     "en": "Your provider changes this site's DNS answers. While the bypass is on, Zapret looks names up with encrypted DNS (DNS over HTTPS), which gets around this.",
@@ -39,39 +186,45 @@
     "where": "App/Finder/BlockDiagnosis.swift:33",
     "line": "case .none: String(localized: \"No block found: the site opens without Zapret.\")"
   },
+  "Sent to another site: %@": {
+    "en": "Sent to another site: %@",
+    "where": "App/Finder/FinderProbe.swift:81",
+    "line": "String(localized: \"Sent to another site: \\(host)\")",
+    "note": "The site redirected to %@, often a provider's block page."
+  },
   "Timed out": {
     "en": "Timed out",
-    "where": "App/Finder/FinderProbe.swift:71",
+    "where": "App/Finder/FinderProbe.swift:86",
     "line": "case .timedOut: String(localized: \"Timed out\")"
   },
   "Connection reset": {
     "en": "Connection reset",
-    "where": "App/Finder/FinderProbe.swift:72",
+    "where": "App/Finder/FinderProbe.swift:87",
     "line": "case .networkConnectionLost: String(localized: \"Connection reset\")"
   },
   "Secure connection failed": {
     "en": "Secure connection failed",
-    "where": "App/Finder/FinderProbe.swift:74",
+    "where": "App/Finder/FinderProbe.swift:89",
     "line": "String(localized: \"Secure connection failed\")"
   },
   "Site not found": {
     "en": "Site not found",
-    "where": "App/Finder/FinderProbe.swift:75",
+    "where": "App/Finder/FinderProbe.swift:90",
     "line": "case .cannotFindHost, .dnsLookupFailed: String(localized: \"Site not found\")"
   },
   "Could not connect": {
     "en": "Could not connect",
-    "where": "App/Finder/FinderProbe.swift:76",
+    "where": "App/Finder/FinderProbe.swift:91",
     "line": "case .cannotConnectToHost: String(localized: \"Could not connect\")"
   },
   "No internet": {
     "en": "No internet",
-    "where": "App/Finder/FinderProbe.swift:77",
+    "where": "App/Finder/FinderProbe.swift:92",
     "line": "case .notConnectedToInternet: String(localized: \"No internet\")"
   },
   "Cancelled": {
     "en": "Cancelled",
-    "where": "App/Finder/FinderProbe.swift:78",
+    "where": "App/Finder/FinderProbe.swift:93",
     "line": "case .cancelled: String(localized: \"Cancelled\")"
   },
   "Find a Strategy": {
@@ -86,107 +239,112 @@
   },
   "Zapret turns the bypass on with each strategy in turn and opens the sites through it. When it is done, your strategy and the switch go back to how they were.": {
     "en": "Zapret turns the bypass on with each strategy in turn and opens the sites through it. When it is done, your strategy and the switch go back to how they were.",
-    "where": "App/Finder/FinderSheet.swift:63",
+    "where": "App/Finder/FinderSheet.swift:64",
     "line": "Text(\"Zapret turns the bypass on with each strategy in turn and opens the sites through it. When it is done, your strategy and the switch go back to how they we"
+  },
+  "Keep Zapret open until the test is done. The screen stays on.": {
+    "en": "Keep Zapret open until the test is done. The screen stays on.",
+    "where": "App/Finder/FinderSheet.swift:68",
+    "line": "Label(\"Keep Zapret open until the test is done. The screen stays on.\", systemImage: \"iphone\")"
   },
   "Scan": {
     "en": "Scan",
-    "where": "App/Finder/FinderSheet.swift:69",
+    "where": "App/Finder/FinderSheet.swift:74",
     "line": "Picker(\"Scan\", selection: $depth) {"
   },
   "Quick": {
     "en": "Quick",
-    "where": "App/Finder/FinderSheet.swift:70",
+    "where": "App/Finder/FinderSheet.swift:75",
     "line": "Text(\"Quick\").tag(ScanDepth.quick)"
   },
   "Thorough": {
     "en": "Thorough",
-    "where": "App/Finder/FinderSheet.swift:71",
+    "where": "App/Finder/FinderSheet.swift:76",
     "line": "Text(\"Thorough\").tag(ScanDepth.thorough)"
   },
   "Once": {
     "en": "Once",
-    "where": "App/Finder/FinderSheet.swift:78",
+    "where": "App/Finder/FinderSheet.swift:83",
     "line": "Text(\"Once\").tag(1)"
   },
   "3 times": {
     "en": "3 times",
-    "where": "App/Finder/FinderSheet.swift:79",
+    "where": "App/Finder/FinderSheet.swift:84",
     "line": "Text(\"3 times\").tag(3)"
   },
   "Repeat each try": {
     "en": "Repeat each try",
-    "where": "App/Finder/FinderSheet.swift:89",
+    "where": "App/Finder/FinderSheet.swift:94",
     "line": ".accessibilityLabel(\"Repeat each try\")"
   },
   "Blocked sites": {
     "en": "Blocked sites",
-    "where": "App/Finder/FinderSheet.swift:100",
+    "where": "App/Finder/FinderSheet.swift:105",
     "line": "TextField(\"Blocked sites\", text: $sitesText, prompt: Text(verbatim: \"discord.com youtube.com\"))"
   },
   "One site, or several separated by spaces. A strategy works only if every site opens.": {
     "en": "One site, or several separated by spaces. A strategy works only if every site opens.",
-    "where": "App/Finder/FinderSheet.swift:109",
+    "where": "App/Finder/FinderSheet.swift:114",
     "line": "Text(\"One site, or several separated by spaces. A strategy works only if every site opens.\")"
   },
   "Stop": {
     "en": "Stop",
-    "where": "App/Finder/FinderSheet.swift:115",
+    "where": "App/Finder/FinderSheet.swift:120",
     "line": "Button(role: .cancel) { finder.stop() } label: { Text(\"Stop\").frame(maxWidth: .infinity) }"
   },
   "Start Test": {
     "en": "Start Test",
-    "where": "App/Finder/FinderSheet.swift:120",
+    "where": "App/Finder/FinderSheet.swift:125",
     "line": "Text(finder.trials.isEmpty ? String(localized: \"Start Test\") : String(localized: \"Test Again\"))"
   },
   "Test Again": {
     "en": "Test Again",
-    "where": "App/Finder/FinderSheet.swift:120",
+    "where": "App/Finder/FinderSheet.swift:125",
     "line": "Text(finder.trials.isEmpty ? String(localized: \"Start Test\") : String(localized: \"Test Again\"))"
   },
   "Tries the %lld built-in strategies. About a minute.": {
     "en": "Tries the %lld built-in strategies. About a minute.",
-    "where": "App/Finder/FinderSheet.swift:137",
+    "where": "App/Finder/FinderSheet.swift:142",
     "line": "String(localized: \"Tries the \\(Preset.all.count) built-in strategies. About a minute.\")"
   },
   "Tries every split and TLS-record combination zapret's blockcheck tests, with TLS 1.3 and TLS 1.2 separately. Takes a few minutes.": {
     "en": "Tries every split and TLS-record combination zapret's blockcheck tests, with TLS 1.3 and TLS 1.2 separately. Takes a few minutes.",
-    "where": "App/Finder/FinderSheet.swift:139",
+    "where": "App/Finder/FinderSheet.swift:144",
     "line": "String(localized: \"Tries every split and TLS-record combination zapret's blockcheck tests, with TLS 1.3 and TLS 1.2 separately. Takes a few minutes.\")"
   },
   "Without Zapret": {
     "en": "Without Zapret",
-    "where": "App/Finder/FinderSheet.swift:151",
+    "where": "App/Finder/FinderSheet.swift:156",
     "line": "Text(\"Without Zapret\")"
   },
   "Finding out what kind of block it is…": {
     "en": "Finding out what kind of block it is…",
-    "where": "App/Finder/FinderSheet.swift:175",
+    "where": "App/Finder/FinderSheet.swift:180",
     "line": "Text(\"Finding out what kind of block it is…\").foregroundStyle(.secondary)"
   },
   "Try %lld of %lld…": {
     "en": "Try %lld of %lld…",
-    "where": "App/Finder/FinderSheet.swift:228",
+    "where": "App/Finder/FinderSheet.swift:233",
     "line": "if let n = finder.currentNumber { return String(localized: \"Try \\(n) of \\(total)…\") }"
   },
   "%lld of %lld tried…": {
     "en": "%lld of %lld tried…",
-    "where": "App/Finder/FinderSheet.swift:229",
+    "where": "App/Finder/FinderSheet.swift:234",
     "line": "return String(localized: \"\\(done) of \\(total) tried…\")"
   },
   "Putting your strategy back…": {
     "en": "Putting your strategy back…",
-    "where": "App/Finder/FinderSheet.swift:230",
+    "where": "App/Finder/FinderSheet.swift:235",
     "line": "case .restoring: return String(localized: \"Putting your strategy back…\")"
   },
   "Stopped after %lld of %lld.": {
     "en": "Stopped after %lld of %lld.",
-    "where": "App/Finder/FinderSheet.swift:231",
+    "where": "App/Finder/FinderSheet.swift:236",
     "line": "case .stopped: return String(localized: \"Stopped after \\(done) of \\(total).\")"
   },
   "No strategy opened every site.": {
     "en": "No strategy opened every site.",
-    "where": "App/Finder/FinderSheet.swift:234",
+    "where": "App/Finder/FinderSheet.swift:239",
     "line": "if finder.workingCount == 0 { return String(localized: \"No strategy opened every site.\") }"
   },
   "%lld strategies open every site.": {
@@ -194,12 +352,12 @@
       "one": "1 strategy opens every site.",
       "other": "%lld strategies open every site."
     },
-    "where": "App/Finder/FinderSheet.swift:235",
+    "where": "App/Finder/FinderSheet.swift:240",
     "line": "return String(localized: \"\\(finder.workingCount) strategies open every site.\")"
   },
   "No strategy opened %@.": {
     "en": "No strategy opened %@.",
-    "where": "App/Finder/FinderSheet.swift:237",
+    "where": "App/Finder/FinderSheet.swift:242",
     "line": "if finder.workingCount == 0 { return String(localized: \"No strategy opened \\(finder.site).\") }"
   },
   "%lld strategies open %@.": {
@@ -207,53 +365,53 @@
       "one": "1 strategy opens %@.",
       "other": "%lld strategies open %@."
     },
-    "where": "App/Finder/FinderSheet.swift:238",
+    "where": "App/Finder/FinderSheet.swift:243",
     "line": "return String(localized: \"\\(finder.workingCount) strategies open \\(finder.site).\")"
   },
   "In use": {
     "en": "In use",
-    "where": "App/Finder/FinderSheet.swift:263",
+    "where": "App/Finder/FinderSheet.swift:268",
     "line": "Text(String(localized: \"In use\"))"
   },
   "Use": {
     "en": "Use",
-    "where": "App/Finder/FinderSheet.swift:267",
+    "where": "App/Finder/FinderSheet.swift:272",
     "line": "Button(\"Use\") {"
   },
   "Works in browsers; some older apps may not get through.": {
     "en": "Works in browsers; some older apps may not get through.",
-    "where": "App/Finder/FinderSheet.swift:308",
+    "where": "App/Finder/FinderSheet.swift:313",
     "line": "Text(\"Works in browsers; some older apps may not get through.\")"
   },
   "Opened %lld of %lld": {
     "en": "Opened %lld of %lld",
-    "where": "App/Finder/FinderSheet.swift:314",
+    "where": "App/Finder/FinderSheet.swift:319",
     "line": "Text(trial.isPartial ? String(localized: \"Opened \\(trial.openCount) of \\(trial.sites.count)\") : reason)"
   },
   "Testing…": {
     "en": "Testing…",
-    "where": "App/Finder/FinderSheet.swift:331",
+    "where": "App/Finder/FinderSheet.swift:336",
     "line": "Text(\"Testing…\").font(.callout).foregroundStyle(.secondary)"
   },
   "%lld ms": {
     "en": "%lld ms",
-    "where": "App/Finder/FinderSheet.swift:335",
+    "where": "App/Finder/FinderSheet.swift:340",
     "line": "Text(\"\\(ms) ms\").font(.caption).foregroundStyle(.secondary).monospacedDigit()",
     "note": "Milliseconds after a response time, short unit."
   },
   "works": {
     "en": "works",
-    "where": "App/Finder/FinderSheet.swift:362",
+    "where": "App/Finder/FinderSheet.swift:367",
     "line": ".accessibilityLabel(result.opens ? Text(\"works\") : Text(\"fails\"))"
   },
   "fails": {
     "en": "fails",
-    "where": "App/Finder/FinderSheet.swift:362",
+    "where": "App/Finder/FinderSheet.swift:367",
     "line": ".accessibilityLabel(result.opens ? Text(\"works\") : Text(\"fails\"))"
   },
   "Opens · %lld · %lld ms": {
     "en": "Opens · %lld · %lld ms",
-    "where": "App/Finder/FinderSheet.swift:414",
+    "where": "App/Finder/FinderSheet.swift:419",
     "line": "Label(\"Opens · \\(status) · \\(ms) ms\", systemImage: \"checkmark.circle.fill\")"
   },
   "OOB": {
@@ -584,92 +742,98 @@
   },
   "Overview": {
     "en": "Overview",
-    "where": "App/Pages/OverviewPage.swift:22",
+    "where": "App/Pages/OverviewPage.swift:27",
     "line": ".navigationTitle(\"Overview\")"
   },
   "Turn Off": {
     "en": "Turn Off",
-    "where": "App/Pages/OverviewPage.swift:27",
+    "where": "App/Pages/OverviewPage.swift:32",
     "line": "Button(model.isOn ? String(localized: \"Turn Off\") : String(localized: \"Turn On\"),"
   },
   "Turn On": {
     "en": "Turn On",
-    "where": "App/Pages/OverviewPage.swift:27",
+    "where": "App/Pages/OverviewPage.swift:32",
     "line": "Button(model.isOn ? String(localized: \"Turn Off\") : String(localized: \"Turn On\"),"
+  },
+  "On mobile data: %@": {
+    "en": "On mobile data: %@",
+    "where": "App/Pages/OverviewPage.swift:57",
+    "line": "Label(\"On mobile data: \\(strategy.name)\", systemImage: \"antenna.radiowaves.left.and.right\")",
+    "note": "%@ is a strategy name. Shown under the big switch while the mobile strategy is in use."
   },
   "Starting…": {
     "en": "Starting…",
-    "where": "App/Pages/OverviewPage.swift:61",
+    "where": "App/Pages/OverviewPage.swift:71",
     "line": "case .starting: String(localized: \"Starting…\")"
   },
   "Stopping…": {
     "en": "Stopping…",
-    "where": "App/Pages/OverviewPage.swift:62",
+    "where": "App/Pages/OverviewPage.swift:72",
     "line": "case .stopping: String(localized: \"Stopping…\")"
   },
   "The bypass stopped": {
     "en": "The bypass stopped",
-    "where": "App/Pages/OverviewPage.swift:64",
+    "where": "App/Pages/OverviewPage.swift:74",
     "line": "case .failed: String(localized: \"The bypass stopped\")"
   },
   "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.": {
     "en": "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.",
-    "where": "App/Pages/OverviewPage.swift:70",
+    "where": "App/Pages/OverviewPage.swift:80",
     "line": "case .stopped: String(localized: \"Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.\")"
   },
   "Setting up the local VPN and tpws.": {
     "en": "Setting up the local VPN and tpws.",
-    "where": "App/Pages/OverviewPage.swift:71",
+    "where": "App/Pages/OverviewPage.swift:81",
     "line": "case .starting, .stopping: String(localized: \"Setting up the local VPN and tpws.\")"
   },
   "Every app goes through tpws with %@. Nothing leaves this iPhone through a server.": {
     "en": "Every app goes through tpws with %@. Nothing leaves this iPhone through a server.",
-    "where": "App/Pages/OverviewPage.swift:72",
-    "line": "case .running: String(localized: \"Every app goes through tpws with \\(model.activeStrategy.name). Nothing leaves this iPhone through a server.\")"
+    "where": "App/Pages/OverviewPage.swift:82",
+    "line": "case .running: String(localized: \"Every app goes through tpws with \\((model.mobileStrategyInUse ?? model.activeStrategy).name). Nothing leaves this iPhone throu"
   },
   "Turn bypass off": {
     "en": "Turn bypass off",
-    "where": "App/Pages/OverviewPage.swift:120",
+    "where": "App/Pages/OverviewPage.swift:130",
     "line": ".accessibilityLabel(isOn ? String(localized: \"Turn bypass off\") : String(localized: \"Turn bypass on\"))"
   },
   "Turn bypass on": {
     "en": "Turn bypass on",
-    "where": "App/Pages/OverviewPage.swift:120",
+    "where": "App/Pages/OverviewPage.swift:130",
     "line": ".accessibilityLabel(isOn ? String(localized: \"Turn bypass off\") : String(localized: \"Turn bypass on\"))"
   },
   "Running for": {
     "en": "Running for",
-    "where": "App/Pages/OverviewPage.swift:148",
+    "where": "App/Pages/OverviewPage.swift:158",
     "line": "StatTile(title: \"Running for\", symbol: \"clock\","
   },
   "Connections": {
     "en": "Connections",
-    "where": "App/Pages/OverviewPage.swift:151",
+    "where": "App/Pages/OverviewPage.swift:161",
     "line": "StatTile(title: \"Connections\", symbol: \"arrow.left.arrow.right\","
   },
   "Sites seen": {
     "en": "Sites seen",
-    "where": "App/Pages/OverviewPage.swift:153",
+    "where": "App/Pages/OverviewPage.swift:163",
     "line": "StatTile(title: \"Sites seen\", symbol: \"globe\","
   },
   "Strategy": {
     "en": "Strategy",
-    "where": "App/Pages/OverviewPage.swift:195",
+    "where": "App/Pages/OverviewPage.swift:212",
     "line": "CardRow(title: \"Strategy\", symbol: \"slider.horizontal.3\","
   },
   "How tpws changes your traffic so the filter cannot read it.": {
     "en": "How tpws changes your traffic so the filter cannot read it.",
-    "where": "App/Pages/OverviewPage.swift:196",
+    "where": "App/Pages/OverviewPage.swift:213",
     "line": "caption: String(localized: \"How tpws changes your traffic so the filter cannot read it.\")) {"
   },
   "Your list is empty. Add sites on the Sites page, or choose All sites.": {
     "en": "Your list is empty. Add sites on the Sites page, or choose All sites.",
-    "where": "App/Pages/OverviewPage.swift:211",
+    "where": "App/Pages/OverviewPage.swift:228",
     "line": "? String(localized: \"Your list is empty. Add sites on the Sites page, or choose All sites.\")"
   },
   "Every site goes through the bypass.": {
     "en": "Every site goes through the bypass.",
-    "where": "App/Pages/OverviewPage.swift:212",
+    "where": "App/Pages/OverviewPage.swift:229",
     "line": ": (model.scope == .allSites ? String(localized: \"Every site goes through the bypass.\")"
   },
   "Only the %lld sites in your list.": {
@@ -677,72 +841,77 @@
       "one": "Only the one site in your list.",
       "other": "Only the %lld sites in your list."
     },
-    "where": "App/Pages/OverviewPage.swift:213",
+    "where": "App/Pages/OverviewPage.swift:230",
     "line": ": String(localized: \"Only the \\(includeCount) sites in your list.\"))) {"
   },
   "All sites": {
     "en": "All sites",
-    "where": "App/Pages/OverviewPage.swift:215",
+    "where": "App/Pages/OverviewPage.swift:232",
     "line": "Text(\"All sites\").tag(Scope.allSites)"
   },
   "My list": {
     "en": "My list",
-    "where": "App/Pages/OverviewPage.swift:216",
+    "where": "App/Pages/OverviewPage.swift:233",
     "line": "Text(\"My list\").tag(Scope.listOnly)"
   },
   "Encrypted DNS": {
     "en": "Encrypted DNS",
-    "where": "App/Pages/OverviewPage.swift:223",
+    "where": "App/Pages/OverviewPage.swift:240",
     "line": "CardRow(title: \"Encrypted DNS\", symbol: \"lock.shield\","
   },
   "Looks up site names over HTTPS, so DNS blocks do not apply.": {
     "en": "Looks up site names over HTTPS, so DNS blocks do not apply.",
-    "where": "App/Pages/OverviewPage.swift:224",
+    "where": "App/Pages/OverviewPage.swift:241",
     "line": "caption: String(localized: \"Looks up site names over HTTPS, so DNS blocks do not apply.\")) {"
   },
   "Check a site": {
     "en": "Check a site",
-    "where": "App/Pages/OverviewPage.swift:277",
+    "where": "App/Pages/OverviewPage.swift:294",
     "line": "Label(\"Check a site\", systemImage: \"checkmark.seal\")"
   },
   "Check": {
     "en": "Check",
-    "where": "App/Pages/OverviewPage.swift:287",
+    "where": "App/Pages/OverviewPage.swift:304",
     "line": "Button(\"Check\", action: check)"
   },
   "Opens the address through the bypass.": {
     "en": "Opens the address through the bypass.",
-    "where": "App/Pages/OverviewPage.swift:302",
+    "where": "App/Pages/OverviewPage.swift:319",
     "line": "Text(model.isOn ? String(localized: \"Opens the address through the bypass.\")"
   },
   "The bypass is off: this opens the address directly.": {
     "en": "The bypass is off: this opens the address directly.",
-    "where": "App/Pages/OverviewPage.swift:303",
+    "where": "App/Pages/OverviewPage.swift:320",
     "line": ": String(localized: \"The bypass is off: this opens the address directly.\"))"
   },
   "That is not a web address.": {
     "en": "That is not a web address.",
-    "where": "App/Pages/OverviewPage.swift:357",
+    "where": "App/Pages/OverviewPage.swift:376",
     "line": "guard let url = URL(string: text) else { return Result(verdict: .blocked, text: String(localized: \"That is not a web address.\")) }"
+  },
+  "On some networks that is the provider's block page.": {
+    "en": "On some networks that is the provider's block page.",
+    "where": "App/Pages/OverviewPage.swift:389",
+    "line": "+ String(localized: \"On some networks that is the provider's block page.\"))"
   },
   "The site was reached, but it answered with an error (HTTP %lld).": {
     "en": "The site was reached, but it answered with an error (HTTP %lld).",
-    "where": "App/Pages/OverviewPage.swift:370",
+    "where": "App/Pages/OverviewPage.swift:393",
     "line": "text: String(localized: \"The site was reached, but it answered with an error (HTTP \\(code)).\"))"
   },
   "Opened in %lld ms (HTTP %lld).": {
     "en": "Opened in %lld ms (HTTP %lld).",
-    "where": "App/Pages/OverviewPage.swift:372",
+    "where": "App/Pages/OverviewPage.swift:395",
     "line": "return Result(verdict: .opened, text: String(localized: \"Opened in \\(ms) ms (HTTP \\(code)).\"))"
   },
   "Recent sites": {
     "en": "Recent sites",
-    "where": "App/Pages/OverviewPage.swift:386",
+    "where": "App/Pages/OverviewPage.swift:411",
     "line": "Label(\"Recent sites\", systemImage: \"clock.arrow.circlepath\")"
   },
   "Add to My list": {
     "en": "Add to My list",
-    "where": "App/Pages/OverviewPage.swift:393",
+    "where": "App/Pages/OverviewPage.swift:418",
     "line": "Button(\"Add to My list\", systemImage: \"plus.circle\") { model.addSites(host, excluded: false) }"
   },
   "No sites. Type one above.": {
@@ -773,23 +942,10 @@
     "where": "App/Pages/SitesPage.swift:81",
     "line": "TextField(excluded ? \"Add a site or IP range never to touch\" : \"Add sites or IP addresses\","
   },
-  "Add": {
-    "en": "Add",
-    "where": "App/Pages/SitesPage.swift:90",
-    "line": "Button(\"Add\", action: add)"
-  },
   "Use My List": {
     "en": "Use My List",
     "where": "App/Pages/SitesPage.swift:102",
     "line": "Button(\"Use My List\") { model.scope = .listOnly }"
-  },
-  "%lld sites": {
-    "en": {
-      "one": "1 site",
-      "other": "%lld sites"
-    },
-    "where": "App/Pages/SitesPage.swift:107",
-    "line": "Text(\"\\(siteEntries.count) sites\")"
   },
   "%lld IP addresses": {
     "en": {
@@ -978,11 +1134,6 @@
     "where": "App/Pages/SitesRows.swift:128",
     "line": ".accessibilityLabel(isOn ? \"Turn off\" : \"Turn on\")"
   },
-  "Built-in": {
-    "en": "Built-in",
-    "where": "App/Pages/StrategiesPage.swift:17",
-    "line": "section(\"Built-in\", caption: \"Ready-made strategies from zapret. Start with the first one; if a site still does not open, try the next.\") {"
-  },
   "Ready-made strategies from zapret. Start with the first one; if a site still does not open, try the next.": {
     "en": "Ready-made strategies from zapret. Start with the first one; if a site still does not open, try the next.",
     "where": "App/Pages/StrategiesPage.swift:17",
@@ -1003,11 +1154,6 @@
     "where": "App/Pages/StrategiesPage.swift:28",
     "line": "draft = .new(from: preset.options, name: String(localized: \"\\(preset.name) Copy\"))",
     "note": "Default name for a duplicated strategy; %@ is the original strategy name."
-  },
-  "Yours": {
-    "en": "Yours",
-    "where": "App/Pages/StrategiesPage.swift:33",
-    "line": "section(\"Yours\", caption: \"Strategies you made from tpws options.\") {"
   },
   "Strategies you made from tpws options.": {
     "en": "Strategies you made from tpws options.",
@@ -1244,6 +1390,22 @@
     "where": "App/Pages/StrategyEditor.swift:181",
     "line": "Text(\"TLS only\").tag(ProtocolScope.tls)"
   },
+  "Downloaded": {
+    "en": "Downloaded",
+    "where": "App/Pages/TrafficRow.swift:13",
+    "line": "StatTile(title: \"Downloaded\", symbol: \"arrow.down\", value: text(traffic?.downloaded))"
+  },
+  "Uploaded": {
+    "en": "Uploaded",
+    "where": "App/Pages/TrafficRow.swift:14",
+    "line": "StatTile(title: \"Uploaded\", symbol: \"arrow.up\", value: text(traffic?.uploaded))"
+  },
+  "Use the strategy ${strategy}": {
+    "en": "Use the strategy ${strategy}",
+    "where": "App/Settings/BypassShortcuts.swift:0",
+    "line": "",
+    "note": "The sentence of a Shortcuts action; ${strategy} is the chosen strategy and must stay as written."
+  },
   "Turn on ${applicationName}": {
     "en": "Turn on ${applicationName}",
     "where": "App/Settings/BypassShortcuts.swift:5",
@@ -1279,6 +1441,86 @@
     "table": "AppShortcuts",
     "note": "Siri / Shortcuts phrase. ${applicationName} must stay exactly as written."
   },
+  "Choose a ${applicationName} strategy": {
+    "en": "Choose a ${applicationName} strategy",
+    "where": "App/Settings/BypassShortcuts.swift:5",
+    "line": "static var appShortcuts: [AppShortcut] {",
+    "table": "AppShortcuts"
+  },
+  "Is ${applicationName} on": {
+    "en": "Is ${applicationName} on",
+    "where": "App/Settings/BypassShortcuts.swift:5",
+    "line": "static var appShortcuts: [AppShortcut] {",
+    "table": "AppShortcuts",
+    "note": "Said to Siri as a question: is the bypass on?"
+  },
+  "Set Strategy": {
+    "en": "Set Strategy",
+    "where": "App/Settings/BypassShortcuts.swift:13",
+    "line": "shortTitle: \"Set Strategy\", systemImageName: \"slider.horizontal.3\")"
+  },
+  "Get Bypass Status": {
+    "en": "Get Bypass Status",
+    "where": "App/Settings/BypassShortcuts.swift:15",
+    "line": "shortTitle: \"Get Bypass Status\", systemImageName: \"questionmark.circle\")"
+  },
+  "On mobile data": {
+    "en": "On mobile data",
+    "where": "App/Settings/NetworksSection.swift:13",
+    "line": "Picker(\"On mobile data\", selection: $networks.mobileStrategy) {"
+  },
+  "Same as Wi-Fi": {
+    "en": "Same as Wi-Fi",
+    "where": "App/Settings/NetworksSection.swift:14",
+    "line": "Text(\"Same as Wi-Fi\").tag(StrategySelection?.none)",
+    "note": "The default choice of the \"On mobile data\" picker: no separate strategy."
+  },
+  "Built-in": {
+    "en": "Built-in",
+    "where": "App/Settings/NetworksSection.swift:15",
+    "line": "Section(\"Built-in\") {"
+  },
+  "Yours": {
+    "en": "Yours",
+    "where": "App/Settings/NetworksSection.swift:22",
+    "line": "Section(\"Yours\") {"
+  },
+  "Networks": {
+    "en": "Networks",
+    "where": "App/Settings/NetworksSection.swift:31",
+    "line": "Text(\"Networks\")"
+  },
+  "Your mobile provider may need another strategy than your Wi-Fi. Zapret switches by itself when Keep the bypass on is on. When it is off, Zapret switches the next time you open it.": {
+    "en": "Your mobile provider may need another strategy than your Wi-Fi. Zapret switches by itself when Keep the bypass on is on. When it is off, Zapret switches the next time you open it.",
+    "where": "App/Settings/NetworksSection.swift:33",
+    "line": "Text(\"Your mobile provider may need another strategy than your Wi-Fi. Zapret switches by itself when Keep the bypass on is on. When it is off, Zapret switches t"
+  },
+  "Wi-Fi name": {
+    "en": "Wi-Fi name",
+    "where": "App/Settings/NetworksSection.swift:42",
+    "line": "TextField(\"Wi-Fi name\", text: $newName)"
+  },
+  "Add": {
+    "en": "Add",
+    "where": "App/Settings/NetworksSection.swift:47",
+    "line": "Button(\"Add\", action: add)"
+  },
+  "Wi-Fi without the bypass": {
+    "en": "Wi-Fi without the bypass",
+    "where": "App/Settings/NetworksSection.swift:53",
+    "line": "Text(\"Wi-Fi without the bypass\")",
+    "note": "Section title: networks on which the bypass stays off."
+  },
+  "iOS turns the bypass off on these networks and back on when you leave them. Enter each name exactly as Wi-Fi settings show it. If you turn the bypass on while you are on one of them, iOS turns it off again, so remove the name first. To stop it from coming back on other networks, turn off Keep the bypass on.": {
+    "en": "iOS turns the bypass off on these networks and back on when you leave them. Enter each name exactly as Wi-Fi settings show it. If you turn the bypass on while you are on one of them, iOS turns it off again, so remove the name first. To stop it from coming back on other networks, turn off Keep the bypass on.",
+    "where": "App/Settings/NetworksSection.swift:56",
+    "line": "Text(\"iOS turns the bypass off on these networks and back on when you leave them. Enter each name exactly as Wi-Fi settings show it. If you turn the bypass on w"
+  },
+  "Turn on Keep the bypass on to use this list. iOS then turns the bypass off on these networks and back on when you leave them.": {
+    "en": "Turn on Keep the bypass on to use this list. iOS then turns the bypass off on these networks and back on when you leave them.",
+    "where": "App/Settings/NetworksSection.swift:58",
+    "line": "Text(\"Turn on Keep the bypass on to use this list. iOS then turns the bypass off on these networks and back on when you leave them.\")"
+  },
   "QR code for %@": {
     "en": "QR code for %@",
     "where": "App/Settings/QRCode.swift:18",
@@ -1291,123 +1533,266 @@
   },
   "Accent color": {
     "en": "Accent color",
-    "where": "App/Settings/SettingsView.swift:61",
+    "where": "App/Settings/SettingsView.swift:65",
     "line": "Text(\"Accent color\")"
   },
   "Appearance": {
     "en": "Appearance",
-    "where": "App/Settings/SettingsView.swift:73",
+    "where": "App/Settings/SettingsView.swift:77",
     "line": "Text(\"Appearance\")"
   },
   "Light and dark mode follow your iPhone.": {
     "en": "Light and dark mode follow your iPhone.",
-    "where": "App/Settings/SettingsView.swift:75",
+    "where": "App/Settings/SettingsView.swift:79",
     "line": "Text(\"Light and dark mode follow your iPhone.\")"
   },
   "Preview of the accent color": {
     "en": "Preview of the accent color",
-    "where": "App/Settings/SettingsView.swift:113",
+    "where": "App/Settings/SettingsView.swift:117",
     "line": ".accessibilityLabel(\"Preview of the accent color\")"
   },
   "Turn the bypass on when Zapret opens": {
     "en": "Turn the bypass on when Zapret opens",
-    "where": "App/Settings/SettingsView.swift:152",
+    "where": "App/Settings/SettingsView.swift:156",
     "line": "Toggle(\"Turn the bypass on when Zapret opens\", isOn: $prefs.startOnLaunch)"
   },
   "Keep the bypass on": {
     "en": "Keep the bypass on",
-    "where": "App/Settings/SettingsView.swift:153",
+    "where": "App/Settings/SettingsView.swift:157",
     "line": "Toggle(\"Keep the bypass on\", isOn: $prefs.keepOn)"
   },
   "General": {
     "en": "General",
-    "where": "App/Settings/SettingsView.swift:156",
+    "where": "App/Settings/SettingsView.swift:160",
     "line": "Text(\"General\")"
   },
   "While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.": {
     "en": "While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortcuts stops it until you turn it on again.",
-    "where": "App/Settings/SettingsView.swift:158",
+    "where": "App/Settings/SettingsView.swift:162",
     "line": "Text(\"While it is on, iOS turns the bypass back on by itself after a dropped connection or a network change. Turning it off in Zapret, Control Center, or Shortc"
   },
   "Show every connection in the log": {
     "en": "Show every connection in the log",
-    "where": "App/Settings/SettingsView.swift:161",
+    "where": "App/Settings/SettingsView.swift:165",
     "line": "Toggle(\"Show every connection in the log\", isOn: $prefs.verboseLog)"
   },
   "Off logs only errors, which also stops the connection count on Overview.": {
     "en": "Off logs only errors, which also stops the connection count on Overview.",
-    "where": "App/Settings/SettingsView.swift:166",
+    "where": "App/Settings/SettingsView.swift:170",
     "line": "Text(\"Off logs only errors, which also stops the connection count on Overview.\")"
   },
   "Share with devices on this network": {
     "en": "Share with devices on this network",
-    "where": "App/Settings/SettingsView.swift:180",
+    "where": "App/Settings/SettingsView.swift:184",
     "line": "Toggle(\"Share with devices on this network\", isOn: $prefs.shareOnNetwork)"
   },
   "SOCKS5 address": {
     "en": "SOCKS5 address",
-    "where": "App/Settings/SettingsView.swift:185",
+    "where": "App/Settings/SettingsView.swift:189",
     "line": "LabeledContent(\"SOCKS5 address\") {"
   },
   "Copy": {
     "en": "Copy",
-    "where": "App/Settings/SettingsView.swift:188",
+    "where": "App/Settings/SettingsView.swift:192",
     "line": "Button(\"Copy\", systemImage: \"doc.on.doc\") { UIPasteboard.general.string = text }"
   },
   "QR code": {
     "en": "QR code",
-    "where": "App/Settings/SettingsView.swift:196",
+    "where": "App/Settings/SettingsView.swift:200",
     "line": "Text(\"QR code\")"
   },
   "Scan it in a proxy app on another device.": {
     "en": "Scan it in a proxy app on another device.",
-    "where": "App/Settings/SettingsView.swift:197",
+    "where": "App/Settings/SettingsView.swift:201",
     "line": "Text(\"Scan it in a proxy app on another device.\").font(.caption).foregroundStyle(.secondary)"
   },
   "No Wi-Fi address. Connect this iPhone to Wi-Fi to share.": {
     "en": "No Wi-Fi address. Connect this iPhone to Wi-Fi to share.",
-    "where": "App/Settings/SettingsView.swift:200",
+    "where": "App/Settings/SettingsView.swift:204",
     "line": "Label(\"No Wi-Fi address. Connect this iPhone to Wi-Fi to share.\", systemImage: \"wifi.slash\")"
   },
   "Advanced": {
     "en": "Advanced",
-    "where": "App/Settings/SettingsView.swift:205",
+    "where": "App/Settings/SettingsView.swift:209",
     "line": "Text(\"Advanced\")"
   },
   "While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.": {
     "en": "While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this address there. Turn the bypass on to start sharing.",
-    "where": "App/Settings/SettingsView.swift:208",
+    "where": "App/Settings/SettingsView.swift:212",
     "line": "Text(\"While sharing is on, anyone on this Wi-Fi network can use this iPhone's bypass. Use an app that supports SOCKS5 proxies on the other device and enter this"
   },
   "Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.": {
     "en": "Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.",
-    "where": "App/Settings/SettingsView.swift:210",
+    "where": "App/Settings/SettingsView.swift:214",
     "line": "Text(\"Lets a computer, tablet, or TV on your Wi-Fi use this iPhone as a SOCKS5 proxy. Off by default.\")"
   },
   "About": {
     "en": "About",
-    "where": "App/Settings/SettingsView.swift:232",
+    "where": "App/Settings/SettingsView.swift:236",
     "line": "Text(\"About\")"
   },
   "The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.": {
     "en": "The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.",
-    "where": "App/Settings/SettingsView.swift:234",
+    "where": "App/Settings/SettingsView.swift:238",
     "line": "Text(\"The bypass engine is tpws from zapret by bol-van, MIT license. hev-socks5-tunnel by heiher turns the tunnel's packets into connections, also MIT.\")"
   },
   "Licenses": {
     "en": "Licenses",
-    "where": "App/Settings/SettingsView.swift:236",
+    "where": "App/Settings/SettingsView.swift:240",
     "line": "Section(\"Licenses\") {"
   },
   "zapret license": {
     "en": "zapret license",
-    "where": "App/Settings/SettingsView.swift:237",
+    "where": "App/Settings/SettingsView.swift:241",
     "line": "Link(\"zapret license\", destination: URL(string: \"https://github.com/bol-van/zapret/blob/master/docs/LICENSE.txt\")!)"
   },
   "hev-socks5-tunnel license": {
     "en": "hev-socks5-tunnel license",
-    "where": "App/Settings/SettingsView.swift:238",
+    "where": "App/Settings/SettingsView.swift:242",
     "line": "Link(\"hev-socks5-tunnel license\", destination: URL(string: \"https://github.com/heiher/hev-socks5-tunnel/blob/master/LICENSE\")!)"
+  },
+  "Chooses the strategy Zapret uses. A running bypass restarts with it.": {
+    "en": "Chooses the strategy Zapret uses. A running bypass restarts with it.",
+    "where": "App/Settings/StrategyIntents.swift:59",
+    "line": "nonisolated static let description = IntentDescription(\"Chooses the strategy Zapret uses. A running bypass restarts with it.\")"
+  },
+  "Zapret now uses %@.": {
+    "en": "Zapret now uses %@.",
+    "where": "App/Settings/StrategyIntents.swift:69",
+    "line": "return .result(dialog: \"Zapret now uses \\(strategy.name).\")"
+  },
+  "Returns whether the bypass is on.": {
+    "en": "Returns whether the bypass is on.",
+    "where": "App/Settings/StrategyIntents.swift:75",
+    "line": "static let description = IntentDescription(\"Returns whether the bypass is on.\")"
+  },
+  "Version %@ is available": {
+    "en": "Version %@ is available",
+    "where": "App/Updates/UpdateViews.swift:25",
+    "line": "Label(\"Version \\(release.version) is available\", systemImage: \"arrow.down.circle\")"
+  },
+  "Opens the release page in your browser": {
+    "en": "Opens the release page in your browser",
+    "where": "App/Updates/UpdateViews.swift:29",
+    "line": ".accessibilityHint(\"Opens the release page in your browser\")"
+  },
+  "Check for new versions": {
+    "en": "Check for new versions",
+    "where": "App/Updates/UpdateViews.swift:41",
+    "line": "Toggle(\"Check for new versions\", isOn: $automatic)"
+  },
+  "Check Now": {
+    "en": "Check Now",
+    "where": "App/Updates/UpdateViews.swift:43",
+    "line": "Button(\"Check Now\") { Task { await updates.checkNow() } }"
+  },
+  "Updates": {
+    "en": "Updates",
+    "where": "App/Updates/UpdateViews.swift:50",
+    "line": "Text(\"Updates\")"
+  },
+  "Asks GitHub for the latest release, at most once a day. Nothing is downloaded or installed for you.": {
+    "en": "Asks GitHub for the latest release, at most once a day. Nothing is downloaded or installed for you.",
+    "where": "App/Updates/UpdateViews.swift:52",
+    "line": "Text(\"Asks GitHub for the latest release, at most once a day. Nothing is downloaded or installed for you.\")"
+  },
+  "Zapret is up to date.": {
+    "en": "Zapret is up to date.",
+    "where": "App/Updates/UpdateViews.swift:63",
+    "line": "Text(\"Zapret is up to date.\").foregroundStyle(.secondary)"
+  },
+  "GitHub could not be reached. Check your internet connection and try again.": {
+    "en": "GitHub could not be reached. Check your internet connection and try again.",
+    "where": "App/Updates/UpdateViews.swift:71",
+    "line": "case .offline: String(localized: \"GitHub could not be reached. Check your internet connection and try again.\")"
+  },
+  "No release has been published yet.": {
+    "en": "No release has been published yet.",
+    "where": "App/Updates/UpdateViews.swift:72",
+    "line": "case .noRelease: String(localized: \"No release has been published yet.\")"
+  },
+  "GitHub is limiting requests from your network. Try again later.": {
+    "en": "GitHub is limiting requests from your network. Try again later.",
+    "where": "App/Updates/UpdateViews.swift:73",
+    "line": "case .rateLimited: String(localized: \"GitHub is limiting requests from your network. Try again later.\")"
+  },
+  "The answer from GitHub could not be read.": {
+    "en": "The answer from GitHub could not be read.",
+    "where": "App/Updates/UpdateViews.swift:75",
+    "line": "case .unreadable: String(localized: \"The answer from GitHub could not be read.\")"
+  },
+  "Zapret could not open %@ through the bypass.": {
+    "en": "Zapret could not open %@ through the bypass.",
+    "where": "App/Watch/StrategyBanner.swift:19",
+    "line": "Text(\"Zapret could not open \\(outage.sites.formatted(.list(type: .and))) through the bypass.\")"
+  },
+  "Dismiss": {
+    "en": "Dismiss",
+    "where": "App/Watch/StrategyBanner.swift:41",
+    "line": "Button(\"Dismiss\") { withAnimation { store.dismiss() } }",
+    "note": "Button that hides the warning card."
+  },
+  "Tell me when my strategy stops working": {
+    "en": "Tell me when my strategy stops working",
+    "where": "App/Watch/StrategyWatchSection.swift:15",
+    "line": "Toggle(\"Tell me when my strategy stops working\","
+  },
+  "Sites to watch": {
+    "en": "Sites to watch",
+    "where": "App/Watch/StrategyWatchSection.swift:20",
+    "line": "Text(\"Sites to watch\")"
+  },
+  "The sites you check": {
+    "en": "The sites you check",
+    "where": "App/Watch/StrategyWatchSection.swift:21",
+    "line": "TextField(\"Sites to watch\", text: $sites, prompt: Text(\"The sites you check\"))",
+    "note": "Placeholder of an empty field: without typed sites, the ones checked on Overview are watched."
+  },
+  "One or two, separated by a space. Leave it empty to watch the sites you check on Overview, or the first ones in My list.": {
+    "en": "One or two, separated by a space. Leave it empty to watch the sites you check on Overview, or the first ones in My list.",
+    "where": "App/Watch/StrategyWatchSection.swift:29",
+    "line": "Text(\"One or two, separated by a space. Leave it empty to watch the sites you check on Overview, or the first ones in My list.\")"
+  },
+  "Last checked": {
+    "en": "Last checked",
+    "where": "App/Watch/StrategyWatchSection.swift:33",
+    "line": "LabeledContent(\"Last checked\") {"
+  },
+  "Not yet": {
+    "en": "Not yet",
+    "where": "App/Watch/StrategyWatchSection.swift:37",
+    "line": "Text(\"Not yet\")"
+  },
+  "While the bypass is on, Zapret opens at most two sites in the background, about every 30 minutes and after a network change. It looks up their names with your encrypted DNS and reads only the start of the answer. If a site fails, it also opens iana.org to see whether there is internet.": {
+    "en": "While the bypass is on, Zapret opens at most two sites in the background, about every 30 minutes and after a network change. It looks up their names with your encrypted DNS and reads only the start of the answer. If a site fails, it also opens iana.org to see whether there is internet.",
+    "where": "App/Watch/StrategyWatchSection.swift:46",
+    "line": "Text(\"While the bypass is on, Zapret opens at most two sites in the background, about every 30 minutes and after a network change. It looks up their names with "
+  },
+  "Notifications are off for Zapret. You will only see this on Overview.": {
+    "en": "Notifications are off for Zapret. You will only see this on Overview.",
+    "where": "App/Watch/StrategyWatchSection.swift:55",
+    "line": "Label(\"Notifications are off for Zapret. You will only see this on Overview.\", systemImage: \"bell.slash\")"
+  },
+  "Open Settings": {
+    "en": "Open Settings",
+    "where": "App/Watch/StrategyWatchSection.swift:57",
+    "line": "Button(\"Open Settings\") {"
+  },
+  "Watching %@. A site counts once it has opened through the bypass.": {
+    "en": "Watching %@. A site counts once it has opened through the bypass.",
+    "where": "App/Watch/StrategyWatchSection.swift:67",
+    "line": "return String(localized: \"Watching \\(watched.formatted(.list(type: .and))). A site counts once it has opened through the bypass.\")",
+    "note": "%@ is one or two sites. A site that never opened through the bypass is not reported as lost."
+  },
+  "No site to watch yet.": {
+    "en": "No site to watch yet.",
+    "where": "App/Watch/StrategyWatchSection.swift:70",
+    "line": "? String(localized: \"No site to watch yet.\")"
+  },
+  "The bypass does not change these sites. Add them to My list, or choose All sites on Overview.": {
+    "en": "The bypass does not change these sites. Add them to My list, or choose All sites on Overview.",
+    "where": "App/Watch/StrategyWatchSection.swift:71",
+    "line": ": String(localized: \"The bypass does not change these sites. Add them to My list, or choose All sites on Overview.\")"
   },
   "Open Zapret and turn the bypass on once first.": {
     "en": "Open Zapret and turn the bypass on once first.",
@@ -1727,21 +2112,32 @@
   },
   "The tunnel has no settings. Open Zapret and turn it on again.": {
     "en": "The tunnel has no settings. Open Zapret and turn it on again.",
-    "where": "Tunnel/PacketTunnelProvider.swift:117",
+    "where": "Tunnel/PacketTunnelProvider.swift:143",
     "line": "case .noConfig: String(localized: \"The tunnel has no settings. Open Zapret and turn it on again.\")",
     "note": "Error from the VPN extension shown by iOS."
   },
   "tpws did not start. See the log.": {
     "en": "tpws did not start. See the log.",
-    "where": "Tunnel/PacketTunnelProvider.swift:118",
+    "where": "Tunnel/PacketTunnelProvider.swift:144",
     "line": "case .tpwsFailed: String(localized: \"tpws did not start. See the log.\")",
     "note": "Error from the VPN extension shown by iOS."
   },
   "The tunnel could not be opened.": {
     "en": "The tunnel could not be opened.",
-    "where": "Tunnel/PacketTunnelProvider.swift:119",
+    "where": "Tunnel/PacketTunnelProvider.swift:145",
     "line": "case .noTunnel: String(localized: \"The tunnel could not be opened.\")",
     "note": "Error from the VPN extension shown by iOS."
+  },
+  "Your strategy stopped working": {
+    "en": "Your strategy stopped working",
+    "where": "Tunnel/StrategyWatcher.swift:133",
+    "line": "content.title = String(localized: \"Your strategy stopped working\")",
+    "note": "Notification title and card title."
+  },
+  "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": {
+    "en": "Zapret could not open %@ through the bypass. Tap to find a strategy that works.",
+    "where": "Tunnel/StrategyWatcher.swift:134",
+    "line": "content.body = String(localized: \"Zapret could not open \\(hosts.formatted(.list(type: .and))) through the bypass. Tap to find a strategy that works.\")"
   },
   "Zapret Bypass": {
     "en": "Zapret Bypass",

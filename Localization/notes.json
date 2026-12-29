@@ -56,6 +56,22 @@
     "tpws adds a site after %lld failed connections within a minute.": {
       "one": "tpws adds a site after 1 failed connection within a minute.",
       "other": "tpws adds a site after %lld failed connections within a minute."
+    },
+    "%lld strategies": {
+      "one": "1 strategy",
+      "other": "%lld strategies"
+    },
+    "%lld subscriptions": {
+      "one": "1 subscription",
+      "other": "%lld subscriptions"
+    },
+    "%lld entries are not accepted and will be left out.": {
+      "one": "1 entry is not accepted and will be left out.",
+      "other": "%lld entries are not accepted and will be left out."
+    },
+    "Backup saved without %lld items": {
+      "one": "Backup saved without 1 item",
+      "other": "Backup saved without %lld items"
     }
   },
   "_note": {
@@ -83,6 +99,18 @@
     "Zapret Bypass": "Widget and Control Center control name.",
     "The tunnel has no settings. Open Zapret and turn it on again.": "Error from the VPN extension shown by iOS.",
     "tpws did not start. See the log.": "Error from the VPN extension shown by iOS.",
-    "The tunnel could not be opened.": "Error from the VPN extension shown by iOS."
+    "The tunnel could not be opened.": "Error from the VPN extension shown by iOS.",
+    "The file has %@.": "%@ is a list such as \"3 strategies, 12 sites, and 1 subscription\". It must read well for one item and for many.",
+    "Zapret Backup %@": "A file name. %@ is a date such as 2026-12-29.",
+    "On mobile data: %@": "%@ is a strategy name. Shown under the big switch while the mobile strategy is in use.",
+    "Same as Wi-Fi": "The default choice of the \"On mobile data\" picker: no separate strategy.",
+    "Wi-Fi without the bypass": "Section title: networks on which the bypass stays off.",
+    "The sites you check": "Placeholder of an empty field: without typed sites, the ones checked on Overview are watched.",
+    "Sent to another site: %@": "The site redirected to %@, often a provider's block page.",
+    "Use the strategy ${strategy}": "The sentence of a Shortcuts action; ${strategy} is the chosen strategy and must stay as written.",
+    "Is ${applicationName} on": "Said to Siri as a question: is the bypass on?",
+    "Watching %@. A site counts once it has opened through the bypass.": "%@ is one or two sites. A site that never opened through the bypass is not reported as lost.",
+    "Your strategy stopped working": "Notification title and card title.",
+    "Dismiss": "Button that hides the warning card."
   }
 }
