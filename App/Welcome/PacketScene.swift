@@ -36,7 +36,7 @@ struct PacketScene: View {
             piece(".com", isLeft: false, split: split)
                 .position(x: x + 26 + 9 * split, y: middle + 24 * split)
                 .opacity(visible)
-            end("iphone", isLit: false).position(x: 24, y: middle)
+            end(UIDevice.current.symbol, isLit: false).position(x: 24, y: middle)
             end(arrived > 0.5 ? "checkmark" : "globe", isLit: arrived > 0.5)
                 .scaleEffect(1 + 0.12 * arrived)
                 .position(x: width - 24, y: middle)

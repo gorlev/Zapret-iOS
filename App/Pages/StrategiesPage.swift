@@ -58,6 +58,7 @@ struct StrategiesPage: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("New Strategy", systemImage: "plus") { draft = .new() }
+                    .keyboardShortcut("n")
             }
         }
         .sheet(item: $draft) { draft in
@@ -67,6 +68,7 @@ struct StrategiesPage: View {
         .overlay(alignment: .bottom) {
             if let deleted {
                 UndoToast(name: deleted.strategy.name) { undo(deleted) }
+                    .frame(maxWidth: Space.column)
                     .padding(.horizontal, Space.margin)
                     .padding(.bottom, Space.md)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -159,6 +161,7 @@ private struct FinderCard: View {
             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
+        .pointerHighlight()
     }
 }
 
@@ -213,6 +216,7 @@ private struct StrategyCard: View {
             .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
+        .pointerHighlight()
         .sensoryFeedback(.selection, trigger: inUse)
         .accessibilityLabel { _ in
             Text(name)
@@ -249,6 +253,7 @@ private struct NewStrategyCard: View {
             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
+        .pointerHighlight()
     }
 }
 

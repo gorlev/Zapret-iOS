@@ -14,6 +14,9 @@ struct SitesPage: View {
     @State private var importing = false
     @FocusState private var fieldFocused: Bool
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.horizontalSizeClass) private var width
+    /// Extra space beside the rows in a wide window.
+    @State private var sideSpace: CGFloat = 0
 
     enum Which: Hashable { case unblock, never }
 
@@ -50,7 +53,13 @@ struct SitesPage: View {
             }
         }
         .environment(\.editMode, $editMode)
+        .safeAreaPadding(.horizontal, sideSpace)
+        .onGeometryChange(for: CGFloat.self) { max(0, ($0.size.width - Space.column) / 2 - Space.margin) } action: {
+            sideSpace = $0
+        }
         .navigationTitle("Sites")
+        // A large title would stand far to the left of the centered rows.
+        .navigationBarTitleDisplayMode(width == .regular ? .inline : .automatic)
         .toolbar { toolbar }
         .safeAreaInset(edge: .bottom) { undoBar }
         .animation(.default, value: model.lists.undo?.id)
@@ -298,6 +307,7 @@ struct SitesPage: View {
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.md)
             .glassEffect(.regular, in: .capsule)
+            .frame(maxWidth: Space.column)
             .padding(.horizontal, Space.lg)
             .padding(.bottom, Space.sm)
             .transition(.move(edge: .bottom).combined(with: .opacity))

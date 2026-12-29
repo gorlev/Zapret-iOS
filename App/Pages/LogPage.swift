@@ -47,10 +47,14 @@ struct LogPage: View {
                     }
                 }
             case .tunnel:
-                List(model.tunnelLog.indices, id: \.self) { i in
-                    Text(model.tunnelLog[i]).font(.caption.monospaced()).textSelection(.enabled)
+                if model.tunnelLog.isEmpty {
+                    ContentUnavailableView("Nothing yet", systemImage: "text.alignleft")
+                } else {
+                    List(model.tunnelLog.indices, id: \.self) { i in
+                        Text(model.tunnelLog[i]).font(.caption.monospaced()).textSelection(.enabled)
+                    }
+                    .listStyle(.plain)
                 }
-                .listStyle(.plain)
             }
         }
         .searchable(text: $filter, prompt: "Filter by site or text")

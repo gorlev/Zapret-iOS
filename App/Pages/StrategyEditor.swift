@@ -47,6 +47,7 @@ struct StrategyEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", role: .cancel) { dismiss() }
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(draft.editing == nil ? "Create" : "Save", role: .confirm) { save() }

@@ -30,7 +30,7 @@ struct WelcomeView: View {
                     .shadow(color: Palette.accent.opacity(0.4), radius: 20, y: 8)
             } more: {
                 VStack(alignment: .leading, spacing: Space.lg) {
-                    WelcomePoint(symbol: UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone", title: "Runs on your device",
+                    WelcomePoint(symbol: UIDevice.current.symbol, title: "Runs on your device",
                                  text: "It is a local VPN. There is no server and no account.")
                     WelcomePoint(symbol: "square.grid.2x2", title: "Works in every app",
                                  text: "Browsers, Discord, YouTube, and the rest. You set up nothing in them.")
@@ -104,6 +104,7 @@ struct WelcomeView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.glassProminent)
+            .keyboardShortcut(.defaultAction)
             .tint(Palette.accent)
             .disabled(page == .start && (model.state == .starting || model.state == .stopping))
 
@@ -161,6 +162,7 @@ private struct WelcomePage<Art: View, More: View>: View {
     @ViewBuilder var art: Art
     @ViewBuilder var more: More
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.horizontalSizeClass) private var width
 
     var body: some View {
         ScrollView {
@@ -186,6 +188,8 @@ private struct WelcomePage<Art: View, More: View>: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
+        // In the middle of an iPad's screen; a phone's page starts at the top.
+        .defaultScrollAnchor(width == .regular ? .center : .top, for: .alignment)
     }
 }
 

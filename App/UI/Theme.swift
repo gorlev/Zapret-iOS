@@ -91,6 +91,13 @@ enum Space {
     static let xxl: CGFloat = 24
     static let section: CGFloat = 32
     static let margin: CGFloat = 20
+    /// The widest a column of cards or rows gets, so lines stay readable on iPad.
+    static let column: CGFloat = 640
+}
+
+extension UIDevice {
+    /// The SF Symbol for this device.
+    var symbol: String { userInterfaceIdiom == .pad ? "ipad" : "iphone" }
 }
 
 /// The page background, with a soft light in the accent color at the top while the bypass is on.
@@ -111,6 +118,11 @@ struct AccentGlow: View {
 }
 
 extension View {
+    /// A custom button's highlight under the pointer on iPad, in the button's own shape.
+    func pointerHighlight(_ shape: some Shape = RoundedRectangle(cornerRadius: 20, style: .continuous)) -> some View {
+        contentShape(.hoverEffect, shape).hoverEffect(.highlight)
+    }
+
     /// A rounded, lightly outlined card, like ZapretMac's.
     func card() -> some View {
         background(Color(uiColor: .secondarySystemGroupedBackground),

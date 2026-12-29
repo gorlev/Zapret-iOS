@@ -18,7 +18,7 @@ struct OverviewPage: View {
                 CheckCard()
                 if !model.hostsSeen.isEmpty { RecentSitesCard() }
             }
-            .frame(maxWidth: 640)
+            .frame(maxWidth: Space.column)
             .padding(.horizontal, Space.margin)
             .padding(.vertical, Space.xxl)
             .frame(maxWidth: .infinity)
@@ -125,6 +125,7 @@ struct PowerButton: View {
                     .symbolEffect(.pulse, isActive: isBusy)
             }
             .contentShape(Circle())
+            .pointerHighlight(Circle())
         }
         .buttonStyle(PressScale())
         .sensoryFeedback(.impact(weight: .medium), trigger: isOn)

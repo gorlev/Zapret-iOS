@@ -24,7 +24,7 @@ struct FinderSheet: View {
                     if showsStatus { statusCard }
                     if !finder.trials.isEmpty { resultsCard }
                 }
-                .frame(maxWidth: 640)
+                .frame(maxWidth: Space.column)
                 .padding(.horizontal, Space.margin)
                 .padding(.vertical, Space.lg)
                 .frame(maxWidth: .infinity)
@@ -41,9 +41,12 @@ struct FinderSheet: View {
                         finder.stop()
                         dismiss()
                     }
+                    .keyboardShortcut(.cancelAction)
                 }
             }
         }
+        // On iPad, room for the results under the setup.
+        .presentationSizing(.page)
         .interactiveDismissDisabled(finder.isRunning)
         .onChange(of: finder.phase) { _, phase in
             if phase == .finished || phase == .stopped { Announce.now(summary) }
@@ -68,7 +71,7 @@ struct FinderSheet: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Label("Keep Zapret open until the test is done. The screen stays on.", systemImage: "iphone")
+            Label("Keep Zapret open until the test is done. The screen stays on.", systemImage: UIDevice.current.symbol)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

@@ -10,6 +10,7 @@ private struct SettingsButton: ViewModifier {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Settings", systemImage: "gearshape") { showing = true }
+                        .keyboardShortcut(",")
                 }
             }
             .sheet(isPresented: $showing) { SettingsView() }
@@ -46,6 +47,7 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }
@@ -146,6 +148,7 @@ private struct AccentSwatch: View {
                 .touchArea(horizontal: 6, vertical: 6)
         }
         .buttonStyle(.plain)
+        .pointerHighlight(Circle())
         .accessibilityLabel(Text(theme.name))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
