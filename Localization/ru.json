@@ -307,6 +307,7 @@
   "The bypass is off: this opens the address directly.": "Обход выключен: адрес откроется напрямую.",
   "That is not a web address.": "Это не веб-адрес.",
   "Opened in %lld ms (HTTP %lld).": "Открылся за %lld мс (HTTP %lld).",
+  "The site was reached, but it answered with an error (HTTP %lld).": "Сайт доступен, но ответил ошибкой (HTTP %lld).",
   "Add to My list": "Добавить в «Мой список»",
   "No sites. Type one above.": "Сайтов нет. Введите адрес выше.",
   "Add a site or IP range never to touch": "Добавьте сайт или диапазон IP-адресов, который не нужно трогать",

@@ -1,22 +1,22 @@
 {
   "On this iPhone": {
     "en": "On this iPhone",
-    "where": "App/AppModel.swift:133",
+    "where": "App/AppModel.swift:151",
     "line": "proto.serverAddress = String(localized: \"On this iPhone\")"
   },
   "The tunnel stopped.": {
     "en": "The tunnel stopped.",
-    "where": "App/AppModel.swift:179",
+    "where": "App/AppModel.swift:199",
     "line": "self?.state = .failed(error?.localizedDescription ?? String(localized: \"The tunnel stopped.\"))"
   },
   "The tunnel did not start in time": {
     "en": "The tunnel did not start in time",
-    "where": "App/AppModel.swift:287",
+    "where": "App/AppModel.swift:312",
     "line": "case .timedOut: String(localized: \"The tunnel did not start in time\")"
   },
   "The tunnel stopped": {
     "en": "The tunnel stopped",
-    "where": "App/AppModel.swift:401",
+    "where": "App/AppModel.swift:426",
     "line": "continuation.resume(returning: error?.localizedDescription ?? String(localized: \"The tunnel stopped\"))"
   },
   "Your provider changes this site's DNS answers. While the bypass is on, Zapret looks names up with encrypted DNS (DNS over HTTPS), which gets around this.": {
@@ -584,92 +584,92 @@
   },
   "Overview": {
     "en": "Overview",
-    "where": "App/Pages/OverviewPage.swift:23",
+    "where": "App/Pages/OverviewPage.swift:22",
     "line": ".navigationTitle(\"Overview\")"
   },
   "Turn Off": {
     "en": "Turn Off",
-    "where": "App/Pages/OverviewPage.swift:28",
+    "where": "App/Pages/OverviewPage.swift:27",
     "line": "Button(model.isOn ? String(localized: \"Turn Off\") : String(localized: \"Turn On\"),"
   },
   "Turn On": {
     "en": "Turn On",
-    "where": "App/Pages/OverviewPage.swift:28",
+    "where": "App/Pages/OverviewPage.swift:27",
     "line": "Button(model.isOn ? String(localized: \"Turn Off\") : String(localized: \"Turn On\"),"
   },
   "Starting…": {
     "en": "Starting…",
-    "where": "App/Pages/OverviewPage.swift:62",
+    "where": "App/Pages/OverviewPage.swift:61",
     "line": "case .starting: String(localized: \"Starting…\")"
   },
   "Stopping…": {
     "en": "Stopping…",
-    "where": "App/Pages/OverviewPage.swift:63",
+    "where": "App/Pages/OverviewPage.swift:62",
     "line": "case .stopping: String(localized: \"Stopping…\")"
   },
   "The bypass stopped": {
     "en": "The bypass stopped",
-    "where": "App/Pages/OverviewPage.swift:65",
+    "where": "App/Pages/OverviewPage.swift:64",
     "line": "case .failed: String(localized: \"The bypass stopped\")"
   },
   "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.": {
     "en": "Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.",
-    "where": "App/Pages/OverviewPage.swift:71",
+    "where": "App/Pages/OverviewPage.swift:70",
     "line": "case .stopped: String(localized: \"Tap the button. Every app's traffic then goes through tpws on this iPhone, as a local VPN.\")"
   },
   "Setting up the local VPN and tpws.": {
     "en": "Setting up the local VPN and tpws.",
-    "where": "App/Pages/OverviewPage.swift:72",
+    "where": "App/Pages/OverviewPage.swift:71",
     "line": "case .starting, .stopping: String(localized: \"Setting up the local VPN and tpws.\")"
   },
   "Every app goes through tpws with %@. Nothing leaves this iPhone through a server.": {
     "en": "Every app goes through tpws with %@. Nothing leaves this iPhone through a server.",
-    "where": "App/Pages/OverviewPage.swift:73",
+    "where": "App/Pages/OverviewPage.swift:72",
     "line": "case .running: String(localized: \"Every app goes through tpws with \\(model.activeStrategy.name). Nothing leaves this iPhone through a server.\")"
   },
   "Turn bypass off": {
     "en": "Turn bypass off",
-    "where": "App/Pages/OverviewPage.swift:121",
+    "where": "App/Pages/OverviewPage.swift:120",
     "line": ".accessibilityLabel(isOn ? String(localized: \"Turn bypass off\") : String(localized: \"Turn bypass on\"))"
   },
   "Turn bypass on": {
     "en": "Turn bypass on",
-    "where": "App/Pages/OverviewPage.swift:121",
+    "where": "App/Pages/OverviewPage.swift:120",
     "line": ".accessibilityLabel(isOn ? String(localized: \"Turn bypass off\") : String(localized: \"Turn bypass on\"))"
   },
   "Running for": {
     "en": "Running for",
-    "where": "App/Pages/OverviewPage.swift:149",
+    "where": "App/Pages/OverviewPage.swift:148",
     "line": "StatTile(title: \"Running for\", symbol: \"clock\","
   },
   "Connections": {
     "en": "Connections",
-    "where": "App/Pages/OverviewPage.swift:152",
+    "where": "App/Pages/OverviewPage.swift:151",
     "line": "StatTile(title: \"Connections\", symbol: \"arrow.left.arrow.right\","
   },
   "Sites seen": {
     "en": "Sites seen",
-    "where": "App/Pages/OverviewPage.swift:154",
+    "where": "App/Pages/OverviewPage.swift:153",
     "line": "StatTile(title: \"Sites seen\", symbol: \"globe\","
   },
   "Strategy": {
     "en": "Strategy",
-    "where": "App/Pages/OverviewPage.swift:196",
+    "where": "App/Pages/OverviewPage.swift:195",
     "line": "CardRow(title: \"Strategy\", symbol: \"slider.horizontal.3\","
   },
   "How tpws changes your traffic so the filter cannot read it.": {
     "en": "How tpws changes your traffic so the filter cannot read it.",
-    "where": "App/Pages/OverviewPage.swift:197",
+    "where": "App/Pages/OverviewPage.swift:196",
     "line": "caption: String(localized: \"How tpws changes your traffic so the filter cannot read it.\")) {"
   },
   "Your list is empty. Add sites on the Sites page, or choose All sites.": {
     "en": "Your list is empty. Add sites on the Sites page, or choose All sites.",
-    "where": "App/Pages/OverviewPage.swift:212",
+    "where": "App/Pages/OverviewPage.swift:211",
     "line": "? String(localized: \"Your list is empty. Add sites on the Sites page, or choose All sites.\")"
   },
   "Every site goes through the bypass.": {
     "en": "Every site goes through the bypass.",
-    "where": "App/Pages/OverviewPage.swift:213",
+    "where": "App/Pages/OverviewPage.swift:212",
     "line": ": (model.scope == .allSites ? String(localized: \"Every site goes through the bypass.\")"
   },
   "Only the %lld sites in your list.": {
@@ -677,67 +677,72 @@
       "one": "Only the one site in your list.",
       "other": "Only the %lld sites in your list."
     },
-    "where": "App/Pages/OverviewPage.swift:214",
+    "where": "App/Pages/OverviewPage.swift:213",
     "line": ": String(localized: \"Only the \\(includeCount) sites in your list.\"))) {"
   },
   "All sites": {
     "en": "All sites",
-    "where": "App/Pages/OverviewPage.swift:216",
+    "where": "App/Pages/OverviewPage.swift:215",
     "line": "Text(\"All sites\").tag(Scope.allSites)"
   },
   "My list": {
     "en": "My list",
-    "where": "App/Pages/OverviewPage.swift:217",
+    "where": "App/Pages/OverviewPage.swift:216",
     "line": "Text(\"My list\").tag(Scope.listOnly)"
   },
   "Encrypted DNS": {
     "en": "Encrypted DNS",
-    "where": "App/Pages/OverviewPage.swift:224",
+    "where": "App/Pages/OverviewPage.swift:223",
     "line": "CardRow(title: \"Encrypted DNS\", symbol: \"lock.shield\","
   },
   "Looks up site names over HTTPS, so DNS blocks do not apply.": {
     "en": "Looks up site names over HTTPS, so DNS blocks do not apply.",
-    "where": "App/Pages/OverviewPage.swift:225",
+    "where": "App/Pages/OverviewPage.swift:224",
     "line": "caption: String(localized: \"Looks up site names over HTTPS, so DNS blocks do not apply.\")) {"
   },
   "Check a site": {
     "en": "Check a site",
-    "where": "App/Pages/OverviewPage.swift:278",
+    "where": "App/Pages/OverviewPage.swift:277",
     "line": "Label(\"Check a site\", systemImage: \"checkmark.seal\")"
   },
   "Check": {
     "en": "Check",
-    "where": "App/Pages/OverviewPage.swift:288",
+    "where": "App/Pages/OverviewPage.swift:287",
     "line": "Button(\"Check\", action: check)"
   },
   "Opens the address through the bypass.": {
     "en": "Opens the address through the bypass.",
-    "where": "App/Pages/OverviewPage.swift:303",
+    "where": "App/Pages/OverviewPage.swift:302",
     "line": "Text(model.isOn ? String(localized: \"Opens the address through the bypass.\")"
   },
   "The bypass is off: this opens the address directly.": {
     "en": "The bypass is off: this opens the address directly.",
-    "where": "App/Pages/OverviewPage.swift:304",
+    "where": "App/Pages/OverviewPage.swift:303",
     "line": ": String(localized: \"The bypass is off: this opens the address directly.\"))"
   },
   "That is not a web address.": {
     "en": "That is not a web address.",
-    "where": "App/Pages/OverviewPage.swift:332",
-    "line": "guard let url = URL(string: text) else { return Result(ok: false, text: String(localized: \"That is not a web address.\")) }"
+    "where": "App/Pages/OverviewPage.swift:357",
+    "line": "guard let url = URL(string: text) else { return Result(verdict: .blocked, text: String(localized: \"That is not a web address.\")) }"
+  },
+  "The site was reached, but it answered with an error (HTTP %lld).": {
+    "en": "The site was reached, but it answered with an error (HTTP %lld).",
+    "where": "App/Pages/OverviewPage.swift:370",
+    "line": "text: String(localized: \"The site was reached, but it answered with an error (HTTP \\(code)).\"))"
   },
   "Opened in %lld ms (HTTP %lld).": {
     "en": "Opened in %lld ms (HTTP %lld).",
-    "where": "App/Pages/OverviewPage.swift:340",
-    "line": "return Result(ok: true, text: String(localized: \"Opened in \\(ms) ms (HTTP \\(code)).\"))"
+    "where": "App/Pages/OverviewPage.swift:372",
+    "line": "return Result(verdict: .opened, text: String(localized: \"Opened in \\(ms) ms (HTTP \\(code)).\"))"
   },
   "Recent sites": {
     "en": "Recent sites",
-    "where": "App/Pages/OverviewPage.swift:354",
+    "where": "App/Pages/OverviewPage.swift:386",
     "line": "Label(\"Recent sites\", systemImage: \"clock.arrow.circlepath\")"
   },
   "Add to My list": {
     "en": "Add to My list",
-    "where": "App/Pages/OverviewPage.swift:361",
+    "where": "App/Pages/OverviewPage.swift:393",
     "line": "Button(\"Add to My list\", systemImage: \"plus.circle\") { model.addSites(host, excluded: false) }"
   },
   "No sites. Type one above.": {
@@ -1722,19 +1727,19 @@
   },
   "The tunnel has no settings. Open Zapret and turn it on again.": {
     "en": "The tunnel has no settings. Open Zapret and turn it on again.",
-    "where": "Tunnel/PacketTunnelProvider.swift:105",
+    "where": "Tunnel/PacketTunnelProvider.swift:117",
     "line": "case .noConfig: String(localized: \"The tunnel has no settings. Open Zapret and turn it on again.\")",
     "note": "Error from the VPN extension shown by iOS."
   },
   "tpws did not start. See the log.": {
     "en": "tpws did not start. See the log.",
-    "where": "Tunnel/PacketTunnelProvider.swift:106",
+    "where": "Tunnel/PacketTunnelProvider.swift:118",
     "line": "case .tpwsFailed: String(localized: \"tpws did not start. See the log.\")",
     "note": "Error from the VPN extension shown by iOS."
   },
   "The tunnel could not be opened.": {
     "en": "The tunnel could not be opened.",
-    "where": "Tunnel/PacketTunnelProvider.swift:107",
+    "where": "Tunnel/PacketTunnelProvider.swift:119",
     "line": "case .noTunnel: String(localized: \"The tunnel could not be opened.\")",
     "note": "Error from the VPN extension shown by iOS."
   },

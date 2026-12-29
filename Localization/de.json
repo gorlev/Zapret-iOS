@@ -287,6 +287,7 @@
   "The bypass is off: this opens the address directly.": "Die Umgehung ist aus: Die Adresse wird direkt geöffnet.",
   "That is not a web address.": "Das ist keine Webadresse.",
   "Opened in %lld ms (HTTP %lld).": "In %lld ms geöffnet (HTTP %lld).",
+  "The site was reached, but it answered with an error (HTTP %lld).": "Die Website ist erreichbar, hat aber mit einem Fehler geantwortet (HTTP %lld).",
   "Add to My list": "Zu „Meine Liste“ hinzufügen",
   "No sites. Type one above.": "Keine Websites. Gib oben eine ein.",
   "Add a site or IP range never to touch": "Website oder IP-Bereich als Ausnahme hinzufügen",

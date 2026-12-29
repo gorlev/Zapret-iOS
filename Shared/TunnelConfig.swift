@@ -45,6 +45,8 @@ public nonisolated enum AppGroup {
     public static var hostlistURL: URL { container.appending(path: "hostlist.txt") }
     public static var excludeURL: URL { container.appending(path: "exclude.txt") }
     public static var logURL: URL { container.appending(path: "tpws.log") }
+    /// Changes when the tunnel empties or cuts tpws.log (TPWSLogFile).
+    public static var logMarkURL: URL { container.appending(path: "tpws-log-mark.json") }
     /// Lines the extension itself writes: start, stop, errors.
     public static var tunnelLogURL: URL { container.appending(path: "tunnel.log") }
 
@@ -159,6 +161,20 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
 
     public static func load() throws -> TunnelConfig {
         try JSONDecoder().decode(TunnelConfig.self, from: Data(contentsOf: AppGroup.configURL))
+    }
+
+    private static let startOptionKey = "config"
+
+    /// These settings for one start only, as startVPNTunnel options. The saved
+    /// file stays as it is, so later starts never get them.
+    public func startOptions() throws -> [String: NSObject] {
+        [Self.startOptionKey: try JSONEncoder().encode(self) as NSData]
+    }
+
+    /// The settings handed over with this start, or the saved ones.
+    public static func load(startOptions: [String: NSObject]?) throws -> TunnelConfig {
+        guard let data = startOptions?[startOptionKey] as? Data else { return try load() }
+        return try JSONDecoder().decode(TunnelConfig.self, from: data)
     }
 }
 

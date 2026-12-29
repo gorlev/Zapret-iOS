@@ -61,11 +61,19 @@ enum BypassControl {
     static func stop(_ known: NETunnelProviderManager? = nil) async {
         let found = await loadManager()
         guard let manager = known ?? found else { return }
-        if manager.isOnDemandEnabled {
-            manager.isOnDemandEnabled = false
-            try? await manager.saveToPreferences()
-        }
+        await disarmOnDemand(manager)
         manager.connection.stopVPNTunnel()
+    }
+
+    /// Turns the "Keep the bypass on" rule off, so iOS does not reconnect a tunnel
+    /// that is stopped on purpose. Reads the saved configuration first: Settings,
+    /// the widget, and Shortcuts change it through their own copies.
+    static func disarmOnDemand(_ manager: NETunnelProviderManager) async {
+        try? await manager.loadFromPreferences()
+        guard manager.isOnDemandEnabled else { return }
+        manager.isOnDemandEnabled = false
+        try? await manager.saveToPreferences()
+        try? await manager.loadFromPreferences()
     }
 
     /// The "Keep the bypass on" rule: connect on any network. It is armed only while

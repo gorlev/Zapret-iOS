@@ -14059,6 +14059,53 @@
         }
       }
     },
+    "The site was reached, but it answered with an error (HTTP %lld)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siteye ulaşıldı ama site bir hatayla yanıt verdi (HTTP %lld)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Website ist erreichbar, hat aber mit einem Fehler geantwortet (HTTP %lld)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se pudo llegar al sitio, pero respondió con un error (HTTP %lld)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il sito è raggiungibile, ma ha risposto con un errore (HTTP %lld)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le site est joignable, mais il a répondu par une erreur (HTTP %lld)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O site foi alcançado, mas respondeu com um erro (HTTP %lld)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайт доступен, но ответил ошибкой (HTTP %lld)."
+          }
+        }
+      }
+    },
     "The tunnel could not be opened." : {
       "extractionState" : "manual",
       "localizations" : {

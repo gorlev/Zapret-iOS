@@ -7,12 +7,15 @@ import NetworkExtension
 /// tpws (SOCKS5 on 127.0.0.1), which reshapes the first packets and connects to
 /// the real site. The extension's own sockets skip the tunnel, so nothing loops.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
+    private var logTimer: DispatchSourceTimer?
+
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         nonisolated(unsafe) let done = completionHandler
         nonisolated(unsafe) let provider = self
+        nonisolated(unsafe) let startOptions = options
         Task {
             do {
-                try await provider.start()
+                try await provider.start(options: startOptions)
                 done(nil)
             } catch {
                 done(error)
@@ -20,10 +23,10 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         }
     }
 
-    private func start() async throws {
+    private func start(options: [String: NSObject]?) async throws {
         TunnelLog.reset()
         var config: TunnelConfig
-        do { config = try TunnelConfig.load() } catch {
+        do { config = try TunnelConfig.load(startOptions: options) } catch {
             TunnelLog.write("Could not read the settings: \(error.localizedDescription)")
             throw TunnelError.noConfig
         }
@@ -35,7 +38,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                 ?? "Sharing is on, but there is no Wi-Fi address.")
         }
         // tpws logs to a fresh file each start.
-        try? Data().write(to: AppGroup.logURL)
+        TPWSLogFile.reset()
         TunnelLog.write("Starting tpws: \(config.tpwsArguments.dropFirst().joined(separator: " "))")
         Engines.startTPWS(config.tpwsArguments)
         guard await Engines.waitForTPWS() else {
@@ -51,7 +54,16 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             throw TunnelError.noTunnel
         }
         Engines.startHev(tunFD: fd)
+        keepLogSmall()
         TunnelLog.write("Tunnel up.")
+    }
+
+    private func keepLogSmall() {
+        let timer = DispatchSource.makeTimerSource(queue: .global(qos: .utility))
+        timer.schedule(deadline: .now() + 30, repeating: 30, leeway: .seconds(10))
+        timer.setEventHandler { autoreleasepool { TPWSLogFile.trimIfNeeded() } }
+        timer.resume()
+        logTimer = timer
     }
 
     override func stopTunnel(with reason: NEProviderStopReason, completionHandler: @escaping () -> Void) {

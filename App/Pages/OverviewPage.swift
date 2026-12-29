@@ -291,10 +291,10 @@ private struct CheckCard: View {
             if checking {
                 ProgressView().frame(maxWidth: .infinity, alignment: .leading)
             } else if let result {
-                Label(result.text, systemImage: result.ok ? "checkmark.circle.fill" : "xmark.octagon.fill")
+                Label(result.text, systemImage: result.symbol)
                     .font(.callout)
-                    .foregroundStyle(result.ok ? AnyShapeStyle(.green) : AnyShapeStyle(.red))
-                if !result.ok {
+                    .foregroundStyle(result.color)
+                if result.verdict == .blocked {
                     Button("Find a Strategy", systemImage: "wand.and.sparkles") { showFinder = true }
                         .buttonStyle(.bordered)
                 }
@@ -323,22 +323,55 @@ private struct CheckCard: View {
 }
 
 enum SiteCheck {
-    struct Result { let ok: Bool; let text: String }
+    enum Verdict {
+        case opened
+        /// The site was reached and answered with an HTTP error: no strategy changes that.
+        case siteError
+        case blocked
+    }
+
+    struct Result {
+        let verdict: Verdict
+        let text: String
+
+        var symbol: String {
+            switch verdict {
+            case .opened: "checkmark.circle.fill"
+            case .siteError: "exclamationmark.triangle.fill"
+            case .blocked: "xmark.octagon.fill"
+            }
+        }
+
+        var color: Color {
+            switch verdict {
+            case .opened: .green
+            case .siteError: .orange
+            case .blocked: .red
+            }
+        }
+    }
 
     static func run(_ raw: String) async -> Result {
         var text = raw.trimmingCharacters(in: .whitespaces)
         if !text.contains("://") { text = "https://" + text }
-        guard let url = URL(string: text) else { return Result(ok: false, text: String(localized: "That is not a web address.")) }
+        guard let url = URL(string: text) else { return Result(verdict: .blocked, text: String(localized: "That is not a web address.")) }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 10)
-        request.httpMethod = "HEAD"
+        // GET, like a browser: some sites answer HEAD with an error. Only the start of the page is read.
+        request.httpMethod = "GET"
+        let session = URLSession(configuration: .ephemeral)
+        defer { session.invalidateAndCancel() }
         let start = Date.now
         do {
-            let (_, response) = try await URLSession(configuration: .ephemeral).data(for: request)
+            let (_, response) = try await session.bytes(for: request)
             let ms = Int(Date.now.timeIntervalSince(start) * 1000)
             let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-            return Result(ok: true, text: String(localized: "Opened in \(ms) ms (HTTP \(code))."))
+            if code >= 400 {
+                return Result(verdict: .siteError,
+                              text: String(localized: "The site was reached, but it answered with an error (HTTP \(code))."))
+            }
+            return Result(verdict: .opened, text: String(localized: "Opened in \(ms) ms (HTTP \(code))."))
         } catch {
-            return Result(ok: false, text: error.localizedDescription)
+            return Result(verdict: .blocked, text: error.localizedDescription)
         }
     }
 }

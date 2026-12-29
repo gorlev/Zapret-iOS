@@ -287,6 +287,7 @@
   "The bypass is off: this opens the address directly.": "Engel aşma kapalı: adres doğrudan açılır.",
   "That is not a web address.": "Bu bir web adresi değil.",
   "Opened in %lld ms (HTTP %lld).": "%lld ms'de açıldı (HTTP %lld).",
+  "The site was reached, but it answered with an error (HTTP %lld).": "Siteye ulaşıldı ama site bir hatayla yanıt verdi (HTTP %lld).",
   "Add to My list": "Listeme ekle",
   "No sites. Type one above.": "Site yok. Yukarıya bir site yazın.",
   "Add a site or IP range never to touch": "Dokunulmayacak bir site ya da IP aralığı ekleyin",

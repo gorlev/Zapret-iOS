@@ -42,6 +42,7 @@ final class AppModel {
     private var statusObserver: NSObjectProtocol?
     private var logTimer: Timer?
     private var logOffset: UInt64 = 0
+    private var logMark: TPWSLogFile.Mark?
     private var nextLineID = 0
     private var restartPending = false
     private var loadTask: Task<Void, Never>?
@@ -105,6 +106,7 @@ final class AppModel {
     }
 
     func stop() async {
+        restartPending = false
         await BypassControl.stop(manager)
     }
 
@@ -116,13 +118,18 @@ final class AppModel {
 
     /// A new strategy, scope, or DNS applies on the next start; restart now if on.
     func restartIfRunning() {
-        guard state == .running else { return }
+        // Find a Strategy starts the chosen strategy again itself when it ends.
+        guard state == .running, !restartPending, onBeforeTrials == nil, let manager else { return }
         restartPending = true
-        manager?.connection.stopVPNTunnel()
+        Task {
+            // start() turns "Keep the bypass on" back on.
+            await BypassControl.disarmOnDemand(manager)
+            guard restartPending else { return }
+            manager.connection.stopVPNTunnel()
+        }
     }
 
     private func writeConfig() throws {
-        if let trialArguments { return try writeTrialConfig(trialArguments) }
         let files = try writeListFiles()
         try TunnelConfig(strategy: activeStrategy.arguments, scope: scope, dns: dns,
                          hasHostlist: files.hasHostlist, hasExcludes: files.hasExcludes, lists: files.lists).save()
@@ -137,7 +144,7 @@ final class AppModel {
 
     /// The saved VPN configuration, created the first time. Saving it the first
     /// time shows iOS's "Add VPN Configurations" prompt.
-    private func preparedManager() async throws -> NETunnelProviderManager {
+    private func preparedManager(keepOn: Bool = SharedPrefs.keepOn) async throws -> NETunnelProviderManager {
         let manager = manager ?? NETunnelProviderManager()
         let proto = NETunnelProviderProtocol()
         proto.providerBundleIdentifier = AppGroup.tunnelBundleID
@@ -146,6 +153,7 @@ final class AppModel {
         manager.localizedDescription = "Zapret"
         manager.isEnabled = true
         BypassControl.configureOnDemand(manager)
+        manager.isOnDemandEnabled = keepOn
         try await manager.saveToPreferences()
         try await manager.loadFromPreferences()
         adopt(manager)
@@ -204,9 +212,8 @@ final class AppModel {
     // MARK: - Log and counts
 
     private func startLogTail() {
-        logOffset = 0
-        logLines = []
-        connections = 0
+        logMark = nil
+        readLogFromStart()
         hostsSeen = []
         readLog()
         logTimer?.invalidate()
@@ -224,17 +231,21 @@ final class AppModel {
     /// Reads what tpws wrote since the last call.
     func readLog() {
         readTunnelLog()
+        // The tunnel started again or cut the log: what is there now is a new file.
+        let mark = TPWSLogFile.mark()
+        if mark != logMark {
+            logMark = mark
+            readLogFromStart()
+        }
         guard let handle = try? FileHandle(forReadingFrom: AppGroup.logURL) else { return }
         defer { try? handle.close() }
         let size = (try? handle.seekToEnd()) ?? 0
-        if size < logOffset { logOffset = 0 }
+        if size < logOffset { readLogFromStart() }
         try? handle.seek(toOffset: logOffset)
-        guard let data = try? handle.readToEnd(), !data.isEmpty,
-              let text = String(data: data, encoding: .utf8) else { return }
         // Keep a partial last line for the next read.
-        guard let lastNewline = text.lastIndex(of: "\n") else { return }
-        let complete = text[..<lastNewline]
-        logOffset += UInt64(complete.utf8.count + 1)
+        guard let data = try? handle.readToEnd(), let lastNewline = data.lastIndex(of: UInt8(ascii: "\n")) else { return }
+        let complete = String(decoding: data[..<lastNewline], as: UTF8.self)
+        logOffset += UInt64(data.distance(from: data.startIndex, to: lastNewline) + 1)
         var seen = Set(hostsSeen)
         for raw in complete.split(separator: "\n") {
             let line = LogLine(id: nextLineID, text: String(raw))
@@ -244,6 +255,12 @@ final class AppModel {
             logLines.append(line)
         }
         if logLines.count > 2000 { logLines.removeFirst(logLines.count - 2000) }
+    }
+
+    private func readLogFromStart() {
+        logOffset = 0
+        logLines = []
+        connections = logMark?.cutConnections ?? 0
     }
 
     private func readTunnelLog() {
@@ -302,6 +319,9 @@ final class AppModel {
     func beginTrials() async {
         if onBeforeTrials == nil { onBeforeTrials = isOn }
         restartPending = false
+        // Otherwise iOS reconnects between the tries, and the sites meant to
+        // open directly go through the bypass.
+        if let manager { await BypassControl.disarmOnDemand(manager) }
         await stopTunnelAndWait()
     }
 
@@ -316,9 +336,10 @@ final class AppModel {
         try Task.checkCancellation()
         trialArguments = arguments
         state = .starting
-        try writeConfig()
+        // Handed over for this start only: the saved settings stay the person's own.
+        let config = TunnelConfig(strategy: arguments, scope: .allSites, dns: dns, hasHostlist: false, hasExcludes: false)
         let manager = try await trialManager()
-        try manager.connection.startVPNTunnel()
+        try manager.connection.startVPNTunnel(options: config.startOptions())
         let clock = ContinuousClock()
         let deadline = clock.now + timeout
         let grace = clock.now + .seconds(3)
@@ -374,14 +395,10 @@ final class AppModel {
         return true
     }
 
-    private func writeTrialConfig(_ arguments: [String]) throws {
-        try TunnelConfig(strategy: arguments, scope: .allSites, dns: dns, hasHostlist: false, hasExcludes: false).save()
-    }
-
     /// The saved VPN configuration, without saving it again when it is already set up.
     private func trialManager() async throws -> NETunnelProviderManager {
         if let manager, manager.isEnabled { return manager }
-        return try await preparedManager()
+        return try await preparedManager(keepOn: false)
     }
 
     private func stopTunnelAndWait() async {
