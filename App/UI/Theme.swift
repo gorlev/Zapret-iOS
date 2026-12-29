@@ -89,12 +89,29 @@ enum Space {
     static let margin: CGFloat = 20
 }
 
+/// The page background, with a soft light in the accent color at the top while the bypass is on.
+struct AccentGlow: View {
+    let isOn: Bool
+
+    var body: some View {
+        Color(uiColor: .systemGroupedBackground)
+            .overlay(alignment: .top) {
+                EllipticalGradient(colors: [Palette.accent.opacity(0.28), Palette.accent.opacity(0)],
+                                   center: .top, startRadiusFraction: 0, endRadiusFraction: 1)
+                    .frame(height: 520)
+                    .opacity(isOn ? 1 : 0)
+                    .animation(.easeInOut(duration: 0.6), value: isOn)
+            }
+            .ignoresSafeArea()
+    }
+}
+
 extension View {
     /// A rounded, lightly outlined card, like ZapretMac's.
     func card() -> some View {
         background(Color(uiColor: .secondarySystemGroupedBackground),
-                   in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                   in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(.separator.opacity(0.5), lineWidth: 0.5))
     }
 }

@@ -462,5 +462,22 @@
   "Your strategy stopped working": "Stratejiniz artık işe yaramıyor",
   "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Engel aşma açıkken açılamadı: %@. İşe yarayan bir strateji bulmak için dokunun.",
   "Calls and games (UDP)": "Aramalar ve oyunlar (UDP)",
-  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Sesli ve görüntülü aramalar ile çevrimiçi oyunlar UDP kullanır. Bu ayar açıkken bu trafik engel aşmadan geçmez, doğrudan ağa gider. Aramaları ağın kendisi engelliyorsa engel sürer. Tarayıcıların kullandığı UDP türü olan QUIC kapalı kalır, böylece siteler engel aşma üzerinden açılır."
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Sesli ve görüntülü aramalar ile çevrimiçi oyunlar UDP kullanır. Bu ayar açıkken bu trafik engel aşmadan geçmez, doğrudan ağa gider. Aramaları ağın kendisi engelliyorsa engel sürer. Tarayıcıların kullandığı UDP türü olan QUIC kapalı kalır, böylece siteler engel aşma üzerinden açılır.",
+  "Welcome to Zapret": "Zapret'e hoş geldiniz",
+  "Opens the sites your provider blocks, with one switch.": "Operatörünüzün engellediği siteleri tek düğmeyle açar.",
+  "Runs on your device": "Cihazınızda çalışır",
+  "It is a local VPN. There is no server and no account.": "Yerel bir VPN'dir. Sunucu yok, hesap yok.",
+  "Works in every app": "Her uygulamada geçerli",
+  "Browsers, Discord, YouTube, and the rest. You set up nothing in them.": "Tarayıcılar, Discord, YouTube ve diğerleri. Hiçbirinde ayar yapmanız gerekmez.",
+  "Keeps to itself": "Veri toplamaz",
+  "Site names are looked up over encrypted DNS, and Zapret collects nothing.": "Site adları şifreli DNS ile sorulur; Zapret hakkınızda hiçbir şey toplamaz.",
+  "How it gets through": "Engeli nasıl aşar?",
+  "Your provider's filter reads the site's name at the start of a connection and cuts it off. Zapret sends that start in pieces, so the filter finds no name. The site gets all of it, as always.": "Operatörünüzün filtresi, bağlantının başındaki site adını okuyup bağlantıyı keser. Zapret bu ilk kısmı parçalara bölerek gönderir; filtre adı bulamaz. Site ise her şeyi eksiksiz alır.",
+  "Turn it on": "Şimdi açın",
+  "If a site still does not open, Find a Strategy tests which way works on your network.": "Bir site hâlâ açılmıyorsa Strateji Bul, ağınızda hangi yöntemin işe yaradığını dener.",
+  "iOS asks to add a VPN configuration. Allow it: that is how Zapret reaches the traffic of every app.": "iOS, VPN konfigürasyonu eklemek için izin ister. İzin verin; Zapret uygulamaların trafiğine bu sayede ulaşır.",
+  "Page %lld of %lld": "Sayfa %lld / %lld",
+  "Not Now": "Şimdi Değil",
+  "Continue": "Sürdür",
+  "Tests them on the sites you want to open and ranks what works on your network.": "Stratejileri açmak istediğiniz sitelerde dener, ağınızda işe yarayanları sıralar."
 }

@@ -14,6 +14,7 @@ struct StrategiesPage: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.section) {
+                FinderCard { showFinder = true }
                 section("Built-in", caption: "Ready-made strategies from zapret. Start with the first one; if a site still does not open, try the next.") {
                     ForEach(Preset.all) { preset in
                         let selection = StrategySelection.preset(preset.id)
@@ -57,9 +58,6 @@ struct StrategiesPage: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Strategies")
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Find a Strategy", systemImage: "wand.and.sparkles") { showFinder = true }
-            }
             ToolbarItem(placement: .primaryAction) {
                 Button("New Strategy", systemImage: "plus") { draft = .new() }
             }
@@ -115,6 +113,38 @@ struct StrategiesPage: View {
     }
 }
 
+/// The way in for most people: let Zapret test the strategies.
+private struct FinderCard: View {
+    let open: () -> Void
+
+    var body: some View {
+        Button(action: open) {
+            HStack(spacing: Space.lg) {
+                Image(systemName: "wand.and.sparkles")
+                    .font(.title2.weight(.medium))
+                    .frame(width: 40)
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text("Find a Strategy").font(.headline)
+                    Text("Tests them on the sites you want to open and ranks what works on your network.")
+                        .font(.callout)
+                        .opacity(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).opacity(0.7)
+            }
+            .multilineTextAlignment(.leading)
+            .foregroundStyle(Palette.onAccent)
+            .padding(Space.lg)
+            .background(Palette.heroFill, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
 private struct StrategyCard: View {
     let name: String
     let symbol: String
@@ -160,9 +190,9 @@ private struct StrategyCard: View {
             .padding(Space.lg)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .card()
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(Palette.accent, lineWidth: inUse ? 2 : 0))
-            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: inUse)
@@ -186,9 +216,9 @@ private struct NewStrategyCard: View {
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, minHeight: 160)
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(.separator, style: StrokeStyle(lineWidth: 2, dash: [8, 4])))
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
     }

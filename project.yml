@@ -37,7 +37,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(ZAPRET_BUNDLE_ID)
         PRODUCT_NAME: ZapretiOS
         INFOPLIST_KEY_CFBundleDisplayName: Zapret
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
@@ -53,6 +52,10 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # App/Welcome/LaunchCurtain.swift goes on from exactly this picture.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
         # Check a site and Find a Strategy also open plain http:// sites, the
         # only ones the HTTP strategies change.
         NSAppTransportSecurity:

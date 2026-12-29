@@ -4201,6 +4201,53 @@
         }
       }
     },
+    "Browsers, Discord, YouTube, and the rest. You set up nothing in them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarayıcılar, Discord, YouTube ve diğerleri. Hiçbirinde ayar yapmanız gerekmez."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browser, Discord, YouTube und alle anderen. Du musst dort nichts einstellen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadores, Discord, YouTube y las demás. No tienes que configurar nada en ellas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browser, Discord, YouTube e tutte le altre, senza configurare nulla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navigateurs, Discord, YouTube et les autres. Vous n’avez rien à y régler."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadores, Discord, YouTube e os outros. Você não precisa configurar nada neles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Браузеры, Discord, YouTube и остальные. Настраивать в них ничего не нужно."
+          }
+        }
+      }
+    },
     "Built-in" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5329,6 +5376,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Соединений"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürdür"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
           }
         }
       }
@@ -8336,6 +8430,53 @@
         }
       }
     },
+    "How it gets through" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engeli nasıl aşar?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So kommt es durch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo evita el bloqueo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come supera il blocco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment le blocage est contourné"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como ele passa pelo bloqueio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как это работает"
+          }
+        }
+      }
+    },
     "How tpws changes your traffic so the filter cannot read it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8618,6 +8759,53 @@
         }
       }
     },
+    "If a site still does not open, Find a Strategy tests which way works on your network." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir site hâlâ açılmıyorsa Strateji Bul, ağınızda hangi yöntemin işe yaradığını dener."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn eine Website trotzdem nicht aufgeht, probiert „Strategie finden“ aus, was in deinem Netz funktioniert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si un sitio sigue sin abrirse, «Buscar una estrategia» prueba qué funciona en tu red."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se un sito continua a non aprirsi, «Trova una strategia» prova cosa funziona sulla tua rete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si un site ne s’ouvre toujours pas, « Trouver une stratégie » teste ce qui marche sur votre réseau."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se um site ainda não abrir, “Encontrar Estratégia” testa o que funciona na sua rede."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если сайт всё равно не открывается, «Подбор стратегии» проверит, что работает в вашей сети."
+          }
+        }
+      }
+    },
     "Import from File…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8806,6 +8994,53 @@
         }
       }
     },
+    "It is a local VPN. There is no server and no account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel bir VPN'dir. Sunucu yok, hesap yok."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es ist ein lokales VPN, ohne Server und ohne Account."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es una VPN local: sin servidores y sin cuentas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È una VPN locale: nessun server e nessun account."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est un VPN local, sans serveur ni compte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É uma VPN local, sem servidor e sem conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это локальный VPN: без сервера и без учётной записи."
+          }
+        }
+      }
+    },
     "Keep Zapret open until the test is done. The screen stays on." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8896,6 +9131,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Держать обход включённым"
+          }
+        }
+      }
+    },
+    "Keeps to itself" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veri toplamaz"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behält nichts"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recopila nada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non raccoglie dati"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne collecte rien"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não coleta nada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не собирает"
           }
         }
       }
@@ -10592,6 +10874,53 @@
         }
       }
     },
+    "Not Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi Değil"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora Não"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сейчас"
+          }
+        }
+      }
+    },
     "Not yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12213,6 +12542,53 @@
         }
       }
     },
+    "Opens the sites your provider blocks, with one switch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operatörünüzün engellediği siteleri tek düğmeyle açar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet mit einem Schalter die Websites, die dein Anbieter sperrt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre los sitios que bloquea tu proveedor con un solo interruptor."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre con un solo interruttore i siti bloccati dal tuo operatore."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre d’un seul geste les sites que votre fournisseur bloque."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre os sites que seu provedor bloqueia com um só botão."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывает сайты, которые блокирует провайдер, одним переключателем."
+          }
+        }
+      }
+    },
     "Opens · %lld · %lld ms" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12538,6 +12914,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Заполнение перед Host"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayfa %lld / %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite %lld von %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página %lld de %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina %lld di %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld sur %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página %lld de %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Страница %lld из %lld"
           }
         }
       }
@@ -13196,6 +13619,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Время работы"
+          }
+        }
+      }
+    },
+    "Runs on your device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihazınızda çalışır"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft auf deinem Gerät"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona en tu dispositivo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funziona sul tuo dispositivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionne sur votre appareil"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona no seu aparelho"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает на вашем устройстве"
           }
         }
       }
@@ -13951,6 +14421,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показывает, включён ли обход, и его стратегию. Коснитесь, чтобы включить или выключить."
+          }
+        }
+      }
+    },
+    "Site names are looked up over encrypted DNS, and Zapret collects nothing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site adları şifreli DNS ile sorulur; Zapret hakkınızda hiçbir şey toplamaz."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Websitenamen werden über verschlüsseltes DNS aufgelöst, und Zapret sammelt keine Daten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los nombres de los sitios se consultan por DNS cifrado y Zapret no guarda datos tuyos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I nomi dei siti vengono cercati tramite DNS cifrato e Zapret non raccoglie nulla su di te."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les noms des sites sont recherchés via un DNS chiffré, et Zapret ne collecte aucune donnée."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os nomes dos sites são consultados por DNS criptografado, e o Zapret não coleta dados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имена сайтов запрашиваются через зашифрованный DNS, а Zapret не собирает никаких данных."
           }
         }
       }
@@ -16019,6 +16536,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверка…"
+          }
+        }
+      }
+    },
+    "Tests them on the sites you want to open and ranks what works on your network." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stratejileri açmak istediğiniz sitelerde dener, ağınızda işe yarayanları sıralar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testet sie mit den Websites, die du öffnen willst, und zeigt, was in deinem Netz am besten funktioniert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las prueba con los sitios que quieres abrir y ordena las que funcionan en tu red."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le prova sui siti che vuoi aprire e mette in ordine quelle che funzionano sulla tua rete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les teste sur les sites que vous voulez ouvrir et classe celles qui marchent sur votre réseau."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testa todas nos sites que você quer abrir e classifica as que funcionam na sua rede."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверяет их на нужных вам сайтах и показывает, что лучше работает в вашей сети."
           }
         }
       }
@@ -18380,6 +18944,53 @@
         }
       }
     },
+    "Turn it on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi açın"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt einschalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivalo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez-le"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative agora"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите обход"
+          }
+        }
+      }
+    },
     "Turn it on to see what tpws does." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19369,6 +19980,53 @@
       },
       "comment" : "%@ is one or two sites. A site that never opened through the bypass is not reported as lost."
     },
+    "Welcome to Zapret" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapret'e hoş geldiniz"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei Zapret"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida a Zapret"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti diamo il benvenuto in Zapret"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue dans Zapret"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boas-vindas ao Zapret"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добро пожаловать в Zapret"
+          }
+        }
+      }
+    },
     "Where to cut the first packet. A number is a byte offset; markers: method, host, endhost, sld (the site name), midsld (its middle), endsld, sniext (the TLS server-name field). Add +N or -N." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19746,6 +20404,53 @@
         }
       }
     },
+    "Works in every app" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her uygulamada geçerli"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wirkt in jeder App"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sirve para todas las apps"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale per tutte le app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actif dans toutes les apps"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale para todos os apps"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действует во всех приложениях"
+          }
+        }
+      }
+    },
     "Works with My list. All sites already changes every site, so there is nothing to add." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19930,6 +20635,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Провайдер подменяет DNS-ответы для этого сайта. Пока обход включён, Zapret узнаёт адреса через зашифрованный DNS (DNS over HTTPS), и подмена не мешает."
+          }
+        }
+      }
+    },
+    "Your provider's filter reads the site's name at the start of a connection and cuts it off. Zapret sends that start in pieces, so the filter finds no name. The site gets all of it, as always." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operatörünüzün filtresi, bağlantının başındaki site adını okuyup bağlantıyı keser. Zapret bu ilk kısmı parçalara bölerek gönderir; filtre adı bulamaz. Site ise her şeyi eksiksiz alır."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Filter deines Anbieters liest am Anfang einer Verbindung den Namen der Website und trennt sie. Zapret schickt diesen Anfang in Stücken, sodass der Filter keinen Namen findet. Bei der Website kommt alles an wie immer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El filtro de tu proveedor lee el nombre del sitio al principio de la conexión y la corta. Zapret envía ese principio en trozos, así que el filtro no encuentra ningún nombre. Al sitio le llega todo, como siempre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il filtro del tuo operatore legge il nome del sito all’inizio della connessione e la interrompe. Zapret invia quell’inizio a pezzi, così il filtro non trova nessun nome. Al sito arriva tutto, come sempre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le filtre de votre fournisseur lit le nom du site au début de la connexion et la coupe. Zapret envoie ce début en morceaux : le filtre n’y trouve aucun nom. Le site, lui, reçoit tout comme d’habitude."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O filtro do seu provedor lê o nome do site no início da conexão e a derruba. O Zapret envia esse início em pedaços, e o filtro não encontra nome nenhum. O site recebe tudo, como sempre."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр провайдера читает имя сайта в начале соединения и обрывает его. Zapret отправляет это начало по частям, и фильтр не находит имени. Сайт получает всё как обычно."
           }
         }
       }
@@ -20544,6 +21296,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "host: строчными"
+          }
+        }
+      }
+    },
+    "iOS asks to add a VPN configuration. Allow it: that is how Zapret reaches the traffic of every app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS, VPN konfigürasyonu eklemek için izin ister. İzin verin; Zapret uygulamaların trafiğine bu sayede ulaşır."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS fragt, ob eine VPN-Konfiguration hinzugefügt werden darf. Erlaube es: Nur so erreicht Zapret den Datenverkehr aller Apps."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS pedirá permiso para añadir una configuración VPN. Acéptalo: así llega Zapret al tráfico de todas las apps."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS chiede di aggiungere una configurazione VPN. Consentilo: è così che Zapret raggiunge il traffico di tutte le app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS demande l’autorisation d’ajouter une configuration VPN. Acceptez : c’est ainsi que Zapret accède au trafic de toutes les apps."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O iOS pede para adicionar uma configuração de VPN. Permita: é assim que o Zapret alcança o tráfego de todos os apps."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS попросит разрешение добавить конфигурацию VPN. Разрешите: так Zapret получает доступ к трафику всех приложений."
           }
         }
       }

@@ -23,7 +23,7 @@ struct OverviewPage: View {
             .padding(.vertical, Space.xxl)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
+        .background { AccentGlow(isOn: model.isOn) }
         .navigationTitle("Overview")
         .navigationBarTitleDisplayMode(.inline)
         .settingsButton()
@@ -108,19 +108,19 @@ struct PowerButton: View {
                 Circle()
                     .fill(fill)
                     .frame(width: size, height: size)
+                    .launchTarget()
                     .shadow(color: isOn ? Palette.accent.opacity(0.45) : .black.opacity(0.12),
                             radius: (isOn ? 20 : 8) * scale, y: (isOn ? 8 : 4) * scale)
                     .overlay(Circle().strokeBorder(.white.opacity(isOn ? 0.25 : 0.08), lineWidth: 1))
-                if state == .starting || state == .stopping {
-                    ProgressView()
-                        .controlSize(.large)
-                        .tint(Palette.onAccent)
-                } else {
-                    Image(systemName: "power")
-                        .font(.system(size: 52 * scale, weight: .semibold))
-                        .foregroundStyle(isOn ? AnyShapeStyle(Palette.onAccent) : AnyShapeStyle(.secondary))
-                        .contentTransition(.symbolEffect(.replace))
+                if isBusy {
+                    BusyRing(lineWidth: 8 * scale)
+                        .frame(width: size + 24 * scale, height: size + 24 * scale)
+                        .transition(.opacity)
                 }
+                Image(systemName: "power")
+                    .font(.system(size: 52 * scale, weight: .semibold))
+                    .foregroundStyle(isOn ? AnyShapeStyle(Palette.onAccent) : AnyShapeStyle(.secondary))
+                    .symbolEffect(.pulse, isActive: isBusy)
             }
             .contentShape(Circle())
         }
@@ -132,9 +132,27 @@ struct PowerButton: View {
     }
 
     private var isOn: Bool { state == .running || state == .starting }
+    private var isBusy: Bool { state == .starting || state == .stopping }
 
     private var fill: AnyShapeStyle {
         isOn ? AnyShapeStyle(Palette.heroFill) : AnyShapeStyle(Color(uiColor: .secondarySystemGroupedBackground))
+    }
+}
+
+/// A light that goes around the button's ring while the tunnel starts or stops.
+private struct BusyRing: View {
+    let lineWidth: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            let turn = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.1) / 1.1
+            Circle()
+                .inset(by: lineWidth / 2)
+                .trim(from: 0, to: 0.3)
+                .stroke(Palette.accentText, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .rotationEffect(.degrees(turn * 360))
+        }
     }
 }
 
@@ -179,6 +197,8 @@ struct StatTile: View {
             Image(systemName: symbol)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                // Symbols differ in height; the titles beside each other stay on one line.
+                .frame(height: 16)
                 .accessibilityHidden(true)
             Text(title)
                 .font(.caption)

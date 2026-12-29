@@ -462,5 +462,22 @@
   "Your strategy stopped working": "Deine Strategie funktioniert nicht mehr",
   "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Zapret konnte %@ nicht über die Umgehung öffnen. Tippe, um eine funktionierende Strategie zu finden.",
   "Calls and games (UDP)": "Anrufe und Spiele (UDP)",
-  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Sprach- und Videoanrufe und Onlinespiele nutzen UDP. Ist das eingeschaltet, geht dieser Verkehr direkt ins Netz, ohne die Umgehung. Sperrt das Netz selbst Anrufe, bleiben sie gesperrt. QUIC, das UDP der Browser, bleibt aus, damit sie Websites über die Umgehung laden."
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Sprach- und Videoanrufe und Onlinespiele nutzen UDP. Ist das eingeschaltet, geht dieser Verkehr direkt ins Netz, ohne die Umgehung. Sperrt das Netz selbst Anrufe, bleiben sie gesperrt. QUIC, das UDP der Browser, bleibt aus, damit sie Websites über die Umgehung laden.",
+  "Welcome to Zapret": "Willkommen bei Zapret",
+  "Opens the sites your provider blocks, with one switch.": "Öffnet mit einem Schalter die Websites, die dein Anbieter sperrt.",
+  "Runs on your device": "Läuft auf deinem Gerät",
+  "It is a local VPN. There is no server and no account.": "Es ist ein lokales VPN, ohne Server und ohne Account.",
+  "Works in every app": "Wirkt in jeder App",
+  "Browsers, Discord, YouTube, and the rest. You set up nothing in them.": "Browser, Discord, YouTube und alle anderen. Du musst dort nichts einstellen.",
+  "Keeps to itself": "Behält nichts",
+  "Site names are looked up over encrypted DNS, and Zapret collects nothing.": "Websitenamen werden über verschlüsseltes DNS aufgelöst, und Zapret sammelt keine Daten.",
+  "How it gets through": "So kommt es durch",
+  "Your provider's filter reads the site's name at the start of a connection and cuts it off. Zapret sends that start in pieces, so the filter finds no name. The site gets all of it, as always.": "Der Filter deines Anbieters liest am Anfang einer Verbindung den Namen der Website und trennt sie. Zapret schickt diesen Anfang in Stücken, sodass der Filter keinen Namen findet. Bei der Website kommt alles an wie immer.",
+  "Turn it on": "Jetzt einschalten",
+  "If a site still does not open, Find a Strategy tests which way works on your network.": "Wenn eine Website trotzdem nicht aufgeht, probiert „Strategie finden“ aus, was in deinem Netz funktioniert.",
+  "iOS asks to add a VPN configuration. Allow it: that is how Zapret reaches the traffic of every app.": "iOS fragt, ob eine VPN-Konfiguration hinzugefügt werden darf. Erlaube es: Nur so erreicht Zapret den Datenverkehr aller Apps.",
+  "Page %lld of %lld": "Seite %lld von %lld",
+  "Not Now": "Nicht jetzt",
+  "Continue": "Weiter",
+  "Tests them on the sites you want to open and ranks what works on your network.": "Testet sie mit den Websites, die du öffnen willst, und zeigt, was in deinem Netz am besten funktioniert."
 }

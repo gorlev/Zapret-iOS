@@ -490,5 +490,22 @@
   "Your strategy stopped working": "Стратегия перестала работать",
   "Zapret could not open %@ through the bypass. Tap to find a strategy that works.": "Не удалось открыть через обход: %@. Коснитесь, чтобы подобрать рабочую стратегию.",
   "Calls and games (UDP)": "Звонки и игры (UDP)",
-  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Голосовые и видеозвонки и онлайн-игры используют UDP. Когда настройка включена, этот трафик идёт прямо в сеть, минуя обход. Если звонки блокирует сама сеть, они останутся заблокированы. QUIC, то есть UDP браузеров, остаётся выключенным, чтобы сайты открывались через обход."
+  "Voice and video calls and online games use UDP. While this is on, that traffic goes directly to the network, without the bypass. A network that blocks calls itself still blocks them. QUIC, the UDP that browsers use, stays off so they load sites through the bypass.": "Голосовые и видеозвонки и онлайн-игры используют UDP. Когда настройка включена, этот трафик идёт прямо в сеть, минуя обход. Если звонки блокирует сама сеть, они останутся заблокированы. QUIC, то есть UDP браузеров, остаётся выключенным, чтобы сайты открывались через обход.",
+  "Welcome to Zapret": "Добро пожаловать в Zapret",
+  "Opens the sites your provider blocks, with one switch.": "Открывает сайты, которые блокирует провайдер, одним переключателем.",
+  "Runs on your device": "Работает на вашем устройстве",
+  "It is a local VPN. There is no server and no account.": "Это локальный VPN: без сервера и без учётной записи.",
+  "Works in every app": "Действует во всех приложениях",
+  "Browsers, Discord, YouTube, and the rest. You set up nothing in them.": "Браузеры, Discord, YouTube и остальные. Настраивать в них ничего не нужно.",
+  "Keeps to itself": "Ничего не собирает",
+  "Site names are looked up over encrypted DNS, and Zapret collects nothing.": "Имена сайтов запрашиваются через зашифрованный DNS, а Zapret не собирает никаких данных.",
+  "How it gets through": "Как это работает",
+  "Your provider's filter reads the site's name at the start of a connection and cuts it off. Zapret sends that start in pieces, so the filter finds no name. The site gets all of it, as always.": "Фильтр провайдера читает имя сайта в начале соединения и обрывает его. Zapret отправляет это начало по частям, и фильтр не находит имени. Сайт получает всё как обычно.",
+  "Turn it on": "Включите обход",
+  "If a site still does not open, Find a Strategy tests which way works on your network.": "Если сайт всё равно не открывается, «Подбор стратегии» проверит, что работает в вашей сети.",
+  "iOS asks to add a VPN configuration. Allow it: that is how Zapret reaches the traffic of every app.": "iOS попросит разрешение добавить конфигурацию VPN. Разрешите: так Zapret получает доступ к трафику всех приложений.",
+  "Page %lld of %lld": "Страница %lld из %lld",
+  "Not Now": "Не сейчас",
+  "Continue": "Продолжить",
+  "Tests them on the sites you want to open and ranks what works on your network.": "Проверяет их на нужных вам сайтах и показывает, что лучше работает в вашей сети."
 }

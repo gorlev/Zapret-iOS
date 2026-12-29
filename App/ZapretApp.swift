@@ -4,11 +4,15 @@ import SwiftUI
 struct ZapretApp: App {
     @State private var model = AppModel()
 
-    init() { WatchStore.shared.receiveTaps() }
+    init() {
+        WatchStore.shared.receiveTaps()
+        Welcome.prepare()
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            FirstView()
+                .launchCurtain()
                 .environment(model)
                 .tint(Palette.accent)
                 .checksForUpdates()
@@ -18,6 +22,27 @@ struct ZapretApp: App {
                 }
                 .onChange(of: model.state) { WidgetSync.update(model) }
                 .onChange(of: model.presetID) { WidgetSync.update(model) }
+        }
+    }
+}
+
+/// The introduction on the first start, then the app.
+private struct FirstView: View {
+    @AppStorage(Welcome.doneKey) private var isWelcomed = false
+
+    var body: some View {
+        #if DEBUG
+        if let page = Welcome.sample { WelcomeView(page: page) {} } else if Welcome.isSkipped { RootView() } else { content }
+        #else
+        content
+        #endif
+    }
+
+    @ViewBuilder private var content: some View {
+        if isWelcomed {
+            RootView().transition(.opacity)
+        } else {
+            WelcomeView { withAnimation { isWelcomed = true } }.transition(.opacity)
         }
     }
 }

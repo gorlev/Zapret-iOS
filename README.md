@@ -83,6 +83,7 @@ iOS does not let an app run command-line tools or change the system proxy. Zapre
 - **Update notice:** a line on the Overview page says when a new release is out. You can turn it off.
 
 **A real iOS app**
+- A short introduction on the first start explains the bypass and iOS's VPN question.
 - SwiftUI on iOS 26: tabs on iPhone, a sidebar on iPad, Liquid Glass, haptics, and swipe actions.
 - Light and dark mode, an accent color you choose, and VoiceOver labels.
 - No account, no server, no telemetry.
@@ -167,7 +168,7 @@ ZAPRET_BUNDLE_ID=com.yourname.zapret tools/build-ipa.sh --install
 ## Getting started
 
 1. **Turn it on.** Tap the round switch. The first time, iOS asks to **add a VPN configuration**: allow it. A VPN icon appears in the status bar.
-2. **Check a blocked site.** Type its address under *Check a site*. If it still does not open, use **Find a Strategy** (the magic wand on the Strategies page) and tap **Use** next to a strategy that works.
+2. **Check a blocked site.** Type its address under *Check a site*. If it still does not open, use **Find a Strategy** (at the top of the Strategies page) and tap **Use** next to a strategy that works.
 3. **Make it quick.** Add the **Zapret** control to Control Center, or the widget to your Home Screen.
 
 To touch only some sites, switch *Sites* to **My list** and add them on the Sites page.
@@ -213,7 +214,7 @@ To touch only some sites, switch *Sites* to **My list** and add them on the Site
 ## Development
 
 ```
-App/            the app (SwiftUI): pages, Find a Strategy, site lists, settings
+App/            the app (SwiftUI): introduction, pages, Find a Strategy, site lists, settings
 Tunnel/         the Packet Tunnel extension: starts tpws and hev-socks5-tunnel
 Widgets/        the Home Screen / Lock Screen widget and the Control Center control
 Intents/        App Intents for Siri, Shortcuts, and the Action button
@@ -235,7 +236,7 @@ project.yml     the XcodeGen spec; the Xcode project is generated, never committ
 | Signed IPA for your iPhone | `tools/build-ipa.sh` |
 | Ad hoc IPA for a release (checked for personal paths) | `tools/build-sideload-ipa.sh` |
 
-Debug builds have sample states for screenshots: launch with `ZAPRET_DEMO=on` for a running bypass, `ZAPRET_WATCH_SAMPLE=stopped` for the warning that a strategy stopped working, or `ZAPRET_FINDER_SAMPLE=start|progress|verdict` for Find a Strategy.
+Debug builds have sample states for screenshots: launch with `ZAPRET_DEMO=on` for a running bypass, `ZAPRET_WATCH_SAMPLE=stopped` for the warning that a strategy stopped working, `ZAPRET_WELCOME=0|1|2` for the introduction's pages, or `ZAPRET_FINDER_SAMPLE=start|progress|verdict` for Find a Strategy.
 
 Every push to `main` and every pull request runs the logic checks, the translation check, and a simulator build on GitHub Actions.
 
