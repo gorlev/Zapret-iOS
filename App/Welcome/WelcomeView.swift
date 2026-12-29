@@ -8,6 +8,7 @@ struct WelcomeView: View {
     /// Opened again from Settings: it can be closed on every page.
     let isReplay: Bool
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var page: Step
 
     enum Step: Int, CaseIterable { case hello, how, start }
@@ -55,6 +56,7 @@ struct WelcomeView: View {
                     .buttonBorderShape(.circle)
                     .controlSize(.large)
                     .padding(.horizontal, Space.lg)
+                    .accessibilitySortPriority(1)
             }
         }
         .background { AccentGlow(isOn: true) }
@@ -112,9 +114,13 @@ struct WelcomeView: View {
                 .foregroundStyle(Palette.accentText)
                 .frame(minHeight: 44)
                 .opacity(hasSecondary ? 1 : 0)
+                // With large text the page needs that room.
+                .frame(height: textSize.isAccessibilitySize && !hasSecondary ? 0 : nil)
                 .disabled(!hasSecondary)
                 .accessibilityHidden(!hasSecondary)
         }
+        // The buttons stay on screen while the text scrolls: they grow, but not over the page.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .controlSize(.extraLarge)
         .frame(maxWidth: 420)
         .padding(.horizontal, Space.xxl)
@@ -130,7 +136,10 @@ struct WelcomeView: View {
 
     private func primary() {
         if let next = Step(rawValue: page.rawValue + 1) {
-            withAnimation { page = next }
+            withAnimation { page = next } completion: {
+                // VoiceOver starts at the top of the new page, not on Continue again.
+                AccessibilityNotification.ScreenChanged().post()
+            }
         } else if isOn {
             finish()
         } else {
@@ -151,6 +160,7 @@ private struct WelcomePage<Art: View, More: View>: View {
     let text: LocalizedStringKey
     @ViewBuilder var art: Art
     @ViewBuilder var more: More
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         ScrollView {
@@ -169,7 +179,8 @@ private struct WelcomePage<Art: View, More: View>: View {
                 more
             }
             .frame(maxWidth: 420)
-            .padding(.horizontal, Space.xxl)
+            // Long words in large text need the width.
+            .padding(.horizontal, textSize.isAccessibilitySize ? Space.md : Space.xxl)
             .padding(.top, Space.sm)
             .padding(.bottom, Space.lg)
             .frame(maxWidth: .infinity)
@@ -194,7 +205,7 @@ private struct WelcomePoint: View {
             Image(systemName: symbol)
                 .font(.title2)
                 .foregroundStyle(Palette.accentText)
-                .frame(width: 32)
+                .symbolColumn(32)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)

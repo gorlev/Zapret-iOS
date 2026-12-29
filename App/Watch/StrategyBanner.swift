@@ -11,7 +11,7 @@ struct StrategyBanner: View {
             HStack(alignment: .firstTextBaseline, spacing: Space.md) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
-                    .frame(width: 24)
+                    .symbolColumn()
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Space.md) {
                     VStack(alignment: .leading, spacing: 2) {
@@ -67,6 +67,7 @@ private struct StrategyWatchHost: ViewModifier {
             }
             .onChange(of: store.outage(model) == nil, initial: true) { _, isOver in
                 // Dismissed, over, or another strategy: the notification is no longer true.
+                if !isOver { Announce.now(String(localized: "Your strategy stopped working")) }
                 if isOver { UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [WatchNotice.id]) }
             }
     }

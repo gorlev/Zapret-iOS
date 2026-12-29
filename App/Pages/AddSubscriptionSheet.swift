@@ -24,6 +24,7 @@ struct AddSubscriptionSheet: View {
             Form {
                 Section {
                     TextField("Address", text: $address, prompt: Text(verbatim: "https://example.com/list.txt"))
+                        .accessibilityLabel("Address")
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -33,14 +34,17 @@ struct AddSubscriptionSheet: View {
                         .onSubmit(add)
                     TextField("Name", text: $name,
                               prompt: Text(url.map(SiteListSubscription.defaultName) ?? String(localized: "From the address")))
+                        .accessibilityLabel("Name")
                     Picker("Kind", selection: $kind) {
                         Text("Sites").tag(ListKind.domains)
                         Text("IP Addresses").tag(ListKind.addresses)
                     }
+                    .menuOrPage()
                     Picker("Add to", selection: $excluded) {
                         Text("Sites to Unblock").tag(false)
                         Text("Never Touch").tag(true)
                     }
+                    .menuOrPage()
                 } footer: {
                     if kind == .domains {
                         Text("A text file with one domain per line, like zapret's lists. Lines starting with # are skipped, and gzip files work. Zapret downloads it again every day.")
@@ -113,7 +117,10 @@ struct AddSubscriptionSheet: View {
         Task {
             let failure = await model.lists.add(url: url, name: name, excluded: excluded, kind: kind)
             downloading = false
-            if let failure { error = failure } else { dismiss() }
+            if let failure {
+                error = failure
+                Announce.now(failure)
+            } else { dismiss() }
         }
     }
 }
@@ -126,14 +133,16 @@ private struct SuggestionRow: View {
     let choose: () -> Void
 
     var body: some View {
-        HStack(spacing: Space.md) {
+        AdaptiveRow(spacing: Space.md) {
             Button(action: choose) {
                 HStack(spacing: Space.md) {
                     Image(systemName: list.kind == .domains ? "globe" : "number")
                         .foregroundStyle(Palette.accentText)
-                        .frame(width: 24)
+                        .symbolColumn()
+                        .hiddenInLargeText()
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: Space.xs) {
+                        AdaptiveRow(spacing: Space.xs) {
                             Text(verbatim: list.name)
                                 .foregroundStyle(.primary)
                             if let country = list.countryName {
@@ -145,26 +154,29 @@ private struct SuggestionRow: View {
                         Text(list.summary)
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                            .lineLimit(2)
+                            .usualLineLimit(2)
                     }
                     Spacer(minLength: Space.sm)
                     if isChosen {
                         Image(systemName: "checkmark")
                             .fontWeight(.semibold)
                             .foregroundStyle(Palette.accentText)
-                            .accessibilityLabel(Text("Chosen"))
+                            .accessibilityHidden(true)
                     }
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityAddTraits(isChosen ? .isSelected : [])
             .accessibilityHint(list.kind == .domains ? Text("A list of sites") : Text("A list of IP addresses"))
             Link(destination: list.source) {
                 Label("Open the List's Page", systemImage: "arrow.up.right.square")
                     .labelStyle(.iconOnly)
                     .foregroundStyle(Palette.accentText)
+                    .touchArea()
             }
             .buttonStyle(.borderless)
+            .accessibilityValue(list.name)
         }
     }
 }

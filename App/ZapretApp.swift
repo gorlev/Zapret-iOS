@@ -16,6 +16,7 @@ struct ZapretApp: App {
                 .environment(model)
                 .tint(Palette.tint)
                 .checksForUpdates()
+                .announcesBypass(model)
                 .task {
                     WidgetSync.update(model)
                     if AppPrefs.shared.startOnLaunch { await model.startOnLaunch() }

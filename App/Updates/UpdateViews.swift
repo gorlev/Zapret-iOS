@@ -47,7 +47,10 @@ struct UpdatesSection: View {
             }
             if let answer = updates.answer { answerRow(answer) }
         } header: {
-            Text("Updates")
+            // Check Now adds its answer below the button: VoiceOver says it.
+            Text("Updates").onChange(of: updates.answer) { _, answer in
+                if let answer { Announce.now(Self.words(for: answer)) }
+            }
         } footer: {
             Text("Asks GitHub for the latest release, at most once a day. Nothing is downloaded or installed for you.")
         }
@@ -63,6 +66,14 @@ struct UpdatesSection: View {
             Text("Zapret is up to date.").foregroundStyle(.secondary)
         case .failed(let failure):
             Text(Self.message(for: failure)).foregroundStyle(.secondary)
+        }
+    }
+
+    private static func words(for answer: UpdateOutcome) -> String {
+        switch answer {
+        case .available(let release): String(localized: "Version \(release.version) is available")
+        case .upToDate: String(localized: "Zapret is up to date.")
+        case .failed(let failure): message(for: failure)
         }
     }
 

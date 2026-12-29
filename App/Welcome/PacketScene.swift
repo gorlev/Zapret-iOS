@@ -52,6 +52,7 @@ struct PacketScene: View {
             .overlay(alignment: .top) {
                 Image(systemName: isBlind ? "eye.slash.fill" : "eye.fill")
                     .font(.footnote.weight(.semibold))
+                    .dynamicTypeSize(.large)
                     .foregroundStyle(isBlind ? AnyShapeStyle(.secondary) : AnyShapeStyle(.orange))
                     .padding(.top, Space.md)
             }

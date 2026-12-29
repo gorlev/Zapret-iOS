@@ -94,8 +94,9 @@ struct BypassWidgetView: View {
                         .background(entry.isOn ? AnyShapeStyle(petrol) : AnyShapeStyle(.quaternary), in: Circle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(entry.isOn ? "Turn bypass off" : "Turn bypass on")
                 Spacer(minLength: 0)
-                Text(entry.isOn ? "Bypass is on" : "Bypass is off").font(.headline)
+                Text(entry.isOn ? "Bypass is on" : "Bypass is off").font(.headline).minimumScaleFactor(0.7)
                 Text(entry.strategy).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

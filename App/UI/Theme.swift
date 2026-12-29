@@ -5,11 +5,11 @@ import UIKit
 /// One accent color in three shades, the same list as ZapretMac's Theme. Everything
 /// else is Apple's look. People pick it in Settings > Appearance. Light and dark
 /// mode follow the system.
-struct Theme: Identifiable, Hashable {
+struct Theme: Identifiable {
     struct Shades: Hashable { let light: UInt32; let base: UInt32; let deep: UInt32 }
 
     let id: String
-    let name: String
+    let name: LocalizedStringResource
     let shades: Shades
     /// Text on the accent: white, or dark ink for bright accents like yellow.
     var darkText = false

@@ -34,6 +34,7 @@ struct StrategyEditor: View {
             Form {
                 Section {
                     TextField("Name", text: $draft.name, prompt: Text("My Provider"))
+                        .accessibilityLabel("Name")
                 }
                 splitting
                 httpTricks
@@ -98,7 +99,7 @@ struct StrategyEditor: View {
         Section {
             FlagField("Only these ports", text: $draft.options.tcpPorts, prompt: "80,443")
             LabeledContent("Only these protocols") {
-                HStack(spacing: Space.xs) {
+                AdaptiveRow(spacing: Space.xs, columnSpacing: Space.sm) {
                     Toggle("HTTP", isOn: protocolBinding(.http))
                     Toggle("TLS", isOn: protocolBinding(.tls))
                     Toggle("Other", isOn: protocolBinding(.unknown))
@@ -108,17 +109,20 @@ struct StrategyEditor: View {
                 .controlSize(.small)
             }
             Picker("Disorder applies to", selection: $draft.options.disorderScope) { scopeOptions }
+                .menuOrPage()
                 .disabled(!draft.options.disorder)
             Picker("Out-of-band byte applies to", selection: $draft.options.oobScope) { scopeOptions }
+                .menuOrPage()
                 .disabled(!draft.options.oob)
             FlagField("OOB byte value", text: $draft.options.oobData, prompt: "0x00")
                 .disabled(!draft.options.oob)
             FlagField("Start changing at", text: $draft.options.tamperStart, prompt: "0")
             FlagField("Stop changing after", text: $draft.options.tamperCutoff, prompt: "n2")
             VStack(alignment: .leading, spacing: Space.xs) {
-                Text("More tpws flags")
+                Text("More tpws flags").accessibilityHidden(true)
                 TextField("More tpws flags", text: $extraText,
                           prompt: Text(verbatim: "--hostlist-domains=example.com"), axis: .vertical)
+                    .accessibilityLabel("More tpws flags")
                     .font(.callout.monospaced())
                     .lineLimit(1...4)
                     .textInputAutocapitalization(.never)
@@ -147,6 +151,7 @@ struct StrategyEditor: View {
             if issues.isEmpty {
                 Label("tpws accepts these flags.", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
+                    .accessibilityRemoveTraits(.isSelected)
             } else {
                 ForEach(issues) { issue in
                     Label(issue.message, systemImage: "xmark.octagon.fill")

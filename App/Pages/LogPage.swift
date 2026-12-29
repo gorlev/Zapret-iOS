@@ -7,6 +7,8 @@ struct LogPage: View {
     @State private var errorsOnly = false
     @State private var source: Source = .tpws
     @State private var showingReport = false
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
 
     enum Source: Hashable { case tpws, tunnel }
 
@@ -32,12 +34,15 @@ struct LogPage: View {
                                 .font(.caption.monospaced())
                                 .foregroundStyle(color(line.kind))
                                 .textSelection(.enabled)
+                                // Errors are red: say it too.
+                                .accessibilityLabel(line.kind == .error ? String(localized: "Error: \(line.text)") : line.text)
                                 .listRowInsets(EdgeInsets(top: 2, leading: Space.lg, bottom: 2, trailing: Space.lg))
                                 .id(line.id)
                         }
                         .listStyle(.plain)
                         .onChange(of: model.logLines.count) {
-                            if let last = lines.last { proxy.scrollTo(last.id, anchor: .bottom) }
+                            // Do not pull the list away from the line VoiceOver is reading.
+                            if !isVoiceOverOn, let last = lines.last { proxy.scrollTo(last.id, anchor: .bottom) }
                         }
                     }
                 }
@@ -57,7 +62,7 @@ struct LogPage: View {
                     Text("tpws").tag(Source.tpws)
                     Text("Tunnel").tag(Source.tunnel)
                 }
-                .pickerStyle(.segmented)
+                .segmentedOrMenu(textSize)
                 .fixedSize()
             }
             ToolbarItem(placement: .topBarTrailing) {

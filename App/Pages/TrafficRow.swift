@@ -9,7 +9,7 @@ struct TrafficRow: View {
     @State private var traffic: Traffic?
 
     var body: some View {
-        HStack(spacing: Space.md) {
+        AdaptiveRow(spacing: Space.md) {
             StatTile(title: "Downloaded", symbol: "arrow.down", value: text(traffic?.downloaded))
             StatTile(title: "Uploaded", symbol: "arrow.up", value: text(traffic?.uploaded))
         }

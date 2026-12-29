@@ -27,6 +27,7 @@ struct NetworksSection: View {
                     }
                 }
             }
+            .menuOrPage()
         } header: {
             Text("Networks")
         } footer: {
@@ -38,7 +39,7 @@ struct NetworksSection: View {
                     .foregroundStyle(prefs.keepOn ? .primary : .secondary)
             }
             .onDelete { networks.wifiOff.remove(atOffsets: $0) }
-            HStack(spacing: Space.sm) {
+            AdaptiveRow {
                 TextField("Wi-Fi name", text: $newName)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()

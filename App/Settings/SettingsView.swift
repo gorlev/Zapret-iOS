@@ -63,11 +63,12 @@ private struct AppearanceSection: View {
             AccentPreview()
                 .listRowInsets(EdgeInsets(top: Space.md, leading: Space.lg, bottom: Space.md, trailing: Space.lg))
             VStack(alignment: .leading, spacing: Space.md) {
-                HStack {
+                AdaptiveRow(columnSpacing: Space.xs) {
                     Text("Accent color")
-                    Spacer()
+                    RowSpacer()
                     Text(store.theme.name).foregroundStyle(.secondary)
                 }
+                .accessibilityElement(children: .combine)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 36), spacing: Space.md)], spacing: Space.md) {
                     ForEach(Theme.all) { theme in
                         AccentSwatch(theme: theme, selected: store.themeID == theme.id) { store.themeID = theme.id }
@@ -115,6 +116,8 @@ private struct AccentPreview: View {
         }
         .padding(Space.lg)
         .background(Color(uiColor: .systemGroupedBackground), in: shape)
+        // A drawing: at the largest sizes it would no longer look like the page.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Preview of the accent color")
     }
@@ -135,14 +138,15 @@ private struct AccentSwatch: View {
                     if selected {
                         Image(systemName: "checkmark")
                             .font(.caption.weight(.bold))
+                            .dynamicTypeSize(.large)
                             .foregroundStyle(theme.onAccent)
                     }
                 }
                 .overlay(Circle().strokeBorder(.primary.opacity(0.15), lineWidth: 1))
-                .contentShape(Circle())
+                .touchArea(horizontal: 6, vertical: 6)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(theme.name)
+        .accessibilityLabel(Text(theme.name))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
@@ -189,7 +193,7 @@ private struct AdvancedSection: View {
                 if let address {
                     let text = "\(address.ip):\(TunnelConfig.socksPort)"
                     LabeledContent("SOCKS5 address") {
-                        HStack(spacing: Space.sm) {
+                        AdaptiveRow {
                             Text(text).monospacedDigit().textSelection(.enabled)
                             Button("Copy", systemImage: "doc.on.doc") { UIPasteboard.general.string = text }
                                 .labelStyle(.iconOnly)

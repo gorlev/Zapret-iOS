@@ -13,6 +13,7 @@ struct SitesPage: View {
     @State private var addingSubscription = false
     @State private var importing = false
     @FocusState private var fieldFocused: Bool
+    @Environment(\.dynamicTypeSize) private var textSize
 
     enum Which: Hashable { case unblock, never }
 
@@ -62,6 +63,7 @@ struct SitesPage: View {
             let added = model.importSites(from: urls, excluded: excluded)
             note = String(localized: "Added \(added) sites.")
         }
+        .onChange(of: note) { if let note { Announce.now(note) } }
         .onChange(of: list) { selection = []; editMode = .inactive; note = nil }
         // tpws appends to the automatic list while the bypass runs: look at the
         // file every two seconds while the page is open.
@@ -77,10 +79,11 @@ struct SitesPage: View {
 
     private var addSection: some View {
         Section {
-            HStack(spacing: Space.sm) {
+            AdaptiveRow {
                 TextField(excluded ? "Add a site or IP range never to touch" : "Add sites or IP addresses",
                           text: $draft,
                           prompt: Text(excluded ? "mybank.com" : "youtube.com 203.0.113.0/24"))
+                    .accessibilityLabel(excluded ? "Add a site or IP range never to touch" : "Add sites or IP addresses")
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -102,9 +105,10 @@ struct SitesPage: View {
                 if !excluded && model.scope == .allSites {
                     Button("Use My List") { model.scope = .listOnly }
                         .font(.footnote.weight(.semibold))
+                        .multilineTextAlignment(.leading)
                         .buttonStyle(.borderless)
                 }
-                HStack(spacing: Space.sm) {
+                AdaptiveRow(columnSpacing: Space.xs) {
                     Text("\(siteEntries.count) sites")
                     if !addressEntries.isEmpty { Text("\(addressEntries.count) IP addresses") }
                 }
@@ -128,6 +132,7 @@ struct SitesPage: View {
                         .tint(Palette.accent)
                     }
                     .contextMenu { subscriptionMenu(subscription) }
+                    .accessibilityAction(named: Text("Copy Address")) { UIPasteboard.general.string = subscription.url }
             }
         } header: {
             Text("Subscriptions")
@@ -173,13 +178,16 @@ struct SitesPage: View {
                                 }
                                 .tint(Palette.accent)
                             }
+                            .accessibilityAction(named: Text("Move to Never Touch")) {
+                                model.moveAutoSites([site], excluded: true)
+                            }
                     }
                 }
             }
         } header: {
-            HStack(spacing: Space.sm) {
+            AdaptiveRow {
                 Text("Added Automatically")
-                Spacer()
+                RowSpacer()
                 if !model.lists.autoSites.isEmpty {
                     Text("\(model.lists.autoSites.count) sites").monospacedDigit()
                     Button("Clear All") { model.clearAutoSites() }
@@ -213,6 +221,7 @@ struct SitesPage: View {
                     }
                     .tint(.indigo)
                 }
+                .accessibilityAction(named: Text("Copy")) { UIPasteboard.general.string = entry.domain }
                 .contextMenu {
                     Button(entry.isEnabled ? "Turn Off" : "Turn On",
                            systemImage: entry.isEnabled ? "pause.circle" : "checkmark.circle") { model.toggleSite(entry) }
@@ -247,7 +256,7 @@ struct SitesPage: View {
                 Text("Sites to Unblock").tag(Which.unblock)
                 Text("Never Touch").tag(Which.never)
             }
-            .pickerStyle(.segmented)
+            .segmentedOrMenu(textSize)
             .fixedSize()
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -278,7 +287,7 @@ struct SitesPage: View {
         if let undo = model.lists.undo {
             HStack(spacing: Space.md) {
                 Text(undo.title)
-                    .lineLimit(1)
+                    .usualLineLimit(1)
                 Spacer(minLength: Space.sm)
                 Button("Undo") {
                     model.lists.undo = nil
@@ -293,7 +302,8 @@ struct SitesPage: View {
             .padding(.bottom, Space.sm)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .task(id: undo.id) {
-                try? await Task.sleep(for: .seconds(8))
+                Announce.now(undo.title)
+                try? await Task.sleep(for: Announce.undoTime)
                 if model.lists.undo?.id == undo.id { model.lists.undo = nil }
             }
         }

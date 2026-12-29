@@ -24,11 +24,9 @@ struct StrategiesPage: View {
                         }
                         .contextMenu {
                             Button("Use", systemImage: "checkmark.circle") { model.choose(selection) }
-                            Button("Copy Flags", systemImage: "doc.on.doc") { model.copyFlags(preset.commandLine) }
-                            Button("Duplicate and Edit", systemImage: "plus.square.on.square") {
-                                draft = .new(from: preset.options, name: String(localized: "\(preset.name) Copy"))
-                            }
+                            actions(preset)
                         }
+                        .accessibilityActions { actions(preset) }
                     }
                 }
                 section("Yours", caption: "Strategies you made from tpws options.") {
@@ -40,13 +38,13 @@ struct StrategiesPage: View {
                         }
                         .contextMenu {
                             Button("Use", systemImage: "checkmark.circle") { model.choose(strategy.selection) }
-                            Button("Edit", systemImage: "pencil") { draft = .edit(strategy) }
-                            Button("Copy Flags", systemImage: "doc.on.doc") { model.copyFlags(strategy.commandLine) }
-                            Button("Duplicate", systemImage: "plus.square.on.square") {
-                                draft = .new(from: strategy.options, name: String(localized: "\(strategy.name) Copy"))
-                            }
+                            actions(strategy)
                             Divider()
                             Button("Delete", systemImage: "trash", role: .destructive) { delete(strategy) }
+                        }
+                        .accessibilityActions {
+                            actions(strategy)
+                            Button("Delete") { delete(strategy) }
                         }
                     }
                     NewStrategyCard { draft = .new() }
@@ -78,8 +76,23 @@ struct StrategiesPage: View {
         .task(id: deleted) {
             // The toast goes away by itself; shake to undo still works after.
             guard deleted != nil else { return }
-            try? await Task.sleep(for: .seconds(8))
+            try? await Task.sleep(for: Announce.undoTime)
             if !Task.isCancelled { deleted = nil }
+        }
+    }
+
+    @ViewBuilder private func actions(_ preset: Preset) -> some View {
+        Button("Copy Flags", systemImage: "doc.on.doc") { model.copyFlags(preset.commandLine) }
+        Button("Duplicate and Edit", systemImage: "plus.square.on.square") {
+            draft = .new(from: preset.options, name: String(localized: "\(preset.name) Copy"))
+        }
+    }
+
+    @ViewBuilder private func actions(_ strategy: CustomStrategy) -> some View {
+        Button("Edit", systemImage: "pencil") { draft = .edit(strategy) }
+        Button("Copy Flags", systemImage: "doc.on.doc") { model.copyFlags(strategy.commandLine) }
+        Button("Duplicate", systemImage: "plus.square.on.square") {
+            draft = .new(from: strategy.options, name: String(localized: "\(strategy.name) Copy"))
         }
     }
 
@@ -87,7 +100,7 @@ struct StrategiesPage: View {
                                         @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Space.md) {
             VStack(alignment: .leading, spacing: Space.xs) {
-                Text(title).font(.title3.weight(.semibold))
+                Text(title).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 Text(caption).font(.callout).foregroundStyle(.secondary)
             }
             LazyVGrid(columns: columns, spacing: Space.lg) {
@@ -100,6 +113,7 @@ struct StrategiesPage: View {
     private func delete(_ strategy: CustomStrategy) {
         guard let removed = model.delete(strategy) else { return }
         deleted = removed
+        Announce.now(String(localized: "Deleted “\(strategy.name)”"))
         undoManager?.registerUndo(withTarget: model) { model in
             MainActor.assumeIsolated { model.restore(removed) }
         }
@@ -116,13 +130,15 @@ struct StrategiesPage: View {
 /// The way in for most people: let Zapret test the strategies.
 private struct FinderCard: View {
     let open: () -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         Button(action: open) {
-            HStack(spacing: Space.lg) {
+            AdaptiveRow(spacing: Space.lg) {
                 Image(systemName: "wand.and.sparkles")
                     .font(.title2.weight(.medium))
-                    .frame(width: 40)
+                    .symbolColumn(40)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Space.xs) {
                     Text("Find a Strategy").font(.headline)
                     Text("Tests them on the sites you want to open and ranks what works on your network.")
@@ -130,8 +146,11 @@ private struct FinderCard: View {
                         .opacity(0.85)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).opacity(0.7)
+                if !textSize.isAccessibilitySize {
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).opacity(0.7)
+                        .accessibilityHidden(true)
+                }
             }
             .multilineTextAlignment(.leading)
             .foregroundStyle(Palette.onAccent)
@@ -140,8 +159,6 @@ private struct FinderCard: View {
             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -152,6 +169,7 @@ private struct StrategyCard: View {
     let commandLine: String
     let inUse: Bool
     let select: () -> Void
+    @ScaledMetric(relativeTo: .title3) private var tile: CGFloat = 48
 
     var body: some View {
         Button(action: select) {
@@ -160,7 +178,7 @@ private struct StrategyCard: View {
                     Image(systemName: symbol)
                         .font(.title3.weight(.medium))
                         .foregroundStyle(inUse ? AnyShapeStyle(Palette.onAccent) : AnyShapeStyle(Palette.accentText))
-                        .frame(width: 48, height: 48)
+                        .frame(width: tile, height: tile)
                         .background(inUse ? AnyShapeStyle(Palette.accent) : AnyShapeStyle(Palette.accent.opacity(0.12)),
                                     in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     Spacer()
@@ -180,7 +198,7 @@ private struct StrategyCard: View {
                 Text(commandLine.isEmpty ? String(localized: "no flags") : commandLine)
                     .font(.caption.monospaced())
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .usualLineLimit(2)
                     .padding(.horizontal, Space.sm)
                     .padding(.vertical, Space.xs + 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -196,6 +214,13 @@ private struct StrategyCard: View {
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: inUse)
+        .accessibilityLabel { _ in
+            Text(name)
+            if inUse { Text("In use") }
+            Text(blurb)
+        }
+        // On request: spoken flags are long and hard to follow.
+        .accessibilityCustomContent(Text("Flags"), commandLine.isEmpty ? Text("no flags") : Text(verbatim: commandLine))
         .accessibilityAddTraits(inUse ? .isSelected : [])
     }
 }
@@ -210,11 +235,14 @@ private struct NewStrategyCard: View {
                 Image(systemName: "plus")
                     .font(.title2.weight(.medium))
                     .foregroundStyle(Palette.accentText)
+                    .accessibilityHidden(true)
                 Text("New Strategy").font(.headline).foregroundStyle(.primary)
                 Text("Pick tpws options in a form")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
+            .multilineTextAlignment(.center)
+            .padding(Space.lg)
             .frame(maxWidth: .infinity, minHeight: 160)
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(.separator, style: StrokeStyle(lineWidth: 2, dash: [8, 4])))
@@ -231,10 +259,10 @@ private struct UndoToast: View {
 
     var body: some View {
         HStack(spacing: Space.md) {
-            Image(systemName: "trash").foregroundStyle(.secondary)
+            Image(systemName: "trash").foregroundStyle(.secondary).accessibilityHidden(true)
             Text("Deleted “\(name)”")
                 .font(.callout)
-                .lineLimit(1)
+                .usualLineLimit(1)
             Spacer(minLength: Space.sm)
             Button("Undo", action: undo)
                 .font(.callout.weight(.semibold))

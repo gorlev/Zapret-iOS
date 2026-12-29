@@ -45,6 +45,9 @@ struct FinderSheet: View {
             }
         }
         .interactiveDismissDisabled(finder.isRunning)
+        .onChange(of: finder.phase) { _, phase in
+            if phase == .finished || phase == .stopped { Announce.now(summary) }
+        }
         .onDisappear { finder.stop() }
         .onAppear {
             if let initialSites, !initialSites.isEmpty { sitesText = initialSites }
@@ -70,12 +73,12 @@ struct FinderSheet: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: Space.xs) {
-                HStack(spacing: Space.md) {
+                AdaptiveRow(spacing: Space.md) {
                     Picker("Scan", selection: $depth) {
                         Text("Quick").tag(ScanDepth.quick)
                         Text("Thorough").tag(ScanDepth.thorough)
                     }
-                    .pickerStyle(.segmented)
+                    .segmentedOrMenu()
                     .labelsHidden()
                     if depth == .thorough {
                         Menu {
@@ -92,6 +95,7 @@ struct FinderSheet: View {
                             .foregroundStyle(Palette.accentText)
                         }
                         .accessibilityLabel("Repeat each try")
+                        .accessibilityValue(repeats == 1 ? String(localized: "Once") : String(localized: "3 times"))
                         .fixedSize()
                     }
                 }
@@ -104,6 +108,7 @@ struct FinderSheet: View {
             VStack(alignment: .leading, spacing: Space.sm) {
                 TextField("Blocked sites", text: $sitesText, prompt: Text(verbatim: "discord.com youtube.com"))
                     .textFieldStyle(.roundedBorder)
+                    .accessibilityLabel("Blocked sites")
                     .submitLabel(.go)
                     .onSubmit(start)
                     .keyboardType(.URL)
@@ -153,25 +158,27 @@ struct FinderSheet: View {
     private var statusCard: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             if finder.direct.count == 1, let direct = finder.direct.first {
-                HStack(spacing: Space.sm) {
+                AdaptiveRow(columnSpacing: Space.xs) {
                     Text("Without Zapret")
-                    Spacer()
+                    RowSpacer()
                     OutcomeLabel(outcome: direct.outcome)
                 }
                 .font(.callout)
+                .accessibilityElement(children: .combine)
             } else if !finder.direct.isEmpty {
                 VStack(alignment: .leading, spacing: Space.xs) {
                     Text("Without Zapret").font(.callout)
                     ForEach(finder.direct) { direct in
-                        HStack(spacing: Space.sm) {
+                        AdaptiveRow(columnSpacing: Space.xs) {
                             Text(verbatim: direct.site)
                                 .foregroundStyle(.secondary)
-                                .lineLimit(1)
+                                .usualLineLimit(1)
                                 .truncationMode(.middle)
-                            Spacer()
-                            OutcomeLabel(outcome: direct.outcome).lineLimit(1)
+                            RowSpacer()
+                            OutcomeLabel(outcome: direct.outcome).usualLineLimit(1)
                         }
                         .font(.caption)
+                        .accessibilityElement(children: .combine)
                     }
                 }
             }
@@ -204,15 +211,19 @@ struct FinderSheet: View {
                 } else if finder.phase == .finished {
                     Image(systemName: finder.workingCount > 0 ? "checkmark.circle.fill" : "xmark.circle.fill")
                         .foregroundStyle(finder.workingCount > 0 ? Color.green : Color.red)
+                        .accessibilityHidden(true)
                 }
                 Text(summary)
                     .font(.callout.weight(.medium))
                     .monospacedDigit()
+                    .accessibilityAddTraits(finder.phase == .trying ? .updatesFrequently : [])
                 Spacer(minLength: 0)
             }
             if finder.phase == .trying {
                 ProgressView(value: Double(finder.finishedCount), total: Double(max(finder.trials.count, 1)))
                     .tint(Palette.accent)
+                    // The line above says the same in words.
+                    .accessibilityHidden(true)
             }
         }
     }
@@ -269,10 +280,12 @@ struct FinderSheet: View {
             Text(String(localized: "In use"))
                 .font(.callout.weight(.semibold))
                 .foregroundStyle(Palette.accentText)
+                .accessibilityAddTraits(.isSelected)
         } else {
             Button("Use") {
                 model.adoptFoundStrategy(name: trial.name, arguments: trial.arguments)
                 adopted.insert(trial.id)
+                Announce.now(String(localized: "In use"))
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
@@ -296,19 +309,25 @@ private struct TrialRow<Action: View>: View {
     let trial: Trial
     let multipleSites: Bool
     @ViewBuilder let action: () -> Action
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        HStack(alignment: .center, spacing: Space.md) {
-            icon.frame(width: 24)
+        AdaptiveRow(spacing: Space.md) {
+            icon.symbolColumn().accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(trial.name)
                     .font(.callout)
                     .foregroundStyle(trial.status == .waiting ? .secondary : .primary)
+                    .accessibilityLabel { _ in
+                        Text(trial.name)
+                        spokenStatus
+                    }
                     .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: trial.arguments.joined(separator: " "))
                     .font(.caption.monospaced())
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityHidden(true)
                 if !trial.versions.isEmpty { TLSMarks(versions: trial.versions) }
                 if trial.worksOnlyWithTLS13 {
                     Text("Works in browsers; some older apps may not get through.")
@@ -320,14 +339,16 @@ private struct TrialRow<Action: View>: View {
                     Text(trial.isPartial ? String(localized: "Opened \(trial.openCount) of \(trial.sites.count)") : reason)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(2)
+                        .usualLineLimit(2)
                 }
             }
-            Spacer(minLength: Space.sm)
+            RowSpacer(minLength: Space.sm)
             trailing
         }
         .frame(minHeight: 36)
         .accessibilityElement(children: .combine)
+        // On request: spoken flags are long and hard to follow.
+        .accessibilityCustomContent(Text("Flags"), Text(verbatim: trial.arguments.joined(separator: " ")))
     }
 
     @ViewBuilder private var trailing: some View {
@@ -336,7 +357,7 @@ private struct TrialRow<Action: View>: View {
         case .testing:
             Text("Testing…").font(.callout).foregroundStyle(.secondary)
         case .works(let ms):
-            VStack(alignment: .trailing, spacing: Space.xs) {
+            VStack(alignment: textSize.isAccessibilitySize ? .leading : .trailing, spacing: Space.xs) {
                 action()
                 Text("\(ms) ms").font(.caption).foregroundStyle(.secondary).monospacedDigit()
             }
@@ -352,6 +373,16 @@ private struct TrialRow<Action: View>: View {
         case .fails: Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
         }
     }
+
+    /// What the icon shows, for VoiceOver.
+    private var spokenStatus: Text? {
+        switch trial.status {
+        case .waiting: Text("Waiting")
+        case .testing: nil
+        case .works: Text("works")
+        case .fails: Text("fails")
+        }
+    }
 }
 
 /// "TLS 1.3 ✓  TLS 1.2 ✗": which TLS versions a scan try worked with.
@@ -359,13 +390,15 @@ private struct TLSMarks: View {
     let versions: [VersionResult]
 
     var body: some View {
-        HStack(spacing: Space.md) {
+        AdaptiveRow(spacing: Space.md, columnSpacing: Space.xs) {
             ForEach(versions, id: \.version) { result in
                 HStack(spacing: Space.xs) {
                     Text(verbatim: result.version.name)
                     Image(systemName: result.opens ? "checkmark" : "xmark")
                         .foregroundStyle(result.opens ? .green : .red)
                         .accessibilityLabel(result.opens ? Text("works") : Text("fails"))
+                        // A checkmark symbol says "selected" by itself.
+                        .accessibilityRemoveTraits(.isSelected)
                 }
             }
         }
@@ -384,7 +417,8 @@ struct BlockVerdictLine: View {
         HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
             Image(systemName: kind.symbol)
                 .foregroundStyle(color)
-                .frame(width: 20)
+                .symbolColumn(20)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text(kind.message)
                     .fixedSize(horizontal: false, vertical: true)
@@ -392,7 +426,7 @@ struct BlockVerdictLine: View {
                     Text(verbatim: sites.joined(separator: ", "))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(2)
+                        .usualLineLimit(2)
                 }
             }
             Spacer(minLength: 0)
@@ -420,6 +454,7 @@ private struct OutcomeLabel: View {
             Label("Opens · \(status) · \(ms) ms", systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green)
                 .monospacedDigit()
+                .accessibilityRemoveTraits(.isSelected)
         case .failed(let reason):
             Label(reason, systemImage: "xmark.circle.fill")
                 .foregroundStyle(.red)

@@ -31,6 +31,7 @@ struct OverviewPage: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(model.isOn ? String(localized: "Turn Off") : String(localized: "Turn On"),
                        systemImage: model.isOn ? "stop.fill" : "play.fill") { model.toggle() }
+                    .accessibilityLabel(model.isOn ? String(localized: "Turn bypass off") : String(localized: "Turn bypass on"))
             }
         }
     }
@@ -51,14 +52,15 @@ private struct Hero: View {
                 Text(subline)
                     .font(.callout)
                     .foregroundStyle(failed ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
-                    .multilineTextAlignment(.center)
-                    .lineLimit(4)
+                    .usualLineLimit(4)
                 if let strategy = model.mobileStrategyInUse {
                     Label("On mobile data: \(strategy.name)", systemImage: "antenna.radiowaves.left.and.right")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
+            .multilineTextAlignment(.center)
+            .accessibilityElement(children: .combine)
         }
         .frame(maxWidth: .infinity)
     }
@@ -127,8 +129,19 @@ struct PowerButton: View {
         .buttonStyle(PressScale())
         .sensoryFeedback(.impact(weight: .medium), trigger: isOn)
         .animation(reduceMotion ? nil : .spring(duration: 0.35), value: state)
-        .accessibilityLabel(isOn ? String(localized: "Turn bypass off") : String(localized: "Turn bypass on"))
-        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityLabel("Bypass")
+        .accessibilityValue(spokenState)
+        .accessibilityHint(isOn ? String(localized: "Turns the bypass off") : String(localized: "Turns the bypass on"))
+        .accessibilityAddTraits(.isToggle)
+    }
+
+    private var spokenState: String {
+        switch state {
+        case .running: String(localized: "On")
+        case .starting: String(localized: "Starting…")
+        case .stopping: String(localized: "Stopping…")
+        case .stopped, .failed: String(localized: "Off")
+        }
     }
 
     private var isOn: Bool { state == .running || state == .starting }
@@ -171,7 +184,7 @@ private struct StatsRow: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HStack(spacing: Space.md) {
+        AdaptiveRow(spacing: Space.md) {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 StatTile(title: "Running for", symbol: "clock",
                          value: model.startedAt.map { Uptime.format(context.date.timeIntervalSince($0)) } ?? "—")
@@ -190,20 +203,25 @@ struct StatTile: View {
     let title: LocalizedStringKey
     let symbol: String
     let value: String
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ScaledMetric(relativeTo: .caption) private var symbolHeight: CGFloat = 16
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            // The symbol has its own line, so a long title gets the tile's whole width.
-            Image(systemName: symbol)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                // Symbols differ in height; the titles beside each other stay on one line.
-                .frame(height: 16)
-                .accessibilityHidden(true)
+            // Large text needs the room more than the symbol does.
+            if !textSize.isAccessibilitySize {
+                // The symbol has its own line, so a long title gets the tile's whole width.
+                Image(systemName: symbol)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    // Symbols differ in height; the titles beside each other stay on one line.
+                    .frame(height: symbolHeight)
+                    .accessibilityHidden(true)
+            }
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .lineLimit(2)
+                .usualLineLimit(2)
                 .minimumScaleFactor(0.8)
             Text(value)
                 .font(.title2.weight(.semibold))
@@ -215,7 +233,10 @@ struct StatTile: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(Space.md)
         .card()
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(value == "—" ? String(localized: "No data") : value)
+        .accessibilityAddTraits(.updatesFrequently)
     }
 }
 
@@ -235,12 +256,14 @@ private struct SetupCard: View {
                     StrategyPicker(selection: $model.selection, custom: model.customStrategies)
                 } label: {
                     HStack(spacing: Space.xs) {
-                        Text(model.activeStrategy.name).lineLimit(1)
+                        Text(model.activeStrategy.name).usualLineLimit(1).multilineTextAlignment(.leading)
                         Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
                     }
                     .font(.callout.weight(.medium))
                     .foregroundStyle(Palette.accentText)
                 }
+                .accessibilityLabel("Strategy")
+                .accessibilityValue(model.activeStrategy.name)
             }
             Divider().padding(.leading, 52)
             CardRow(title: "Sites", symbol: "globe",
@@ -252,7 +275,7 @@ private struct SetupCard: View {
                     Text("All sites").tag(Scope.allSites)
                     Text("My list").tag(Scope.listOnly)
                 }
-                .pickerStyle(.segmented)
+                .segmentedOrMenu()
                 .labelsHidden()
                 .fixedSize()
             }
@@ -277,6 +300,8 @@ private struct CardRow<Control: View>: View {
     let caption: String
     @ViewBuilder var control: Control
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     var body: some View {
         // On a phone the caption gets the full width under the title and control.
         VStack(alignment: .leading, spacing: 2) {
@@ -284,16 +309,27 @@ private struct CardRow<Control: View>: View {
                 Image(systemName: symbol)
                     .font(.body.weight(.medium))
                     .foregroundStyle(Palette.accentText)
-                    .frame(width: 24)
+                    .symbolColumn()
+                    .accessibilityHidden(true)
                 Text(title).font(.body.weight(.medium))
-                Spacer(minLength: Space.sm)
-                control
+                    // The title and what it means are read together, before the control.
+                    .accessibilityLabel { _ in
+                        Text(title)
+                        Text(caption)
+                    }
+                if !textSize.isAccessibilitySize {
+                    Spacer(minLength: Space.sm)
+                    control
+                }
             }
             Text(caption)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, 24 + Space.md)
+                .padding(.leading, textSize.isAccessibilitySize ? 0 : 24 + Space.md)
+                .accessibilityHidden(true)
+            // Large text leaves no room beside the title.
+            if textSize.isAccessibilitySize { control.padding(.top, Space.sm) }
         }
         .padding(.horizontal, Space.lg)
         .padding(.vertical, Space.md)
@@ -313,9 +349,11 @@ private struct CheckCard: View {
         VStack(alignment: .leading, spacing: Space.md) {
             Label("Check a site", systemImage: "checkmark.seal")
                 .font(.headline)
-            HStack(spacing: Space.sm) {
+                .accessibilityAddTraits(.isHeader)
+            AdaptiveRow {
                 TextField("https://example.com", text: $address)
                     .textFieldStyle(.roundedBorder)
+                    .accessibilityLabel("Address")
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -332,6 +370,7 @@ private struct CheckCard: View {
                 Label(result.text, systemImage: result.symbol)
                     .font(.callout)
                     .foregroundStyle(result.color)
+                    .accessibilityRemoveTraits(.isSelected)
                 if result.verdict == .blocked {
                     Button("Find a Strategy", systemImage: "wand.and.sparkles") { showFinder = true }
                         .buttonStyle(.bordered)
@@ -361,6 +400,7 @@ private struct CheckCard: View {
             RecentResults.remember(answer, address: address, throughBypass: throughBypass)
             if result?.verdict != .blocked { WatchStore.shared.siteOpened(address, model: model) }
             checking = false
+            if let result { Announce.now(result.text) }
         }
     }
 }
@@ -434,13 +474,18 @@ private struct RecentSitesCard: View {
         VStack(alignment: .leading, spacing: Space.md) {
             Label("Recent sites", systemImage: "clock.arrow.circlepath")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             ForEach(model.hostsSeen.prefix(8), id: \.self) { host in
                 HStack {
                     Text(host).font(.callout)
                     Spacer()
                     if !model.includeSites.contains(where: { $0.domain == host }) {
-                        Button("Add to My list", systemImage: "plus.circle") { model.addSites(host, excluded: false) }
-                            .labelStyle(.iconOnly)
+                        Button { model.addSites(host, excluded: false) } label: {
+                            Label("Add to My list", systemImage: "plus.circle")
+                                .labelStyle(.iconOnly)
+                                .touchArea(vertical: 6)
+                        }
+                        .accessibilityLabel("Add \(host) to My list")
                     }
                 }
             }

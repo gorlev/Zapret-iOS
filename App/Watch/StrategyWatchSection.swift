@@ -17,8 +17,9 @@ struct StrategyWatchSection: View {
             if store.settings.isEnabled {
                 if store.isDenied { permissionRow }
                 VStack(alignment: .leading, spacing: Space.xs) {
-                    Text("Sites to watch")
+                    Text("Sites to watch").accessibilityHidden(true)
                     TextField("Sites to watch", text: $sites, prompt: Text("The sites you check"))
+                        .accessibilityLabel("Sites to watch")
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
