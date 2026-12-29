@@ -30,7 +30,7 @@ Before you open a pull request:
 | Check | Command | Expect |
 |---|---|---|
 | Simulator build | see [Development](README.md#development) | No warnings |
-| Find a Strategy logic | `tools/check-finder.sh` | All pass |
+| Logic checks | `tools/check.sh` | All pass |
 | Screenshots (UI changes) | Run in the simulator; light and dark | Looked at |
 | Translations (text changes) | `tools/l10n-extract.sh`, then `python3 tools/l10n.py check` | `PASS` |
 | Device (tunnel changes) | `tools/build-ipa.sh --install`, then turn the bypass on | Sites open, the log shows `tpws` lines |

@@ -39,6 +39,7 @@ enum BypassControl {
         guard let manager = await loadManager(), FileManager.default.fileExists(atPath: AppGroup.configURL.path) else {
             throw Failure.needsSetup
         }
+        forgetScan()
         if isOn(manager) { return }
         do {
             // The settings may have changed since the last start.
@@ -62,8 +63,15 @@ enum BypassControl {
     static func stop(_ known: NETunnelProviderManager? = nil) async {
         let found = await loadManager()
         guard let manager = known ?? found else { return }
+        forgetScan()
         await disarmOnDemand(manager)
         manager.connection.stopVPNTunnel()
+    }
+
+    /// "scanWasOn" lets the app put the switch back after a Find a Strategy scan
+    /// it was closed in. The person used the switch since then, so theirs counts.
+    private static func forgetScan() {
+        AppGroup.defaults.removeObject(forKey: "scanWasOn")
     }
 
     /// Turns the "Keep the bypass on" rule off, so iOS does not reconnect a tunnel

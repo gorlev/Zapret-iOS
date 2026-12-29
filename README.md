@@ -50,10 +50,10 @@ iOS does not let an app run command-line tools or change the system proxy. Zapre
 ## Features
 
 **Turn it on**
-- **One switch** on the Overview page, in **Control Center**, on a **Home Screen or Lock Screen widget**, or from **Siri, Shortcuts, and the Action button**.
+- **One switch** on the Overview page, in **Control Center**, on a **Home Screen or Lock Screen widget**, or from **Siri, Shortcuts, and the Action button**. Shortcuts can also choose the strategy and ask whether the bypass is on.
 - **Every app** goes through the bypass, over IPv4 and IPv6, with no proxy settings.
 - **Encrypted DNS** (Cloudflare or Google, DNS over HTTPS) while the bypass is on, so DNS blocks do not apply either.
-- **Keep the bypass on:** iOS turns it back on by itself after a dropped connection or a network change.
+- **Keep the bypass on:** iOS turns it back on by itself after a dropped connection or a network change. Name the Wi-Fi networks where it should stay off, such as the one at work.
 - **Share with your network:** a computer, tablet, or TV on the same Wi-Fi can use the bypass through a SOCKS5 address, with a QR code to scan.
 
 **Choose a strategy**
@@ -62,6 +62,9 @@ iOS does not let an app run command-line tools or change the system proxy. Zapre
 - **Find a Strategy** opens one or more blocked sites with every strategy and ranks what works, fastest first.
   - The *Thorough* scan runs the same `tpws` matrix as zapret's `blockcheck.sh`, testing TLS 1.3 and TLS 1.2 separately and repeating each try if you ask.
   - Before testing, it says what kind of block it found: a DNS block, an IP block, or a filter on the site name.
+  - The screen stays on during a scan. If you leave the app, the scan ends and your own strategy comes back.
+- **Another strategy on mobile data**, for a mobile provider that filters differently from your home network.
+- **Know when it stops working:** if you turn it on, Zapret opens one or two of your sites in the background and sends a notification when your strategy no longer opens them. One tap leads to *Find a Strategy*.
 
 **Pick the sites**
 - **All sites or My list.** *Never Touch* keeps banks, or sites a strategy breaks, out of the bypass.
@@ -70,9 +73,13 @@ iOS does not let an app run command-line tools or change the system proxy. Zapre
 - **Add blocked sites automatically:** `tpws` adds a site to its own list after a few failed connections. You can review the list, move entries, or clear it.
 
 **See what happens**
-- **Check a site** opens an address through the bypass and shows whether it loads.
+- **Check a site** opens an address through the bypass and shows whether it loads, answers with an error of its own, or is blocked.
 - **Live log** of `tpws` output and of the tunnel itself, filterable by site or errors, with the exact command to copy.
-- **Statistics:** how long the bypass has been running, connections, and sites seen.
+- **Statistics:** how long the bypass has been running, connections, sites seen, and how much was downloaded and uploaded.
+
+**Keep your setup**
+- **Backup:** export settings, strategies, sites, and subscriptions to one file and import it on another device. The same file works in ZapretMac.
+- **Update notice:** a line on the Overview page says when a new release is out. You can turn it off.
 
 **A real iOS app**
 - SwiftUI on iOS 26: tabs on iPhone, a sidebar on iPad, Liquid Glass, haptics, and swipe actions.
@@ -183,7 +190,12 @@ To touch only some sites, switch *Sites* to **My list** and add them on the Site
 
 - **Everything stays on your iPhone.** Settings and lists live in the app's App Group container. Nothing is sent anywhere, and there are no analytics.
 - **It is a local VPN.** iOS shows it as a VPN because that is the only way to see every app's traffic, but there is no VPN server: traffic leaves through your own network, as without ZapretiOS.
-- **Network requests the app makes itself:** subscription and suggested-list downloads you add; *Check a site* and *Find a Strategy* opening the sites you type; encrypted DNS lookups to the provider you pick (Cloudflare or Google) while the bypass is on; and, for block diagnosis, a DNS-over-HTTPS lookup of those sites.
+- **Network requests the app makes itself:**
+  - subscription and suggested-list downloads you add;
+  - *Check a site* and *Find a Strategy* opening the sites you type, with a DNS-over-HTTPS lookup of them for block diagnosis;
+  - encrypted DNS lookups to the provider you pick (Cloudflare or Google) while the bypass is on;
+  - at most once a day, a request to GitHub for the latest release number, with nothing about you or your iPhone in it (**Settings → Updates** turns it off);
+  - only if you turn on *Tell me when my strategy stops working*: opening at most two of your sites about every 30 minutes and after a network change, and `iana.org` when one of them fails.
 - **Built from source.** `tpws` and `hev-socks5-tunnel` are compiled from the vendored sources during the build; the repository contains no prebuilt binaries.
 
 ## Limitations
@@ -193,7 +205,8 @@ To touch only some sites, switch *Sites* to **My list** and add them on the Site
 - **Memory.** iOS limits a VPN extension to about 50 MB. `tpws` keeps every list entry in memory, so the app warns when your subscriptions hold more than about 250,000 entries.
 - **Strategies depend on your network.** What works on one provider may not work on another, which is what *Find a Strategy* is for.
 - **IP blocks** cannot be bypassed by `tpws`. *Find a Strategy* tells you when that is the problem.
-- **Shortcuts and Control Center** start the bypass with the settings from its last start in the app.
+- **Shortcuts and Control Center** need the bypass to have been turned on once in the app.
+- **Mobile data strategy:** iOS lets the bypass change strategy by itself only with *Keep the bypass on*. Without it, Zapret changes it the next time you open the app.
 - **The simulator** shows the interface, but the VPN only runs on a real iPhone or iPad.
 
 ## Development
@@ -208,19 +221,22 @@ Native/         the iOS glue for the C engines (headers, a wordexp shim)
 Localization/   translations, one JSON file per language
 Icon/           the app icon (Icon Composer) and accent color
 Vendor/         zapret's sources (tpws) and hev-socks5-tunnel
-tools/          build scripts, localization tools, Find a Strategy logic checks
+tools/          build scripts, localization tools, logic checks
 project.yml     the XcodeGen spec; the Xcode project is generated, never committed
 ```
 
 | Check | Command |
 |---|---|
-| Simulator build | `xcodegen generate && xcodebuild -project ZapretiOS.xcodeproj -scheme ZapretiOS -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO build` |
-| Find a Strategy logic | `tools/check-finder.sh` |
+| Simulator build | `xcodegen generate && xcodebuild -project ZapretiOS.xcodeproj -scheme ZapretiOS -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO build` |
+| All logic checks | `tools/check.sh` |
+| Find a Strategy logic only | `tools/check-finder.sh` |
 | Translations | `python3 tools/l10n.py check` |
 | Signed IPA for your iPhone | `tools/build-ipa.sh` |
 | Ad hoc IPA for a release (checked for personal paths) | `tools/build-sideload-ipa.sh` |
 
-Debug builds have sample states for screenshots: launch with `ZAPRET_DEMO=on` for a running bypass, or `ZAPRET_FINDER_SAMPLE=start|progress|verdict` for Find a Strategy.
+Debug builds have sample states for screenshots: launch with `ZAPRET_DEMO=on` for a running bypass, `ZAPRET_WATCH_SAMPLE=stopped` for the warning that a strategy stopped working, or `ZAPRET_FINDER_SAMPLE=start|progress|verdict` for Find a Strategy.
+
+Every push to `main` and every pull request runs the logic checks, the translation check, and a simulator build on GitHub Actions.
 
 ## Languages
 
