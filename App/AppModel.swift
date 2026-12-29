@@ -378,7 +378,8 @@ final class AppModel {
         trialArguments = arguments
         state = .starting
         // Handed over for this start only: the saved settings stay the person's own.
-        let config = TunnelConfig(strategy: arguments, scope: .allSites, dns: dns, hasHostlist: false, hasExcludes: false)
+        var config = TunnelConfig(strategy: arguments, scope: .allSites, dns: dns, hasHostlist: false, hasExcludes: false)
+        config.isTrial = true
         let manager = try await trialManager()
         try manager.connection.startVPNTunnel(options: config.startOptions())
         let clock = ContinuousClock()

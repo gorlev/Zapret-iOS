@@ -8,6 +8,7 @@ struct OverviewPage: View {
         ScrollView {
             VStack(spacing: Space.xxl) {
                 Hero()
+                StrategyBanner()
                 UpdateLink()
                 VStack(spacing: Space.md) {
                     StatsRow()
@@ -332,7 +333,9 @@ private struct CheckCard: View {
         checking = true
         result = nil
         Task {
+            let address = address
             result = await SiteCheck.run(address)
+            if result?.verdict != .blocked { WatchStore.shared.siteOpened(address, model: model) }
             checking = false
         }
     }

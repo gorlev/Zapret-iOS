@@ -72,6 +72,8 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
     public var shareOnNetwork: Bool
     /// The Wi-Fi IPv4 address to share on. The extension fills it in when it starts.
     public var shareAddress: String?
+    /// A Find a Strategy trial: the strategy watch stays out of it.
+    public var isTrial = false
 
     public init(strategy: [String], cellularStrategy: [String]? = nil, scope: Scope, dns: DNSChoice, hasHostlist: Bool, hasExcludes: Bool,
                 lists: TunnelLists? = nil,
@@ -102,6 +104,7 @@ public struct TunnelConfig: Codable, Equatable, Sendable {
         verbose = try c.decodeIfPresent(Bool.self, forKey: .verbose) ?? true
         shareOnNetwork = try c.decodeIfPresent(Bool.self, forKey: .shareOnNetwork) ?? false
         shareAddress = try c.decodeIfPresent(String.self, forKey: .shareAddress)
+        isTrial = try c.decodeIfPresent(Bool.self, forKey: .isTrial) ?? false
     }
 
     /// The port tpws listens on inside the extension; hev-socks5-tunnel connects to it.

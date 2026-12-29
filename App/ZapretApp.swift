@@ -4,6 +4,8 @@ import SwiftUI
 struct ZapretApp: App {
     @State private var model = AppModel()
 
+    init() { WatchStore.shared.receiveTaps() }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -44,5 +46,6 @@ struct RootView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .strategyWatch()
     }
 }

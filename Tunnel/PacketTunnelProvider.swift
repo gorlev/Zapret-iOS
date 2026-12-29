@@ -9,6 +9,7 @@ import NetworkExtension
 final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var logTimer: DispatchSourceTimer?
     private var network: NetworkFollower?
+    private var watcher: StrategyWatcher?
 
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         nonisolated(unsafe) let done = completionHandler
@@ -60,6 +61,11 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         TunnelLog.write("Tunnel up.")
         nonisolated(unsafe) let provider = self
         network?.follow { provider.endForRestart() }
+        if !config.isTrial {
+            let watcher = StrategyWatcher(config: config)
+            self.watcher = watcher
+            await watcher.start()
+        }
     }
 
     /// Ends the tunnel so that iOS starts it again ("Keep the bypass on") in a
@@ -92,6 +98,11 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     /// The app asks for counters with a message; the reply is JSON.
     override func handleAppMessage(_ messageData: Data, completionHandler: ((Data?) -> Void)?) {
+        if messageData == WatchNotice.settingsChanged {
+            if let watcher { Task { await watcher.settingsChanged() } }
+            completionHandler?(nil)
+            return
+        }
         var txp = 0, txb = 0, rxp = 0, rxb = 0
         hev_socks5_tunnel_stats(&txp, &txb, &rxp, &rxb)
         let stats = ["txBytes": txb, "rxBytes": rxb, "txPackets": txp, "rxPackets": rxp]
