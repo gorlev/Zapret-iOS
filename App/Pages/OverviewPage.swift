@@ -365,11 +365,17 @@ enum SiteCheck {
             let (_, response) = try await session.bytes(for: request)
             let ms = Int(Date.now.timeIntervalSince(start) * 1000)
             let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            if let host = FinderProbe.foreignHost(asked: url, answered: response.url) {
+                return Result(verdict: .siteError, text: FinderProbe.redirectedMessage(host) + ". "
+                              + String(localized: "On some networks that is the provider's block page."))
+            }
             if code >= 400 {
                 return Result(verdict: .siteError,
                               text: String(localized: "The site was reached, but it answered with an error (HTTP \(code))."))
             }
             return Result(verdict: .opened, text: String(localized: "Opened in \(ms) ms (HTTP \(code))."))
+        } catch let error as URLError {
+            return Result(verdict: .blocked, text: FinderProbe.describe(error))
         } catch {
             return Result(verdict: .blocked, text: error.localizedDescription)
         }

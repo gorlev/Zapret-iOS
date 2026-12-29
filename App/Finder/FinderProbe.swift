@@ -46,6 +46,7 @@ nonisolated enum FinderProbe {
         do {
             let (_, response) = try await session.data(for: request)
             let ms = Int(Date.now.timeIntervalSince(start) * 1000)
+            if let host = foreignHost(asked: url, answered: response.url) { return .failed(redirectedMessage(host)) }
             return .ok(status: (response as? HTTPURLResponse)?.statusCode ?? 0, milliseconds: ms)
         } catch let error as URLError {
             return .failed(describe(error))
@@ -66,7 +67,21 @@ nonisolated enum FinderProbe {
         }
     }
 
-    private static func describe(_ error: URLError) -> String {
+    /// The other site an http:// address led to, or nil. Anyone on the way can
+    /// answer plain HTTP, and providers use that to send people to a block page.
+    static func foreignHost(asked: URL, answered: URL?) -> String? {
+        guard asked.scheme?.lowercased() == "http",
+              let from = asked.host?.lowercased(), let to = answered?.host?.lowercased() else { return nil }
+        func bare(_ host: String) -> String { host.hasPrefix("www.") ? String(host.dropFirst(4)) : host }
+        let (a, b) = (bare(from), bare(to))
+        return a == b || a.hasSuffix("." + b) || b.hasSuffix("." + a) ? nil : to
+    }
+
+    static func redirectedMessage(_ host: String) -> String {
+        String(localized: "Sent to another site: \(host)")
+    }
+
+    static func describe(_ error: URLError) -> String {
         switch error.code {
         case .timedOut: String(localized: "Timed out")
         case .networkConnectionLost: String(localized: "Connection reset")
