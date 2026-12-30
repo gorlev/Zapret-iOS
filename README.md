@@ -12,7 +12,7 @@ A native iPhone and iPad app for [zapret](https://github.com/bol-van/zapret)'s D
 [![iOS 26+](https://img.shields.io/badge/iOS-26%2B-000000?logo=apple&logoColor=white)](#install)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0B7285)](LICENSE)
 
-[Install](#install) · [Getting started](#getting-started) · [Privacy](#privacy) · [Limitations](#limitations) · [Changelog](CHANGELOG.md) · [ZapretMac](https://github.com/gorlev/ZapretMac)
+[Website](https://gorlev.github.io/zapret-apple/) · [Install](#install) · [Getting started](#getting-started) · [Privacy](#privacy) · [Limitations](#limitations) · [Changelog](CHANGELOG.md) · [ZapretMac](https://github.com/gorlev/ZapretMac)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
