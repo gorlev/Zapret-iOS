@@ -29,6 +29,11 @@ check(!network("en0", home).isSameNetwork(as: network("pdp_ip0", home)), "Wi-Fi 
 check(!network("pdp_ip0", [192, 0, 0, 2], ipv6(network: 1, host: 1))
     .isSameNetwork(as: network("pdp_ip0", [192, 0, 0, 2], ipv6(network: 9, host: 1))), "a new cellular address is a change")
 
+check(network("en0", home, ipv6(network: 1, host: 1)).hasIPv6, "a public IPv6 address: the tunnel offers IPv6")
+check(!network("en0", home, linkLocal).hasIPv6, "only a link-local address: no IPv6, so apps use IPv4")
+check(!network("en0", home, [0xfd, 1] + [UInt8](repeating: 1, count: 14)).hasIPv6, "a private IPv6 address is not the internet")
+check(network("pdp_ip0", [192, 0, 0, 2], ipv6(network: 1, host: 1)).hasIPv6, "an IPv6-only mobile network has IPv6")
+
 let saved = #"{"strategy":[],"scope":"allSites","dns":"cloudflare","hasHostlist":false,"hasExcludes":false"#
 let older = try JSONDecoder().decode(TunnelConfig.self, from: Data((saved + "}").utf8))
 let off = try JSONDecoder().decode(TunnelConfig.self, from: Data((saved + #","allowUDP":false}"#).utf8))

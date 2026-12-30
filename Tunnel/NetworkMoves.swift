@@ -2,27 +2,54 @@ import Darwin
 import Foundation
 import Network
 
-/// Calls `onChange` when the iPhone moves to another network, such as from Wi-Fi
-/// to cellular. UDP sockets opened on the old network can stay stuck to it.
+/// Calls `onMove` when the iPhone moves to another network, such as from Wi-Fi
+/// to cellular: UDP sockets opened on the old network can stay stuck to it.
+/// Calls `onIPv6` when the internet over IPv6 comes or goes.
 final class NetworkMoves: Sendable {
     private let monitor = NWPathMonitor()
+    private let queue = DispatchQueue(label: "network-moves")
 
-    init(onChange: @escaping @Sendable () -> Void) {
-        nonisolated(unsafe) var last: NetworkIdentity? // only used on the monitor's queue
-        monitor.pathUpdateHandler = { path in
-            // The tunnel itself is one of the interfaces (utun, type "other").
-            guard path.status == .satisfied,
-                  let name = path.availableInterfaces.first(where: { $0.type != .other && $0.type != .loopback })?.name
-            else { return }
-            let current = NetworkIdentity.current(interface: name)
+    init() { monitor.start(queue: queue) }
+
+    /// Whether the network has IPv6 now, waiting up to a second for a network.
+    /// True when there is none yet: `follow` corrects it.
+    func hasIPv6() async -> Bool {
+        for _ in 0..<10 {
+            if let network = Self.network(on: monitor.currentPath), !network.addresses.isEmpty { return network.hasIPv6 }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        return true
+    }
+
+    func follow(hasIPv6: Bool, onMove: @escaping @Sendable () -> Void, onIPv6: @escaping @Sendable (Bool) -> Void) {
+        nonisolated(unsafe) var last: NetworkIdentity? // both only used on the monitor's queue
+        nonisolated(unsafe) var hasIPv6 = hasIPv6
+        let look: @Sendable (NWPath) -> Void = { path in
+            guard let current = Self.network(on: path) else { return }
+            let name = current.interface
             if let last, !last.isSameNetwork(as: current) {
                 TunnelLog.write("The network changed (\(last.interface) to \(name)).")
-                onChange()
+                onMove()
+            }
+            if !current.addresses.isEmpty, current.hasIPv6 != hasIPv6 {
+                hasIPv6 = current.hasIPv6
+                onIPv6(hasIPv6)
             }
             // Between two networks there may be no address yet: compare with the last real one.
             if last?.interface != name || !current.addresses.isEmpty { last = current }
         }
-        monitor.start(queue: DispatchQueue(label: "network-moves"))
+        queue.async { [monitor] in
+            monitor.pathUpdateHandler = look
+            look(monitor.currentPath)
+        }
+    }
+
+    private static func network(on path: NWPath) -> NetworkIdentity? {
+        // The tunnel itself is one of the interfaces (utun, type "other").
+        guard path.status == .satisfied,
+              let name = path.availableInterfaces.first(where: { $0.type != .other && $0.type != .loopback })?.name
+        else { return nil }
+        return .current(interface: name)
     }
 
     deinit { monitor.cancel() }
@@ -34,6 +61,10 @@ struct NetworkIdentity: Equatable {
     var interface: String
     /// IPv4 addresses, and the first half of IPv6 ones (the rest changes daily).
     var addresses: Set<[UInt8]>
+
+    /// An address for the internet over IPv6 (2000::/3). Private ones, which a
+    /// router can give without any IPv6 internet, do not count.
+    var hasIPv6: Bool { addresses.contains { $0.count == 8 && $0[0] & 0xe0 == 0x20 } }
 
     /// The same interface, and at least one address stayed. An address that comes
     /// late (IPv6 often does) is not a move.

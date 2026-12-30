@@ -12,6 +12,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var network: NetworkFollower?
     private var watcher: StrategyWatcher?
     private var networkMoves: NetworkMoves?
+    private var settingsUpdate: Task<Void, Never>? // only used on the network monitor's queue
 
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         nonisolated(unsafe) let done = completionHandler
@@ -51,7 +52,11 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             throw TunnelError.tpwsFailed
         }
 
-        try await setTunnelNetworkSettings(Self.networkSettings(dns: config.dns))
+        let moves = NetworkMoves()
+        networkMoves = moves
+        let hasIPv6 = await moves.hasIPv6()
+        try await setTunnelNetworkSettings(Self.networkSettings(dns: config.dns, hasIPv6: hasIPv6))
+        TunnelLog.write(hasIPv6 ? "This network has IPv6." : "This network has no IPv6: apps use IPv4.")
 
         let fd = zapret_tun_fd()
         guard fd >= 0 else {
@@ -59,15 +64,33 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             throw TunnelError.noTunnel
         }
         Engines.startHev(tunFD: fd, allowUDP: config.allowUDP)
-        if config.allowUDP { networkMoves = NetworkMoves { hev_socks5_tunnel_udp_reset() } }
         keepLogSmall()
         TunnelLog.write("Tunnel up.")
         nonisolated(unsafe) let provider = self
+        let allowUDP = config.allowUDP, dns = config.dns
+        moves.follow(hasIPv6: hasIPv6) {
+            if allowUDP { hev_socks5_tunnel_udp_reset() }
+        } onIPv6: { provider.update(dns: dns, hasIPv6: $0) }
         network?.follow { provider.endForRestart() }
         if !config.isTrial {
             let watcher = StrategyWatcher(config: config)
             self.watcher = watcher
             await watcher.start()
+        }
+    }
+
+    /// Adds or removes IPv6 after a network change, one update after the other.
+    private func update(dns: DNSChoice, hasIPv6: Bool) {
+        nonisolated(unsafe) let provider = self
+        let previous = settingsUpdate
+        settingsUpdate = Task {
+            await previous?.value
+            do {
+                try await provider.setTunnelNetworkSettings(Self.networkSettings(dns: dns, hasIPv6: hasIPv6))
+                TunnelLog.write(hasIPv6 ? "The network now has IPv6." : "The network now has no IPv6: apps use IPv4.")
+            } catch {
+                TunnelLog.write("Could not update the tunnel for IPv6: \(error.localizedDescription)")
+            }
         }
     }
 
@@ -112,24 +135,29 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         completionHandler?(try? JSONEncoder().encode(stats))
     }
 
-    private static func networkSettings(dns: DNSChoice) -> NEPacketTunnelNetworkSettings {
+    /// The tunnel offers IPv6 only on a network that has it. It accepts a
+    /// connection before the site answers, so without IPv6 behind it an app would
+    /// take the dead IPv6 connection for a good one and never try IPv4.
+    private static func networkSettings(dns: DNSChoice, hasIPv6: Bool) -> NEPacketTunnelNetworkSettings {
         let settings = NEPacketTunnelNetworkSettings(tunnelRemoteAddress: "127.0.0.1")
         settings.mtu = 1500
         let v4 = NEIPv4Settings(addresses: ["198.18.0.1"], subnetMasks: ["255.255.255.0"])
         v4.includedRoutes = [NEIPv4Route.default()]
         settings.ipv4Settings = v4
-        let v6 = NEIPv6Settings(addresses: ["fd66:7a70:7265::1"], networkPrefixLengths: [64])
-        v6.includedRoutes = [NEIPv6Route.default()]
-        settings.ipv6Settings = v6
+        if hasIPv6 {
+            let v6 = NEIPv6Settings(addresses: ["fd66:7a70:7265::1"], networkPrefixLengths: [64])
+            v6.includedRoutes = [NEIPv6Route.default()]
+            settings.ipv6Settings = v6
+        }
 
         switch dns {
         case .cloudflare:
-            let doh = NEDNSOverHTTPSSettings(servers: ["1.1.1.1", "1.0.0.1", "2606:4700:4700::1111"])
+            let doh = NEDNSOverHTTPSSettings(servers: ["1.1.1.1", "1.0.0.1"] + (hasIPv6 ? ["2606:4700:4700::1111"] : []))
             doh.serverURL = URL(string: "https://cloudflare-dns.com/dns-query")
             doh.matchDomains = [""]
             settings.dnsSettings = doh
         case .google:
-            let doh = NEDNSOverHTTPSSettings(servers: ["8.8.8.8", "8.8.4.4", "2001:4860:4860::8888"])
+            let doh = NEDNSOverHTTPSSettings(servers: ["8.8.8.8", "8.8.4.4"] + (hasIPv6 ? ["2001:4860:4860::8888"] : []))
             doh.serverURL = URL(string: "https://dns.google/dns-query")
             doh.matchDomains = [""]
             settings.dnsSettings = doh
